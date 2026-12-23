@@ -12,7 +12,7 @@ function init(){
     w4:{v:0,x:0,TE:0,n:0,mps:0,trip:false,lastAct:0,done:null,r:null,slip:false},
     w7:{v:0,x:0,TE:0,done:null,low:false,cp:false}};
   for(const id of ["log4","log7"])$(id).innerHTML="";
-  $("result").textContent="";
+  $("result").textContent="";wheelN=0;wheelHeld=false;clearTimeout(wheelT);turn(0);
   if(isAuto("w7"))teLogged=100;
   for(const k of ["w4","w7"])log(k==="w4"?"log4":"log7",`${isAuto(k)?"The computer is driving":"You are driving"}, with ${lineV.toFixed(1)} kV at the pantograph`);
 }
@@ -125,12 +125,16 @@ function setRow(id,k,txt,frac,bad,warn){
   m.className=bad?"bad":warn?"warnm":"";
 }
 const r0=n=>Math.round(n).toLocaleString("en-IN");
+// The handwheel rests at N. It turns to + or - for each notch, then springs back.
+let wheelN=0,wheelT=null,wheelHeld=false;
+function turn(d){$("wheel4").style.transform=`rotate(${d*42}deg)`}
+function nudge(d){turn(d);clearTimeout(wheelT);if(!wheelHeld)wheelT=setTimeout(()=>turn(0),220)}
 function render(){
   $("clock").textContent=fmtT(S.t);
   $("simrun").textContent=S.t===0?"Start":"Restart";
   const sp=$("simpause");sp.textContent=S.running||S.t===0?"Pause":"Resume";sp.disabled=!S.running&&S.t===0;
   const w=S.w4,r=w.r||{I:0,U0:0,Vsec:0,Um:0,TE:0},V=S.V;
-  $("v4").textContent=r0(w.v);$("n4out").textContent=`${w.n} / 32`;
+  $("v4").textContent=r0(w.v);$("n4out").textContent=`${w.n} of 32`;
   [...$("ladder").children].forEach((c,i)=>c.classList.toggle("on",i<w.n));
   for(const b of document.querySelectorAll("[data-mps]"))b.setAttribute("aria-pressed",String(+b.dataset.mps===w.mps));
   const P4=6*r.Um*r.I/1000;
@@ -145,8 +149,8 @@ function render(){
   setGauge("g4","mv",r.Um,mvs);setGauge("g4","mw",r.Um,mvs);
   setGauge("g4","ma",r.I,r.I>1000?"bad":r.I>900?"warnm":"");
   setGauge("g4","kv",V);
-  setSpeedo(4,w.v);$("nr4").textContent=w.n;$("wheel4").style.transform=`rotate(${w.n*9}deg)`;
-  $("w4").textContent=w.trip?"Too much current. The main breaker is open. Go back to notch 0 to reset it.":w.slip?"The wheels are slipping. The pull is more than the rails can hold.":r.Um>750?"Motor voltage is above 750 V. Drop a notch or use the MPS lever.":"";
+  setSpeedo(4,w.v);$("nr4").textContent=w.n;if(w.n!==wheelN){nudge(Math.sign(w.n-wheelN));wheelN=w.n}
+  $("w4").textContent=w.trip?"Too much current. The main breaker is open. Go back to notch 0 to reset it.":w.slip?"The wheels are slipping. The pull is more than the rails can hold.":r.Um>750?"Motor voltage is above 750 V. Drop a notch or use the MPS lever.":r.I>900?"Motor current is above 900 A. Let the train gain speed before the next notch.":"";
   const d=d7(),w7=S.w7;
   $("v7").textContent=r0(w7.v);
   if(isAuto("w7")){$("te7").value=Math.round((w7.dem??1)*100);if(+$("te7").value!==teLogged)logTe()}
@@ -254,8 +258,20 @@ for(const [id,d] of [["ohedn",-0.1],["oheup",0.1]]){
 }
 $("ohenom").onclick=()=>setV(25);
 $("ohezone").textContent=zone(lineV);
-$("n4up").onclick=()=>{if(S.w4.n<32){S.w4.n++;log("log4",`Notch ${S.w4.n}`)}if(!S.running)start();render()};
-$("n4dn").onclick=()=>{if(S.w4.n>0){S.w4.n--;log("log4",`Notch ${S.w4.n}`)}render()};
+function notch(d){
+  const w=S.w4,n=Math.max(0,Math.min(32,w.n+d));
+  if(n!==w.n){w.n=n;log("log4",`Notch ${n}`)}
+  if(d>0&&!S.running)start();
+  render();
+}
+// One notch per turn, however long it is held, as the notch-to-notch relay (Q52) ensures on the locomotive
+for(const [id,d] of [["n4dn",-1],["n4up",1]]){
+  const b=$(id),release=()=>{if(wheelHeld){wheelHeld=false;clearTimeout(wheelT);wheelT=setTimeout(()=>turn(0),120)}};
+  b.addEventListener("pointerdown",e=>{if(e.button||b.disabled)return;wheelHeld=true;clearTimeout(wheelT);turn(d);notch(d)});
+  for(const ev of ["pointerup","pointerleave","pointercancel","blur"])b.addEventListener(ev,release);
+  b.addEventListener("keydown",e=>{if(e.repeat&&e.key==="Enter")e.preventDefault()});
+  b.addEventListener("click",e=>{if(e.detail===0){nudge(d);notch(d)}});
+}
 for(const b of document.querySelectorAll("[data-mps]"))b.onclick=()=>{const m=+b.dataset.mps;if(m>0&&S.w4.n<20){$("w4").textContent="The MPS lever can be used only from notch 20.";return}S.w4.mps=m;log("log4",`MPS ${m}: field ${ALPHA[m]*100}%`);render()};
 $("te7").oninput=()=>{S.w7.dem=+$("te7").value/100;if(!S.running&&S.w7.dem>0)start();render();
   settle("te",logTe)};

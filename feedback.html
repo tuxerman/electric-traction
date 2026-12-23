@@ -49,7 +49,7 @@
       <h3>On the WAP-4</h3>
       <p>Each notch sets a fixed voltage. But as the motors spin, they generate a voltage of their own that opposes the supply. It rises with speed, so less current flows and the pull drops away. The pull falls faster than the current does, because that same current creates the motors' magnetic field.</p>
       <p>The next notch restores the current, and the cycle repeats. Plotted against speed, the pull looks like the teeth of a saw. The pattern is easy to see in the <a href="drive.html">simulator</a>, in the second chart.</p>
-      <p>All of this happens at human speed. The simulator's automatic driver acts no more than once a second.</p>
+      <p>The driver is part of the loop. Take a notch too soon and the current goes past its limit. Wait too long and the train loses pull. All of this happens at human speed: the simulator's automatic driver acts no more than once a second.</p>
     </div>
     <div class="prose">
       <h3>On the WAP-7</h3>
@@ -61,7 +61,7 @@
           <tr><td>Voltage spikes on the DC link</td><td>A resistor that burns off the excess</td><td>Only when needed</td></tr>
         </tbody>
       </table>
-      <p>The driver sets the target for pull, and these loops hold it.</p>
+      <p>The driver is now outside the loop, setting the target for pull. These loops hold it, and keep the motors within their limits along the way.</p>
       <p class="simp">The rates shown are how often the power switches operate. The control computers run calculations of their own, at speeds the manual does not give.</p>
     </div>
   </div>

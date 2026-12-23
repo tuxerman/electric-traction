@@ -1,12 +1,18 @@
 # Two generations of mainstay electric traction: WAP4 vs WAP7
 
-On the WAP-4, the driver controls the motors by hand, turning a wheel one notch at a time. On the newer WAP-7, the driver asks for a certain amount of pull and computers do the rest. The WAP-7 can also return power to the grid when it brakes.
+On the WAP-4, the driver adds power one notch at a time, watching the meters to keep the motors within their limits. On the newer WAP-7, the driver asks for a certain amount of pull and computers mind the limits. The WAP-7 can also return power to the grid when it brakes.
 
 This guide explains how each locomotive works and what changed between them.
 
 ## How the WAP-4 works
 
-The overhead wire carries 25,000 volts, and the motors are limited to 750. The equipment in between bridges that gap, and the driver controls much of it by hand.
+The motors can take only so much voltage and so much current. On the WAP-4, keeping them within those limits while the train gathers speed is the driver's job.
+
+### The basic idea
+
+At heart, the WAP-4 is a transformer with a movable tap. Each notch picks a share of the transformer's output voltage and sends it to the motors: notch 16 gives about half, and notch 32 gives all of it.
+
+The motors need direct current, so the supply is rectified and smoothed on the way. But what the driver selects is, in essence, what the motors get.
 
 ### From wire to wheels
 
@@ -17,21 +23,41 @@ The overhead wire carries 25,000 volts, and the motors are limited to 750. The e
 5. Smoothing reactors, heavy iron-cored coils under the floor, even out the ripples.
 6. Six DC motors turn the wheels.
 
-### The driver's job
+### Staying within the limits
 
-To go faster, the driver turns a handwheel to the next notch. The motor voltage rises, more current flows and the locomotive pulls harder.
+The WAP-4 has 32 notches, but a driver cannot simply run up through them. Each one puts more voltage on the motors, and the motors have limits.
 
-As the train gains speed, the current falls away again. The driver watches the meters and takes the next notch when the motors can handle it. They are limited to 750 volts and can carry 900 amperes continuously.
+| What to watch | The limit |
+|---|---|
+| Motor current | 900 amperes continuously, or 1,000 for up to 10 minutes |
+| Motor voltage | 750 volts |
+| Grip | The wheels slip if the pull is more than the rails can hold |
 
-From notch 20, a second lever comes into play. It weakens the motors' magnetic field, which lets more current through without a higher voltage from the tap changer.
+At a standstill, current is the problem. A motor that is barely turning offers little resistance, so even a few notches bring a rush of current. In this guide's [simulator](https://etraction.sriramp.me/drive), taking the fourth notch before the train has moved opens the main breaker and cuts the power.
 
-This account is simplified. Drivers also watch for wheel slip, limit how long the motors carry heavy current, and respond to signals and gradients.
+So the driver takes a notch and watches the ammeter jump. As the train gains speed the current falls back, and only then is there room for another notch. This is repeated all the way up, with an eye on the ammeter, the voltmeters and any sign of wheel slip.
+
+At higher speeds, voltage becomes the limit. From notch 20, the driver can use a second lever, marked MPS, to weaken the motors' magnetic field. That lets more current through without raising the voltage.
+
+### A wheel that springs back
+
+The notches are not marked around the handwheel. It rests at N, for neutral, with a plus on one side and a minus on the other. Turned to plus, it adds one notch and springs back to N. Turned to minus, it takes one away and springs back again.
+
+Holding it over does not help. A relay allows one notch for each turn, and the wheel must return to N before the next. A separate indicator on the desk shows which notch the locomotive has reached.
+
+This account is simplified. Drivers do all this while also responding to signals, gradients and the feel of the train.
 
 This plan is a schematic. The larger equipment is placed according to railway and manufacturer documents, but the order of the smaller cabinets is approximate.
 
 ## How the WAP-7 works
 
-The WAP-7 starts with the same 25,000 volts. Fast electronic switches have replaced the tap changer, and the driver no longer sets the voltage.
+The WAP-7 starts with the same 25,000 volts. Fast electronic switches have replaced the tap changer, and computers, not the driver, keep the motors within their limits.
+
+### The basic idea
+
+The WAP-7 puts a reservoir between the wire and the motors. It keeps a bank of capacitors charged from the overhead supply, then draws on that charge to build a new supply of its own.
+
+In effect, it is a waveform generator. The driver asks for an amount of pull, and the locomotive creates the waves, at the voltage and frequency, that will produce it.
 
 ### From wire to wheels
 
@@ -44,7 +70,11 @@ The WAP-7 starts with the same 25,000 volts. Fast electronic switches have repla
 
 ### The driver's job
 
-One lever controls both pulling and electric braking. Pushed forward, it asks for tractive effort, the railway term for pull. Drawn back, it asks for braking effort. The converters work out the voltage and frequency needed.
+One lever controls both pulling and electric braking. Pushed forward, it asks for tractive effort, the railway term for pull. Drawn back, it asks for braking effort. Unlike the WAP-4's handwheel, it stays where the driver puts it.
+
+The motors still have limits, but the driver no longer has to guard them. A driver can ask for full pull from a standstill. The computers bring the current up at a safe rate, hold the voltage in range and ease off if the wheels begin to slip.
+
+There are still meters on the desk, but the next move no longer depends on them. That leaves more of the driver's attention for the line ahead.
 
 There are two traction converters, labelled SR1 and SR2, and each feeds three motors. If one fails, the locomotive can continue on the other. Select either one on the plan to look inside its cabinet.
 
@@ -60,7 +90,9 @@ Between the overhead wire and the WAP-7's motors sits a bank of capacitors held 
 - DC link: Held at about 2,800 volts
 - Motor side: The inverters and motors. They draw only on the DC link.
 
-The line converters keep the DC link at its set voltage. The inverters draw from it and never deal with the overhead wire directly. As far as the motors are concerned, the supply hardly changes.
+It helps to think of the link as a reservoir. The line converters keep filling it, and the inverters draw from it to generate the waves that drive the motors. It is a small one, holding only a moment's worth of power, so it has to be refilled continuously.
+
+The line converters hold the link at its set voltage, and the inverters never deal with the overhead wire directly. As far as the motors are concerned, the supply hardly changes.
 
 Software engineers will recognise the arrangement. The DC link is a decoupling layer, and it works much like a service with a service-level objective, a stated standard that other systems can plan around. As long as the input stays within range, the output holds steady.
 
@@ -88,7 +120,7 @@ Each notch sets a fixed voltage. But as the motors spin, they generate a voltage
 
 The next notch restores the current, and the cycle repeats. Plotted against speed, the pull looks like the teeth of a saw. The pattern is easy to see in the [simulator](https://etraction.sriramp.me/drive), in the second chart.
 
-All of this happens at human speed. The simulator's automatic driver acts no more than once a second.
+The driver is part of the loop. Take a notch too soon and the current goes past its limit. Wait too long and the train loses pull. All of this happens at human speed: the simulator's automatic driver acts no more than once a second.
 
 ### On the WAP-7
 
@@ -98,7 +130,7 @@ All of this happens at human speed. The simulator's automatic driver acts no mor
 | Motor speed and current | Inverter voltage and frequency | 100 to 400 times a second |
 | Voltage spikes on the DC link | A resistor that burns off the excess | Only when needed |
 
-The driver sets the target for pull, and these loops hold it.
+The driver is now outside the loop, setting the target for pull. These loops hold it, and keep the motors within their limits along the way.
 
 The rates shown are how often the power switches operate. The control computers run calculations of their own, at speeds the manual does not give.
 
@@ -128,7 +160,7 @@ The model covers acceleration only and treats all six motors as identical. The m
 
 ### What the driver no longer does
 
-The driver of a WAP-7 does not choose a voltage or count notches. The driver asks for pull or for braking, and the locomotive works out the rest.
+On the WAP-4, every notch is a judgement. The driver checks the current, the voltage and the grip of the wheels, takes one step and checks again. On the WAP-7, the driver asks for pull or for braking, and the locomotive watches those limits itself.
 
 Good engineering often has this effect. A task that once needed constant attention becomes something people can rely on without thinking about it.
 
@@ -190,6 +222,7 @@ The explanations are simplified, and the simulator gives only a rough picture of
 ### Sources and photographs
 
 - [IRFCA: Inside WAP-4](https://irfca.org/members/sites/zubin/WAP4.html) by Zubin Dotivala. Captioned photographs of the machine room and the driver's desk.
+- [IRFCA: Electric Loco Tap Changer Operation](https://irfca.org/docs/tapchanger.html). The source for how the WAP-4 takes one notch at a time.
 - [IRFCA: cab photos of electric locomotives](https://irfca.org/gallery/Locos/Electric/electric_cab_photos). Used as a reference for the simulator's instruments.
 - [IRFCA photo gallery: electric locomotives](https://irfca.org/gallery/Locos/Electric/). Includes albums on the WAP-7, WAG-9 and WAP-5.
 - [CLW / Hind Rectifiers IGBT propulsion manual (PDF)](https://clw.indianrailways.gov.in/uploads/3phase/Operatinal%20%26%20maintance%20%26%20troubleshoting%20manual.pdf). The source for the converter ratings and cabinet layout. Pages 48 to 75 show the cabinet.

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the WAP-4 works | WAP-4 vs WAP-7</title>
-<meta name="description" content="The overhead wire carries 25,000 volts, and the motors are limited to 750. The equipment in between bridges that gap, and the driver controls much of it by hand.">
+<meta name="description" content="The motors can take only so much voltage and so much current. On the WAP-4, keeping them within those limits while the train gathers speed is the driver's job.">
 <link rel="canonical" href="https://etraction.sriramp.me/wap-4">
 <link rel="alternate" type="text/markdown" href="/index.md">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://etraction.sriramp.me/wap-4">
 <meta property="og:title" content="How the WAP-4 works | WAP-4 vs WAP-7">
-<meta property="og:description" content="The overhead wire carries 25,000 volts, and the motors are limited to 750. The equipment in between bridges that gap, and the driver controls much of it by hand.">
+<meta property="og:description" content="The motors can take only so much voltage and so much current. On the WAP-4, keeping them within those limits while the train gathers speed is the driver's job.">
 <meta property="og:image" content="https://etraction.sriramp.me/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Illustration: a maroon WAP-4 runs along an embankment with blue coaches while a white WAP-7 passes in the foreground with red coaches, among green paddy fields, palms and trees">
@@ -35,13 +35,16 @@
   </nav>
   <div class="in lead">
     <h1>How the WAP-4 works</h1>
-    <p>The overhead wire carries 25,000 volts, and the motors are limited to 750. The equipment in between bridges that gap, and the driver controls much of it by hand.</p>
+    <p>The motors can take only so much voltage and so much current. On the WAP-4, keeping them within those limits while the train gathers speed is the driver's job.</p>
   </div>
 </header>
 
 <main class="field"><div class="in">
   <div class="split">
     <div class="prose">
+      <h3>The basic idea</h3>
+      <p>At heart, the WAP-4 is a transformer with a movable tap. Each notch picks a share of the transformer's output voltage and sends it to the motors: notch 16 gives about half, and notch 32 gives all of it.</p>
+      <p>The motors need direct current, so the supply is rectified and smoothed on the way. But what the driver selects is, in essence, what the motors get.</p>
       <h3>From wire to wheels</h3>
       <ol>
         <li>The pantograph, a sprung arm on the roof, collects alternating current (AC) from the overhead wire.</li>
@@ -51,11 +54,28 @@
         <li>Smoothing reactors, heavy iron-cored coils under the floor, even out the ripples.</li>
         <li>Six DC motors turn the wheels.</li>
       </ol>
-      <h3>The driver's job</h3>
-      <p>To go faster, the driver turns a handwheel to the next notch. The motor voltage rises, more current flows and the locomotive pulls harder.</p>
-      <p>As the train gains speed, the current falls away again. The driver watches the meters and takes the next notch when the motors can handle it. They are limited to 750 volts and can carry 900 amperes continuously.</p>
-      <p>From notch 20, a second lever comes into play. It weakens the motors' magnetic field, which lets more current through without a higher voltage from the tap changer.</p>
-      <p class="simp">This account is simplified. Drivers also watch for wheel slip, limit how long the motors carry heavy current, and respond to signals and gradients.</p>
+      <h3>Staying within the limits</h3>
+      <p>The WAP-4 has 32 notches, but a driver cannot simply run up through them. Each one puts more voltage on the motors, and the motors have limits.</p>
+      <table>
+        <thead><tr><th>What to watch</th><th>The limit</th></tr></thead>
+        <tbody>
+          <tr><td>Motor current</td><td>900 amperes continuously, or 1,000 for up to 10 minutes</td></tr>
+          <tr><td>Motor voltage</td><td>750 volts</td></tr>
+          <tr><td>Grip</td><td>The wheels slip if the pull is more than the rails can hold</td></tr>
+        </tbody>
+      </table>
+      <p>At a standstill, current is the problem. A motor that is barely turning offers little resistance, so even a few notches bring a rush of current. In this guide's <a href="drive.html">simulator</a>, taking the fourth notch before the train has moved opens the main breaker and cuts the power.</p>
+      <p>So the driver takes a notch and watches the ammeter jump. As the train gains speed the current falls back, and only then is there room for another notch. This is repeated all the way up, with an eye on the ammeter, the voltmeters and any sign of wheel slip.</p>
+      <p>At higher speeds, voltage becomes the limit. From notch 20, the driver can use a second lever, marked MPS, to weaken the motors' magnetic field. That lets more current through without raising the voltage.</p>
+      <h3>A wheel that springs back</h3>
+      <p>The notches are not marked around the handwheel. It rests at N, for neutral, with a plus on one side and a minus on the other. Turned to plus, it adds one notch and springs back to N. Turned to minus, it takes one away and springs back again.</p>
+      <p>Holding it over does not help. A relay allows one notch for each turn, and the wheel must return to N before the next. A separate indicator on the desk shows which notch the locomotive has reached.</p>
+      <svg class="mpfig" viewBox="0 0 360 124" role="img" aria-label="The handwheel in three stages: resting at N, turned to plus to add one notch, then sprung back to N">
+        <defs><g id="mp"><text class="mk" x="25" y="29">−</text><text class="mk" x="60" y="15">N</text><text class="mk" x="95" y="29">+</text></g>
+        <g id="mpw"><circle cx="60" cy="62" r="32" fill="none" stroke="currentColor" stroke-width="7"/><path d="M60 62L36 76M60 62L84 76" stroke="currentColor" stroke-width="5"/><path d="M60 62V22" stroke="#d0342c" stroke-width="6"/><circle cx="60" cy="62" r="8" fill="currentColor"/></g></defs>
+        <use href="#mp" x="0"/><g transform="translate(0 0) rotate(0 60 62)"><use href="#mpw"/></g><text x="60" y="116" text-anchor="middle">At rest</text><use href="#mp" x="120"/><g transform="translate(120 0) rotate(42 60 62)"><use href="#mpw"/></g><text x="180" y="116" text-anchor="middle">Adds one notch</text><use href="#mp" x="240"/><g transform="translate(240 0) rotate(0 60 62)"><use href="#mpw"/></g><text x="300" y="116" text-anchor="middle">Springs back</text>
+      </svg>
+      <p class="simp">This account is simplified. Drivers do all this while also responding to signals, gradients and the feel of the train.</p>
     </div>
     <figure class="liv4">
       <figcaption class="livhead"><b>WAP-4 floor plan</b><span>Select a block for details</span></figcaption>

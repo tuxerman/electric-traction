@@ -47,7 +47,8 @@
   </div>
   <div class="split even">
     <div class="prose">
-      <p>The line converters keep the DC link at its set voltage. The inverters draw from it and never deal with the overhead wire directly. As far as the motors are concerned, the supply hardly changes.</p>
+      <p>It helps to think of the link as a reservoir. The line converters keep filling it, and the inverters draw from it to generate the waves that drive the motors. It is a small one, holding only a moment's worth of power, so it has to be refilled continuously.</p>
+      <p>The line converters hold the link at its set voltage, and the inverters never deal with the overhead wire directly. As far as the motors are concerned, the supply hardly changes.</p>
       <p>Software engineers will recognise the arrangement. The DC link is a decoupling layer, and it works much like a service with a service-level objective, a stated standard that other systems can plan around. As long as the input stays within range, the output holds steady.</p>
       <p>There are limits. When the wire drops below about 22.5 kilovolts, the link holds its voltage but the locomotive has less power to offer. Below about 16.5 kilovolts, the converters can no longer regulate the link, and power to the motors is cut.</p>
       <p>The WAP-4 has no such buffer. When the voltage in the wire drops, its motors feel it at once.</p>

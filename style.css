@@ -155,9 +155,12 @@ select{font:16px var(--body);min-height:44px;padding:4px 8px;border:1.5px solid 
 .seg2{display:inline-flex;gap:4px}
 .stepper{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
 output.big{font-size:18px;font-weight:600;min-width:4.2em;text-align:center}
-.wheel{width:58px;height:58px;flex:none}
-@media (prefers-reduced-motion:no-preference){.wheel g{transition:transform .25s}}
-.wheel g{transform-origin:50% 50%}
+.wheel{width:108px;height:90px;flex:none}
+.wheel text,.mk{font:600 17px var(--body);fill:currentColor;text-anchor:middle}
+.mpctl{display:flex;align-items:center;gap:8px;margin-left:auto}
+.mpfig{width:100%;max-width:420px;font:13px var(--body);fill:currentColor}
+@media (prefers-reduced-motion:no-preference){.wheel g{transition:transform .14s}}
+.wheel g{transform-origin:60px 62px}
 .ladder{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;height:16px}
 .ladder i{background:var(--grey-bg)}.ladder i.on{background:var(--power)}
 /* The desk keeps its enamel colours in both themes */

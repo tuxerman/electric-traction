@@ -65,15 +65,16 @@
         </section>
         <section class="sect" aria-label="WAP-4 cab controls">
           <h3 class="secthead">Cab controls</h3>
-          <div class="ctlrow"><svg class="wheel" viewBox="0 0 60 60" aria-hidden="true"><g id="wheel4"><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="6"/><path d="M30 30V6M30 30L10 42M30 30L50 42" stroke="currentColor" stroke-width="5"/><circle cx="30" cy="30" r="6" fill="currentColor"/></g></svg><span class="lbl">Master controller (MP) handwheel, notch</span>
-            <span class="stepper"><button type="button" class="btn sq" id="n4dn" aria-label="Notch down">−</button>
-            <output id="n4out" class="big">0 / 32</output>
-            <button type="button" class="btn sq" id="n4up" aria-label="Notch up">+</button></span></div>
+          <div class="ctlrow mprow"><span class="lbl">Master controller (MP) handwheel</span>
+            <span class="mpctl"><button type="button" class="btn sq" id="n4dn" aria-label="Turn to minus: one notch down">−</button>
+            <svg class="wheel" viewBox="0 0 120 100" aria-hidden="true"><text x="25" y="29">−</text><text x="60" y="15">N</text><text x="95" y="29">+</text><g id="wheel4"><circle cx="60" cy="62" r="32" fill="none" stroke="currentColor" stroke-width="7"/><path d="M60 62L36 76M60 62L84 76" stroke="currentColor" stroke-width="5"/><path d="M60 62V22" stroke="#d0342c" stroke-width="6"/><circle cx="60" cy="62" r="8" fill="currentColor"/></g></svg>
+            <button type="button" class="btn sq" id="n4up" aria-label="Turn to plus: one notch up">+</button></span></div>
+          <div class="ctlrow"><span class="lbl">Tap changer is on notch</span><output id="n4out" class="big">0 of 32</output></div>
           <div class="ladder" id="ladder" aria-hidden="true"></div>
           <div class="ctlrow"><span class="lbl">Weak-field lever (MPS)</span>
             <span class="seg2" role="group" aria-label="Weak-field lever position">
               <button type="button" class="btn sq" data-mps="0">0</button><button type="button" class="btn sq" data-mps="1">1</button><button type="button" class="btn sq" data-mps="2">2</button></span></div>
-          <p class="hintsm">Each notch moves the tap changer one step. From notch 20, the MPS lever can weaken the motors' magnetic field.</p>
+          <p class="hintsm">Each turn gives one notch, up or down, and the wheel springs back to N. Before taking another, check that the current is below 900 A and the voltage below 750 V. From notch 20, the MPS lever can weaken the motors' magnetic field.</p>
         </section>
         <details class="sect" data-pair="log"><summary class="secthead">Event log</summary><ul class="log" id="log4"></ul></details>
         <details class="sect" data-pair="in"><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r4"></div></details>
@@ -89,7 +90,7 @@
           <h3 class="secthead">Cab controls</h3>
           <div class="ctlrow"><label class="lbl" for="te7">Throttle, share of available pull</label><output id="te7out" class="big">100%</output></div>
           <input type="range" id="te7" min="0" max="100" step="5" value="100">
-          <p class="hintsm">The driver asks for a share of the pull available at that speed, and the converters work out the voltage and frequency. The real lever also controls braking, which this run does not include.</p>
+          <p class="hintsm">The driver asks for a share of the pull available at that speed, and the lever stays where it is put. The computers keep the motors within their limits. The real lever also controls braking, which this run does not include.</p>
         </section>
         <details class="sect" data-pair="log"><summary class="secthead">Event log</summary><ul class="log" id="log7"></ul></details>
         <details class="sect" data-pair="in"><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r7"></div></details>
@@ -119,7 +120,7 @@
   </details>
   <div class="closing"><h2>What the driver no longer does</h2>
   <div class="prose wide big">
-    <p>The driver of a WAP-7 does not choose a voltage or count notches. The driver asks for pull or for braking, and the locomotive works out the rest.</p>
+    <p>On the WAP-4, every notch is a judgement. The driver checks the current, the voltage and the grip of the wheels, takes one step and checks again. On the WAP-7, the driver asks for pull or for braking, and the locomotive watches those limits itself.</p>
     <p>Good engineering often has this effect. A task that once needed constant attention becomes something people can rely on without thinking about it.</p>
   </div>
   </div>

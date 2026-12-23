@@ -29,4 +29,5 @@ Specs come from these documents:
 - [RDSO, Head on Generation paper](https://rskr.irimee.in/sites/default/files/Paper%20on%20HOG.pdf)
 - [Medha hotel load converter presentation](https://rskr.irimee.in/sites/default/files/MEDHA%20HOTEL%20LOAD%20.pdf)
 - [IRFCA, Inside WAP-4](https://irfca.org/members/sites/zubin/WAP4.html)
+- [IRFCA, Electric Loco Tap Changer Operation](https://irfca.org/docs/tapchanger.html)
 - [IRFCA, cab photos of electric locomotives](https://irfca.org/gallery/Locos/Electric/electric_cab_photos)
