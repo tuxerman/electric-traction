@@ -229,7 +229,7 @@ canvas{width:100%;height:220px;display:block}
 .top a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .field>.in{padding-block:38px 48px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.hero .ctas .btn:not(.primary){background:transparent;border-color:var(--dark);color:var(--dark)}
+.hero .ctas .btn:not(.primary){background:var(--black);border-color:var(--black);color:#f6f5f1}
 .contents{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .contents a{display:grid;gap:2px 32px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .contents b{font:500 20px/1.3 var(--display);color:var(--head)}
@@ -264,3 +264,10 @@ main>.in>details[open]{padding-bottom:22px}
   .volt{margin-left:auto}
   .desk{gap:8px;padding-inline:8px;grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.travel span{font-size:10px}.liv4 .travel span{width:calc(100% - 14px)}.gauges{gap:4px;padding-inline:5px}.gl,.gv{font-size:11.5px;letter-spacing:-.02em}.gv small{font-size:10px}
 }
+
+/* Soft shadows mark what can be pressed. They lift on hover and go flat when pressed or chosen. */
+.btn,.seg button,select{box-shadow:0 1px 2px rgb(0 0 0/.18),0 2px 5px rgb(0 0 0/.14)}
+.btn:hover,.seg button:hover,select:hover{box-shadow:0 2px 3px rgb(0 0 0/.2),0 4px 9px rgb(0 0 0/.18)}
+.btn:active,.btn:disabled,.btn[aria-pressed=true],.seg button:active,.seg button[aria-pressed=true]{box-shadow:none}
+.blk>rect,.part>rect{filter:drop-shadow(0 1px 1.5px rgb(0 0 0/.22))}
+@media (prefers-reduced-motion:no-preference){.btn,.seg button,select{transition:box-shadow .15s}}

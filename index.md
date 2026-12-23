@@ -1,8 +1,8 @@
 # Two generations of mainstay electric traction: WAP4 vs WAP7
 
-On the WAP-4, the driver adds power one notch at a time, watching the meters to keep the motors within their limits. On the newer WAP-7, the driver asks for a certain amount of pull and computers mind the limits. The WAP-7 can also return power to the grid when it brakes.
+The WAP-7 carries far more electronics than the older WAP-4, but that is only part of the story. What the driver asks of the locomotive, and what it asks of the driver, has changed too.
 
-This guide explains how each locomotive works and what changed between them.
+Underneath, the two work on different principles. The WAP-4 is, at heart, a transformer with an adjustable output. The WAP-7 is a waveform generator. This guide explains how each locomotive works and what changed between them.
 
 ## How the WAP-4 works
 

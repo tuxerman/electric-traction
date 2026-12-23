@@ -76,7 +76,9 @@ function coach(k){
   +P(`M0 -35.4Q0 -40.4 5 -40.4H${n-5}Q${n} -40.4 ${n} -35.4z`,icf?"#b9c1c3":"#c6cbca")
   +(icf?R(0,-30.4,n,11.8,"#cfe3ec"):P(`M0 -35.4H${n}V-18H0z`,"#d63a2b"))
   +w.join("")
-  +[7,n-14].map(x=>R(x,-32.6,7,19.6,icf?"#28608f":"#a92b20")+R(x+1.8,-28,3.4,7,glass,.5)).join("");
+  // From each end: a small frosted toilet window, then the door, then the passenger windows
+  +[4.6,n-9].map(x=>R(x,-28,4.4,4.8,icf?"#86a3b1":"#e6eeee",.5)).join("")
+  +[icf?14:16,n-(icf?21:23)].map(x=>R(x,-32.6,7,19.6,icf?"#28608f":"#a92b20")+R(x+1.8,-28,3.4,7,glass,.5)).join("");
 }
 // Place a whole train. x = nose, y = rail level, s = pixels per decimetre, dir = 1 faces right, end = how far back it must reach.
 function train(x,y,s,dir,end,loco,len,k){
