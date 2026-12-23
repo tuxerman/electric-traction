@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the WAP-7 works | WAP-4 vs WAP-7</title>
+<meta name="description" content="The WAP-7 starts with the same 25,000 volts. Fast electronic switches have replaced the tap changer, and the driver no longer sets the voltage.">
+<link rel="canonical" href="https://etraction.sriramp.me/wap-7">
+<link rel="alternate" type="text/markdown" href="/index.md">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://etraction.sriramp.me/wap-7">
+<meta property="og:title" content="How the WAP-7 works | WAP-4 vs WAP-7">
+<meta property="og:description" content="The WAP-7 starts with the same 25,000 volts. Fast electronic switches have replaced the tap changer, and the driver no longer sets the voltage.">
+<meta property="og:image" content="https://etraction.sriramp.me/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Abstract railway poster: a maroon WAP-4 on a viaduct and a white WAP-7 in the foreground">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e0c48f'/%3E%3Cpath d='M3 24V16L7 9H25L29 16V24z' fill='%237b1e26'/%3E%3Cpath d='M3 18H29V21H3z' fill='%23f7ecd0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="slate band">
+  <nav class="in top" aria-label="Pages">
+    <a href="./">Home</a>
+    <a href="wap-4.html">WAP-4</a>
+    <a href="wap-7.html" aria-current="page">WAP-7</a>
+    <a href="dc-link.html">DC link</a>
+    <a href="power.html">Braking</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="drive.html">Simulator</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="in lead">
+    <h1>How the WAP-7 works</h1>
+    <p>The WAP-7 starts with the same 25,000 volts. Fast electronic switches have replaced the tap changer, and the driver no longer sets the voltage.</p>
+  </div>
+</header>
+
+<main class="field"><div class="in">
+  <div class="split">
+    <div class="prose">
+      <h3>From wire to wheels</h3>
+      <ol>
+        <li>The pantograph collects alternating current (AC) from the overhead wire, as on the WAP-4.</li>
+        <li>A transformer under the floor lowers the voltage. It has no tap changer.</li>
+        <li>Line converters turn the AC into direct current (DC). They use electronic switches called IGBTs and, unlike the WAP-4's diodes, can pass power in both directions.</li>
+        <li>A bank of capacitors, known as the DC link, holds that supply at a steady 2,800 volts or so.</li>
+        <li>Inverters turn the DC back into AC, this time as three overlapping waves. These are the three phases that give this type of locomotive its name.</li>
+        <li>Six induction motors turn the wheels. Their speed follows the frequency of the waves.</li>
+      </ol>
+      <h3>The driver's job</h3>
+      <p>One lever controls both pulling and electric braking. Pushed forward, it asks for tractive effort, the railway term for pull. Drawn back, it asks for braking effort. The converters work out the voltage and frequency needed.</p>
+      <p>There are two traction converters, labelled SR1 and SR2, and each feeds three motors. If one fails, the locomotive can continue on the other. Select either one on the plan to look inside its cabinet.</p>
+      <p class="simp">This account is simplified. The locomotive also has auxiliary converters, cooling circuits and protection systems. The plan shows where the main ones are.</p>
+    </div>
+    <figure class="liv7">
+      <figcaption class="livhead"><b>WAP-7 floor plan</b><span>Select a block for details</span></figcaption>
+      <svg class="plan" id="p7" viewBox="0 0 360 900" role="group" aria-label="Schematic floor plan of a WAP-7 locomotive"></svg>
+    </figure>
+  </div>
+
+  <div class="legend" aria-label="Colours used on the floor plan">
+    <span><i class="sw" style="background:var(--power)"></i>Traction power</span>
+    <span><i class="sw" style="background:var(--aux)"></i>Auxiliary supply</span>
+    <span><i class="sw" style="background:var(--ctrl)"></i>Control</span>
+    <span><i class="sw" style="background:var(--air)"></i>Air and brakes</span>
+    <span><i class="sw" style="background:var(--cool)"></i>Cooling</span>
+    <span><i class="sw" style="background:var(--hotel)"></i>Coach (hotel) power</span>
+    <span><i class="sw dash"></i>Under the floor or on the roof</span>
+  </div>
+  <p class="cap">This plan is a schematic. The larger equipment is placed according to railway and manufacturer documents, but the order of the smaller cabinets is approximate. The WAP-7 is shown with the newer IGBT type of converter.</p>
+  <dialog class="panel pop" id="panel" aria-labelledby="ptitle"></dialog>
+
+</div></main>
+
+<nav class="pager" aria-label="Previous and next page"><div class="in"><a href="wap-4.html"><span>Previous</span>How the WAP-4 works</a><a class="next" href="dc-link.html"><span>Next</span>The DC link: one steady voltage</a></div></nav>
+<script src="common.js"></script>
+<script src="layout.js"></script>
+</body>
+</html>

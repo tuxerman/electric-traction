@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the WAP-4 works | WAP-4 vs WAP-7</title>
+<meta name="description" content="The overhead wire carries 25,000 volts, and the motors are limited to 750. The equipment in between bridges that gap, and the driver controls much of it by hand.">
+<link rel="canonical" href="https://etraction.sriramp.me/wap-4">
+<link rel="alternate" type="text/markdown" href="/index.md">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://etraction.sriramp.me/wap-4">
+<meta property="og:title" content="How the WAP-4 works | WAP-4 vs WAP-7">
+<meta property="og:description" content="The overhead wire carries 25,000 volts, and the motors are limited to 750. The equipment in between bridges that gap, and the driver controls much of it by hand.">
+<meta property="og:image" content="https://etraction.sriramp.me/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Abstract railway poster: a maroon WAP-4 on a viaduct and a white WAP-7 in the foreground">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e0c48f'/%3E%3Cpath d='M3 24V16L7 9H25L29 16V24z' fill='%237b1e26'/%3E%3Cpath d='M3 18H29V21H3z' fill='%23f7ecd0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="maroon band">
+  <nav class="in top" aria-label="Pages">
+    <a href="./">Home</a>
+    <a href="wap-4.html" aria-current="page">WAP-4</a>
+    <a href="wap-7.html">WAP-7</a>
+    <a href="dc-link.html">DC link</a>
+    <a href="power.html">Braking</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="drive.html">Simulator</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="in lead">
+    <h1>How the WAP-4 works</h1>
+    <p>The overhead wire carries 25,000 volts, and the motors are limited to 750. The equipment in between bridges that gap, and the driver controls much of it by hand.</p>
+  </div>
+</header>
+
+<main class="field"><div class="in">
+  <div class="split">
+    <div class="prose">
+      <h3>From wire to wheels</h3>
+      <ol>
+        <li>The pantograph, a sprung arm on the roof, collects alternating current (AC) from the overhead wire.</li>
+        <li>A transformer inside the body lowers the voltage.</li>
+        <li>A tap changer sets how much of that voltage goes on to the motors. It has 32 positions, known as notches, and each adds about 32 volts.</li>
+        <li>Rectifiers convert the supply to direct current (DC). They are banks of diodes, which let current pass in one direction only.</li>
+        <li>Smoothing reactors, heavy iron-cored coils under the floor, even out the ripples.</li>
+        <li>Six DC motors turn the wheels.</li>
+      </ol>
+      <h3>The driver's job</h3>
+      <p>To go faster, the driver turns a handwheel to the next notch. The motor voltage rises, more current flows and the locomotive pulls harder.</p>
+      <p>As the train gains speed, the current falls away again. The driver watches the meters and takes the next notch when the motors can handle it. They are limited to 750 volts and can carry 900 amperes continuously.</p>
+      <p>From notch 20, a second lever comes into play. It weakens the motors' magnetic field, which lets more current through without a higher voltage from the tap changer.</p>
+      <p class="simp">This account is simplified. Drivers also watch for wheel slip, limit how long the motors carry heavy current, and respond to signals and gradients.</p>
+    </div>
+    <figure class="liv4">
+      <figcaption class="livhead"><b>WAP-4 floor plan</b><span>Select a block for details</span></figcaption>
+      <svg class="plan" id="p4" viewBox="0 0 360 900" role="group" aria-label="Schematic floor plan of a WAP-4 locomotive"></svg>
+    </figure>
+  </div>
+  <div class="legend" aria-label="Colours used on the floor plan">
+    <span><i class="sw" style="background:var(--power)"></i>Traction power</span>
+    <span><i class="sw" style="background:var(--aux)"></i>Auxiliary supply</span>
+    <span><i class="sw" style="background:var(--ctrl)"></i>Control</span>
+    <span><i class="sw" style="background:var(--air)"></i>Air and brakes</span>
+    <span><i class="sw" style="background:var(--cool)"></i>Cooling</span>
+    <span><i class="sw dash"></i>Under the floor or on the roof</span>
+  </div>
+  <p class="cap">This plan is a schematic. The larger equipment is placed according to railway and manufacturer documents, but the order of the smaller cabinets is approximate.</p>
+  <dialog class="panel pop" id="panel" aria-labelledby="ptitle"></dialog>
+
+</div></main>
+
+<nav class="pager" aria-label="Previous and next page"><div class="in"><a href="./"><span>Previous</span>Home</a><a class="next" href="wap-7.html"><span>Next</span>How the WAP-7 works</a></div></nav>
+<script src="common.js"></script>
+<script src="layout.js"></script>
+</body>
+</html>

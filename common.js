@@ -1,4 +1,4 @@
-// Shared SVG helpers and the side-elevation drawings, used by the Layout (static) and Power flow (animated) pages.
+// Shared SVG helpers and the side-elevation drawings, used by layout.js, flow.js and page.js.
 const NS="http://www.w3.org/2000/svg";
 const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
 const txt=(svg,x,y,s,o={})=>{const t=el("text",{x,y,"text-anchor":o.a||"middle",fill:o.fill||"var(--ink)","font-family":o.f||"var(--body)","font-size":o.size||12,"font-weight":o.w||400});t.textContent=s;svg.append(t);return t};
