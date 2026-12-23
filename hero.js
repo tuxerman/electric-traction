@@ -8,6 +8,8 @@ const P=(d,f,x="")=>`<path d="${d}" fill="${f}" ${x}/>`;
 const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${r?` rx="${r}"`:""}/>`;
 const L=(d,c,w,x="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x}/>`;
 const wheel=x=>`<circle cx="${x}" cy="-5.4" r="5.4" fill="#4a5357"/><circle cx="${x}" cy="-5.4" r="3.7" fill="#7f8a8d"/><circle cx="${x}" cy="-5.4" r="1.3" fill="${under}"/>`;
+// The gap under a vehicle is painted in the field's own green, so that a pole behind the train never shows between the wheels.
+const below=(n,f)=>R(9,-12,n-18,f===NEAR?11.6:11.4,f),FAR="#8cbf5a",NEAR="#4f9145";
 // Bogie: wheels, then a frame that dips between the axles.
 const bogie=(c,axles,f)=>axles.map(a=>wheel(c+a)).join("")+P(`M${c+axles[0]-6} -11H${c+axles.at(-1)+6}V-7.6H${c+axles.at(-1)+3}L${c+axles.at(-1)-3} -5.6H${c+axles[0]+3}L${c+axles[0]-3} -7.6H${c+axles[0]-6}z`,f);
 // Single-arm pantograph: up = raised to the wire at 57 dm, k = which way the knee points (always towards the middle of the locomotive).
@@ -22,7 +24,7 @@ function wap4(){
   const n=188,lou=[];
   for(let i=0;i<10;i++){const x=32.5+i*12.6;lou.push(R(x,-29.4,9.4,7,"#6d161e")+L([1,2,3,4].map(k=>`M${x+.8} ${-29.4+k*1.4}h7.8`).join(""),"#a9444a",.45))}
   const ovals=[0,1,2,3,4,5].map(i=>R(33.5+i*22.68,-34.6,7.4,2.6,glass,1.3)).join("");
-  return P(`M2 -14.5H${n-2}L${n-4} -4H${n-13}V-9H13V-4H4z`,under)
+  return below(n,FAR)+P(`M2 -15.4H${n-2}L${n-4} -4H${n-13}V-9H13V-4H4z`,under)
   +R(70,-10,20,6.6,"#3d474b")+R(92,-10,25,7.4,"#4a5458")
   +bogie(38,[-18,0,18],"#5d4a42")+bogie(n-38,[-18,0,18],"#5d4a42")
   // body and roof: the straight slope runs from the headstock to the cab roof at both ends
@@ -45,7 +47,7 @@ function wap4(){
 function wap7(){
   const n=205,grille=(x,w,nx)=>R(x-.8,-35.4,w+1.6,11.6,"#c9c6b8")+R(x,-34.6,w,10,"#55483f")
     +L(Array.from({length:nx-1},(_,i)=>`M${x+w*(i+1)/nx} -34.6v10`).join("")+`M${x} -29.6h${w}`,"#b5a994",.6);
-  return P(`M1 -13H${n-1}V-4H${n-9}V-9H9V-4H1z`,under)
+  return below(n,NEAR)+P(`M1 -13H${n-1}V-4H${n-9}V-9H9V-4H1z`,under)
   +P("M80 -11H113L109 -3H84z","#5b5a55")+R(116,-10,17,7,"#6d6c66")+R(68,-9.6,9,5,"#4a5458",2)
   +bogie(38,[-19,0,19],"#6a5a50")+bogie(n-38,[-19,0,19],"#6a5a50")
   // body: near-vertical nose up to the stripe, then a raked windscreen and a rounded brow, the same at both ends
@@ -70,7 +72,7 @@ function coach(k){
   const icf=k==="icf",n=icf?213:236,b=icf?"#2f6fae":"#8b9391",w=[];
   const c0=icf?26:30,step=icf?10.2:12.2,cnt=Math.floor((n-2*c0)/step);
   for(let i=0;i<cnt;i++)w.push(R(c0+(n-2*c0-cnt*step)/2+i*step+1.6,-28,step-3.4,7,glass,icf?.5:1));
-  return R(4,-12.6,n-8,3.6,under)+R(n/2-26,-10,18,6,"#3d474b")+R(n/2+2,-10,26,5,"#4a5458")
+  return below(n,icf?FAR:NEAR)+R(4,-12.6,n-8,3.6,under)+R(n/2-26,-10,18,6,"#3d474b")+R(n/2+2,-10,26,5,"#4a5458")
   +bogie(33,[-13,13],"#4c5559")+bogie(n-33,[-13,13],"#4c5559")
   +P(`M0 -12V-36Q0 -40.4 5 -40.4H${n-5}Q${n} -40.4 ${n} -36V-12z`,b)
   +P(`M0 -35.4Q0 -40.4 5 -40.4H${n-5}Q${n} -40.4 ${n} -35.4z`,icf?"#b9c1c3":"#c6cbca")

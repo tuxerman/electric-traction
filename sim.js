@@ -10,7 +10,7 @@ let S;
 function init(){
   S={t:0,running:false,V:lineV,trace:[],lastTrace:-1,
     w4:{v:0,x:0,TE:0,n:0,mps:0,trip:false,lastAct:0,done:null,r:null,slip:false},
-    w7:{v:0,x:0,TE:0,done:null,low:false,cp:false}};
+    w7:{v:0,x:0,TE:0,W:0,done:null,low:false,cp:false}};
   for(const id of ["log4","log7"])$(id).innerHTML="";
   $("result").textContent="";wheelN=0;wheelHeld=false;clearTimeout(wheelT);turn(0);
   if(isAuto("w7"))teLogged=100;
@@ -66,13 +66,13 @@ function step7(dt){
   const dem=isAuto("w7")?1:+$("te7").value/100;
   const low=V<16.5;
   if(low!==w.low){w.low=low;log("log7",low?"Voltage too low: power to the motors cut":"Voltage back in range: power restored")}
-  if(w.done&&isAuto("w7")&&!low&&w.v>=110){w.v=110;w.x+=110/3.6*dt;w.TE=res(110,M);w.dem=w.TE/Math.min(TEMAX7,PMAX7*Math.min(1,V/22.5)/(110/3.6));return}
+  if(w.done&&isAuto("w7")&&!low&&w.v>=110){w.v=110;w.x+=110/3.6*dt;w.W=w.TE=res(110,M);w.dem=w.TE/Math.min(TEMAX7,PMAX7*Math.min(1,V/22.5)/(110/3.6));return}
   const P=PMAX7*Math.min(1,V/22.5),vms=w.v/3.6;
   const cap=Math.min(TEMAX7,vms>0.01?P/vms:TEMAX7);
   const cp=vms>0.01&&P/vms<TEMAX7;
-  if(cp&&!w.cp&&dem>0.5)log("log7",`Full power reached at ${Math.round(w.v)} km/h. Pull now falls as speed rises`);
+  if(cp&&!w.cp&&dem>0.5)log("log7",`Full power reached at ${Math.round(w.v)} km/h. Tractive effort now falls as speed rises`);
   w.cp=cp;
-  w.TE=low?0:dem*cap;w.dem=dem;
+  w.W=dem*cap;w.TE=low?0:w.W;w.dem=dem;
   const a=(w.TE-res(w.v,M))/(M*1.06);
   w.v=Math.max(0,w.v+a*dt*3.6);w.x+=w.v/3.6*dt;
   if(!w.done&&w.v>=110){w.done={t:S.t,x:w.x};log("log7","Reached 110 km/h")}
@@ -84,17 +84,18 @@ function d7(){
   const f=w.v>0.05||TE>1?3*rps+slip:0; // 6-pole motor: three electrical cycles per turn
   const Vout=TE>1||w.v>0.5?2180*Math.min(1,Math.max(f,1)/40):0;
   const It=TE>1?80+290*TE/TEMAX7:0,Ip=Vout>0?(Pm/6/0.94*1000)/(1.732*Vout*0.86):0;
-  return{Pm,Iprim:Pl/V,Vsec:1269*V/25,Iw:Pl/4/(1.269*V/25),dc:V<16.5?0:2800,f,Vout,Im:Math.max(It,Ip),TE};
+  return{Pm,Pl,Iprim:Pl/V,Vsec:1269*V/25,Iw:Pl/4/(1.269*V/25),dc:V<16.5?0:2800,f,Vout,Im:Math.max(It,Ip),TE};
 }
 
-const R4rows=[["wire","Current from the wire"],["tap","Tap changer"],["rect","Rectifiers, DC out"],["emf","Motor back-EMF"],["sl","Smoothing reactors (SL)"],["fld","Motor field"],["te","Pull (not shown in the cab)"]];
-const R7rows=[["wire","Current from the wire"],["tr","Transformer secondary"],["lc","Line converters"],["dc","DC link"],["inv","Inverters out"]];
+const R4rows=[["wire","Current from the wire"],["tap","Tap changer"],["rect","Rectifiers, DC out"],["emf","Motor back-EMF"],["sl","Smoothing reactors (SL)"],["fld","Motor field"],["te","Tractive effort (not shown in the cab)"]];
+const R7rows=[["wire","Current from the wire"],["tr","Transformer secondary"],["lc","Line converters"],["dc","DC link"],["inv","Inverters out"],["ma","Motor current, each"]];
 // Upright desk meters: [key, label, unit, min, max, ticks, coloured bands, caption]
 const G4=[["kv","Line","kV",0,30,[0,10,20,30],[[27.5,"g"],[30,"r"]]],["ma","Motor 4","A",0,1200,[0,300,600,900,1200],[[900,"g"],[1000,"y"],[1200,"r"]]],["mv","Motor 5","V",0,1000,[0,250,500,750,1000],[[720,"g"],[750,"y"],[1000,"r"]]],["mw","Motor 6","V",0,1000,[0,250,500,750,1000],[[720,"g"],[750,"y"],[1000,"r"]]]];
 // WAP-7 bands, scales and lettering follow a photo of a real desk panel. The last item is [minor divisions, lettering on the face, bezel class].
 const TEBE=[[0,"r"],[100,"t"]],LET=[20,[[78,"TE"],[50,"%"],[22,"BE"]],"creamy"];
 const G7=[["kv","Line","kV",0,30,[0,10,20,30],[[19,"n"],[27.5,"t"],[30,"n"]],[30,[[50,"kV"]],""]],["b1","Bogie 1","%",-100,100,[-100,-50,0,50,100],TEBE,LET],["b2","Bogie 2","%",-100,100,[-100,-50,0,50,100],TEBE,LET]];
-const D7rows=[["te","Pull"],["pw","Power at the wheels"],["mv","Motor voltage"],["ma","Motor current, each"]];
+// The driver's default screen, after the ARC display manuals: W is the effort demanded, X the effort achieved.
+const D7rows=[["w","TE/BE demand (W)"],["x","TE/BE actual (X)"],["ip","Primary current (IPRIM)"],["pw","Input power"]];
 const scales={};
 const BAND={g:"#3f8f4f",y:"#e5b12f",r:"#d0342c",t:"#1f8068",n:"transparent"};
 function mkGauges(id,list){
@@ -150,7 +151,7 @@ function render(){
   setGauge("g4","ma",r.I,r.I>1000?"bad":r.I>900?"warnm":"");
   setGauge("g4","kv",V);
   setSpeedo(4,w.v);$("nr4").textContent=w.n;if(w.n!==wheelN){nudge(Math.sign(w.n-wheelN));wheelN=w.n}
-  $("w4").textContent=w.trip?"Too much current. The main breaker is open. Go back to notch 0 to reset it.":w.slip?"The wheels are slipping. The pull is more than the rails can hold.":r.Um>750?"Motor voltage is above 750 V. Drop a notch or use the MPS lever.":r.I>900?"Motor current is above 900 A. Let the train gain speed before the next notch.":"";
+  $("w4").textContent=w.trip?"Too much current. The main breaker is open. Go back to notch 0 to reset it.":w.slip?"The wheels are slipping. The tractive effort is more than the rails can hold.":r.Um>750?"Motor voltage is above 750 V. Drop a notch or use the MPS lever.":r.I>900?"Motor current is above 900 A. Let the train gain speed before the next notch.":"";
   const d=d7(),w7=S.w7;
   $("v7").textContent=r0(w7.v);
   if(isAuto("w7")){$("te7").value=Math.round((w7.dem??1)*100);if(+$("te7").value!==teLogged)logTe()}
@@ -160,10 +161,11 @@ function render(){
   setRow("r7","lc",`${r0(d.Iw)} A per winding`,d.Iw/1142);
   setRow("r7","dc",d.dc?"2800 V · held steady":"0 V · tripped",d.dc/2800,!d.dc);
   setRow("r7","inv",`${d.f.toFixed(1)} Hz · ${r0(d.Vout)} V`,d.f/175);
-  setRow("d7","te",`${r0(d.TE)} kN`,d.TE/TEMAX7);
-  setRow("d7","pw",`${r0(d.Pm)} kW`,d.Pm/PMAX7);
-  setRow("d7","mv",`${r0(d.Vout)} V`,d.Vout/2180);
-  setRow("d7","ma",`${r0(d.Im)} A · 370 rated`,d.Im/540,d.Im>540,d.Im>370.5);
+  setRow("d7","w",`${r0(w7.W)} kN`,w7.W/TEMAX7);
+  setRow("d7","x",`${r0(d.TE)} kN`,d.TE/TEMAX7);
+  setRow("d7","ip",`${r0(d.Iprim)} A`,d.Iprim/300);
+  setRow("d7","pw",`${r0(d.Pl)} kW`,d.Pl/(PMAX7/0.92));
+  setRow("r7","ma",`${r0(d.Im)} A · 370 rated`,d.Im/540,d.Im>540,d.Im>370.5);
   setGauge("g7","b1",d.TE/TEMAX7*100);setGauge("g7","b2",d.TE/TEMAX7*100);
   setGauge("g7","kv",V,V<16.5?"bad":V<22.5?"warnm":"");
   setSpeedo(7,w7.v);

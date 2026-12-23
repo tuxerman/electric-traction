@@ -88,9 +88,9 @@
         </section>
         <section class="sect" aria-label="WAP-7 cab controls">
           <h3 class="secthead">Cab controls</h3>
-          <div class="ctlrow"><label class="lbl" for="te7">Throttle, share of available pull</label><output id="te7out" class="big">100%</output></div>
+          <div class="ctlrow"><label class="lbl" for="te7">Throttle, share of available tractive effort</label><output id="te7out" class="big">100%</output></div>
           <input type="range" id="te7" min="0" max="100" step="5" value="100">
-          <p class="hintsm">The driver asks for a share of the pull available at that speed, and the lever stays where it is put. The computers keep the motors within their limits. The real lever also controls braking, which this run does not include.</p>
+          <p class="hintsm">The driver asks for a share of the tractive effort (TE) available at that speed, and the lever stays where it is put. The computers keep the motors within their limits. The real lever also controls braking, which this run does not include.</p>
         </section>
         <details class="sect" data-pair="log"><summary class="secthead">Event log</summary><ul class="log" id="log7"></ul></details>
         <details class="sect" data-pair="in"><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r7"></div></details>
@@ -100,17 +100,18 @@
     <div class="result" id="result" role="status"></div>
     <div class="two">
       <figure><figcaption class="chead"><h3>Speed over time</h3><span><i class="key k4"></i>WAP-4<i class="key k7"></i>WAP-7</span></figcaption><canvas id="ch1" height="220" role="img" aria-label="Speed against time for both locomotives"></canvas></figure>
-      <figure><figcaption class="chead"><h3>Pull against speed</h3><span>kN by km/h</span></figcaption><canvas id="ch2" height="220" role="img" aria-label="Tractive effort against speed for both locomotives"></canvas></figure>
+      <figure><figcaption class="chead"><h3>Tractive effort against speed</h3><span>kN by km/h</span></figcaption><canvas id="ch2" height="220" role="img" aria-label="Tractive effort against speed for both locomotives"></canvas></figure>
     </div>
   <details><summary>Notes on the simulator</summary>
     <div class="split even">
       <div class="prose"><h3>Changing the voltage</h3>
         <p>The normal supply is 25 kilovolts (kV). The WAP-7 has full power down to 22.5 kV and stops pulling below 16.5. Lower the voltage during a run to see how each locomotive copes. Holding a button changes it faster.</p>
         <h3>Reading the gauges</h3>
-        <p>On the WAP-4, the coloured bands show the limits used in this simulator. On the WAP-7, each bogie, or wheeled frame, carries three motors, and the meters show its pull as a percentage of the most it can give from a standstill. Green is for pulling and red is for braking, which this run does not include.</p>
+        <p>On the WAP-4, the coloured bands show the limits used in this simulator. On the WAP-7, each bogie, or wheeled frame, carries three motors, and the meters show its tractive effort as a percentage of the most it can give from a standstill. Green is for tractive effort and red is for braking effort, which this run does not include.</p>
+        <p>The WAP-7's display is based on the manual for one make of screen fitted to these locomotives. TE/BE stands for tractive or braking effort. W is the effort demanded and X is the effort achieved. The real screen also shows speed, brake pressures and the state of other equipment.</p>
         <h3>What passengers feel</h3>
-        <p>Passengers do not notice the WAP-4's uneven pull. Each notch adds only about 10 to 50 kilonewtons to a train that weighs about 1,160 tonnes with its locomotive, and the extra pull fades over several seconds.</p>
-        <p>The WAP-4's motors also soften jolts, because their pull drops as soon as the locomotive runs ahead of the train. The WAP-7 holds its pull steady, which is partly why a hard start can feel jerkier.</p></div>
+        <p>Passengers do not notice the WAP-4's uneven tractive effort. Each notch adds only about 10 to 50 kilonewtons to a train that weighs about 1,160 tonnes with its locomotive, and the extra effort fades over several seconds.</p>
+        <p>The WAP-4's motors also soften jolts, because their tractive effort drops as soon as the locomotive runs ahead of the train. The WAP-7 holds its tractive effort steady, which is partly why a hard start can feel jerkier.</p></div>
       <div class="prose"><h3>Why 20 kV can beat 25 kV</h3>
         <p>A higher voltage in the wire does not always make the WAP-4 quicker. It also makes each notch a bigger step, so the driver may have to settle for one further below the 750-volt limit.</p>
         <h3>What the simulator leaves out</h3>
@@ -120,7 +121,7 @@
   </details>
   <div class="closing"><h2>What the driver no longer does</h2>
   <div class="prose wide big">
-    <p>On the WAP-4, the driver has to judge every notch, checking the motor current, the voltage and the grip of the wheels first. On the WAP-7, the driver asks for pull or for braking, and the locomotive watches those limits itself.</p>
+    <p>On the WAP-4, the driver has to judge every notch, checking the motor current, the voltage and the grip of the wheels first. On the WAP-7, the driver asks for tractive or braking effort, and the locomotive watches those limits itself.</p>
     <p>Good engineering often has this effect. A task that once needed constant attention becomes something people can rely on without thinking about it.</p>
   </div>
   </div>

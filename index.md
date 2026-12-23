@@ -31,7 +31,7 @@ The WAP-4 has 32 notches, but a driver cannot run straight up through them. Each
 |---|---|
 | Motor current | 900 amperes continuously, or 1,000 for up to 10 minutes |
 | Motor voltage | 750 volts |
-| Grip | The wheels slip if the pull is more than the rails can hold |
+| Grip | The wheels slip if the tractive effort, the pull at the wheels, is more than the rails can hold |
 
 At a standstill, current is the problem. A motor that is barely turning does little to oppose the supply, so even a few notches bring a rush of current. In this guide's [simulator](https://etraction.sriramp.me/drive), taking the fourth notch before the train has moved opens the main breaker and cuts the power.
 
@@ -57,7 +57,7 @@ The WAP-7 starts with the same 25,000 volts. Fast electronic switches have repla
 
 The WAP-7 puts a reservoir between the wire and the motors. It keeps a bank of capacitors charged from the overhead supply, then draws on that charge to build a new supply of its own.
 
-This makes it a waveform generator. The driver asks for an amount of pull, and the locomotive creates the waves, at the voltage and frequency, that will produce it.
+This makes it a waveform generator. The driver asks for an amount of tractive effort, or pull at the wheels, and the locomotive creates the waves, at the voltage and frequency, that will produce it.
 
 ### From wire to wheels
 
@@ -70,9 +70,9 @@ This makes it a waveform generator. The driver asks for an amount of pull, and t
 
 ### The driver's job
 
-One lever controls both pulling and electric braking. Pushed forward, it asks for tractive effort, the railway term for pull. Drawn back, it asks for braking effort. Unlike the WAP-4's handwheel, it stays where the driver puts it.
+One lever controls both pulling and electric braking. Pushed forward, it asks for tractive effort. Drawn back, it asks for braking effort. Unlike the WAP-4's handwheel, it stays where the driver puts it.
 
-The motors still have limits, but the driver no longer has to guard them. A driver can ask for full pull from a standstill. The computers bring the current up at a safe rate, hold the voltage in range and ease off if the wheels begin to slip.
+The motors still have limits, but the driver no longer has to guard them. A driver can ask for full tractive effort from a standstill. The computers bring the current up at a safe rate, hold the voltage in range and ease off if the wheels begin to slip.
 
 There are still meters on the desk, but the driver does not have to check them before every change. That leaves more of the driver's attention for the line ahead.
 
@@ -116,11 +116,11 @@ A feedback loop measures something, compares it with a target and makes a correc
 
 ### On the WAP-4
 
-Each notch sets a fixed voltage. But as the motors spin, they generate a voltage of their own that opposes the supply. It rises with speed, so less current flows and the pull drops away. The pull falls faster than the current does, because that same current creates the motors' magnetic field.
+Each notch sets a fixed voltage. But as the motors spin, they generate a voltage of their own that opposes the supply. It rises with speed, so less current flows and the tractive effort, the force that pulls the train, drops away. It falls faster than the current does, because that same current creates the motors' magnetic field.
 
-The next notch restores the current, and the cycle repeats. Plotted against speed, the pull looks like the teeth of a saw. The pattern is easy to see in the [simulator](https://etraction.sriramp.me/drive), in the second chart.
+The next notch restores the current, and the cycle repeats. Plotted against speed, the tractive effort looks like the teeth of a saw. The pattern is easy to see in the [simulator](https://etraction.sriramp.me/drive), in the second chart.
 
-The driver is part of the loop. Take a notch too soon and the current goes past its limit. Wait too long and the train loses pull. All of this happens at human speed: the simulator's automatic driver acts no more than once a second.
+The driver is part of the loop. Take a notch too soon and the current goes past its limit. Wait too long and the train loses tractive effort. All of this happens at human speed: the simulator's automatic driver acts no more than once a second.
 
 ### On the WAP-7
 
@@ -130,7 +130,7 @@ The driver is part of the loop. Take a notch too soon and the current goes past 
 | Motor speed and current | Inverter voltage and frequency | 100 to 400 times a second |
 | Voltage spikes on the DC link | A resistor that burns off the excess | Only when needed |
 
-The driver is now outside the loop, setting the target for pull. These loops hold it and keep the motors within their limits.
+The driver is now outside the loop, setting the target for tractive effort. These loops hold it and keep the motors within their limits.
 
 The rates shown are how often the power switches operate. The control computers run calculations of their own, at speeds the manual does not give.
 
@@ -144,9 +144,9 @@ Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilome
 
 ### What passengers feel
 
-Passengers do not notice the WAP-4's uneven pull. Each notch adds only about 10 to 50 kilonewtons to a train that weighs about 1,160 tonnes with its locomotive, and the extra pull fades over several seconds.
+Passengers do not notice the WAP-4's uneven tractive effort. Each notch adds only about 10 to 50 kilonewtons to a train that weighs about 1,160 tonnes with its locomotive, and the extra effort fades over several seconds.
 
-The WAP-4's motors also soften jolts, because their pull drops as soon as the locomotive runs ahead of the train. The WAP-7 holds its pull steady, which is partly why a hard start can feel jerkier.
+The WAP-4's motors also soften jolts, because their tractive effort drops as soon as the locomotive runs ahead of the train. The WAP-7 holds its tractive effort steady, which is partly why a hard start can feel jerkier.
 
 ### Why 20 kV can beat 25 kV
 
@@ -160,7 +160,7 @@ The model covers acceleration only and treats all six motors as identical. The m
 
 ### What the driver no longer does
 
-On the WAP-4, the driver has to judge every notch, checking the motor current, the voltage and the grip of the wheels first. On the WAP-7, the driver asks for pull or for braking, and the locomotive watches those limits itself.
+On the WAP-4, the driver has to judge every notch, checking the motor current, the voltage and the grip of the wheels first. On the WAP-7, the driver asks for tractive or braking effort, and the locomotive watches those limits itself.
 
 Good engineering often has this effect. A task that once needed constant attention becomes something people can rely on without thinking about it.
 
@@ -226,6 +226,7 @@ The explanations are simplified, and the simulator gives only a rough picture of
 - [IRFCA: Inside WAP-4](https://irfca.org/members/sites/zubin/WAP4.html) by Zubin Dotivala. Captioned photographs of the machine room and the driver's desk.
 - [IRFCA: Electric Loco Tap Changer Operation](https://irfca.org/docs/tapchanger.html). The source for how the WAP-4 takes one notch at a time.
 - [IRFCA: cab photos of electric locomotives](https://irfca.org/gallery/Locos/Electric/electric_cab_photos). Used as a reference for the simulator's instruments.
+- [Advanced Rail Controls: driver display manual (PDF)](https://www.arc.net.in/PDF/ARC_DOS_DDU_User_Manual.pdf). The source for the WAP-7's display in the simulator.
 - [IRFCA photo gallery: electric locomotives](https://irfca.org/gallery/Locos/Electric/). Includes albums on the WAP-7, WAG-9 and WAP-5.
 - [CLW / Hind Rectifiers IGBT propulsion manual (PDF)](https://clw.indianrailways.gov.in/uploads/3phase/Operatinal%20%26%20maintance%20%26%20troubleshoting%20manual.pdf). The source for the converter ratings and cabinet layout. Pages 48 to 75 show the cabinet.
 - [IRIMEE: Introduction to Electric Locomotive (PDF)](https://rskr.irimee.in/sites/default/files/Electric%20Locomotive.pdf). The source for the WAP-4's ratings and the figure for energy saved by braking.
