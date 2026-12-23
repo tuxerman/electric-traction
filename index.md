@@ -215,6 +215,8 @@ A guide to two Indian Railways electric locomotives, drawn from technical manual
 
 This guide grew out of conversations with Claude about how a modern electric locomotive can send power back to the grid. It was built with Claude Code in October 2026 and redesigned that December.
 
+Crafted by [Sriram Padmanabhan](https://www.sriramp.me/).
+
 ### Accuracy
 
 The explanations are simplified, and the simulator gives only a rough picture of how the locomotives behave. If you find a mistake, please [report it on GitHub](https://github.com/tuxerman/electric-traction/issues).
