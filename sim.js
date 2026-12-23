@@ -127,6 +127,7 @@ function setRow(id,k,txt,frac,bad,warn){
 const r0=n=>Math.round(n).toLocaleString("en-IN");
 function render(){
   $("clock").textContent=fmtT(S.t);
+  $("simrun").textContent=S.t===0?"Start":"Restart";
   const sp=$("simpause");sp.textContent=S.running||S.t===0?"Pause":"Resume";sp.disabled=!S.running&&S.t===0;
   const w=S.w4,r=w.r||{I:0,U0:0,Vsec:0,Um:0,TE:0},V=S.V;
   $("v4").textContent=r0(w.v);$("n4out").textContent=`${w.n} / 32`;
@@ -207,7 +208,12 @@ function frame(ts){
 function start(){if(!S.running){S.running=true;$("simpause").textContent="Pause";requestAnimationFrame(frame)}}
 $("ladder").innerHTML=Array.from({length:32},()=>"<i></i>").join("");
 mkRows("r4",R4rows);mkRows("r7",R7rows);mkGauges("g4",G4);mkGauges("g7",G7);mkRows("d7",D7rows);mkSpeedo(4);mkSpeedo(7);
-$("simrun").onclick=()=>{init();start()};
+// If the dials are not fully on screen when a run starts, bring them up under the control bar.
+function showGauges(){
+  const grid=document.querySelector(".simgrid"),d=grid.querySelector(".gauges").getBoundingClientRect(),bar=$("simbar").offsetHeight;
+  if(d.bottom>innerHeight||d.top<bar)scrollTo({top:grid.getBoundingClientRect().top+scrollY-bar-8});
+}
+$("simrun").onclick=()=>{init();start();showGauges()};
 $("simpause").onclick=()=>{if(S.running){S.running=false;$("simpause").textContent="Resume";render()}else start()};
 $("simreset").onclick=()=>{S.running=false;init();render()};
 function zone(V){

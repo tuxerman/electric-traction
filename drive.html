@@ -13,7 +13,7 @@
 <meta property="og:description" content="Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Let the computer drive, or take over one of them.">
 <meta property="og:image" content="https://etraction.sriramp.me/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Abstract railway poster: a maroon WAP-4 on a viaduct and a white WAP-7 in the foreground">
+<meta property="og:image:alt" content="Illustration: a maroon WAP-4 runs along an embankment with blue coaches while a white WAP-7 passes in the foreground with red coaches, among green paddy fields, palms and trees">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e0c48f'/%3E%3Cpath d='M3 24V16L7 9H25L29 16V24z' fill='%237b1e26'/%3E%3Cpath d='M3 18H29V21H3z' fill='%23f7ecd0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="sand band">
+<header class="black band">
   <nav class="in top" aria-label="Pages">
     <a href="./">Home</a>
     <a href="wap-4.html">WAP-4</a>
@@ -35,44 +35,36 @@
   </nav>
   <div class="in lead">
     <h1>Drive them yourself</h1>
-    <p>Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Let the computer drive, or take over one of them.</p>
+    <p>Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Press Start to watch the computer drive both, or switch one to Me and race it.</p>
   </div>
 </header>
 
-<main class="field"><div class="in">
-  <ul class="howto">
-    <li>To watch, leave both drivers on Auto and press “Start from 0.”</li>
-    <li>To race, switch one locomotive to Me. The computer drives the other.</li>
-    <li>To test them, lower the voltage at the pantograph during a run and see how each one copes.</li>
-  </ul>
-    <div class="simbar">
-      <button type="button" class="btn primary" id="simrun">Start from 0</button>
+<main class="field simpage"><div class="in">
+    <div class="simbar" id="simbar">
+      <button type="button" class="btn primary" id="simrun">Start</button>
       <button type="button" class="btn" id="simpause">Pause</button>
       <button type="button" class="btn" id="simreset">Reset</button>
-      <label class="inl" for="tscale">Playback
-        <select id="tscale"><option value="1">Real time</option><option value="4" selected>4×</option><option value="10">10×</option><option value="20">20×</option></select></label>
       <div class="clock"><span>Time</span><output id="clock" aria-live="off">0:00</output></div>
-    </div>
-
-    <div class="ohe card">
-      <div class="ohectl">
-        <b class="lbl">Pantograph voltage</b>
-        <span class="stepper"><button type="button" class="btn sq" id="ohedn" aria-label="Lower line voltage by 0.1 kV">−</button>
+      <label class="inl" for="tscale"><span>Playback</span>
+        <select id="tscale"><option value="1">Real time</option><option value="4" selected>4×</option><option value="10">10×</option><option value="20">20×</option></select></label>
+      <div class="volt" role="group" aria-label="Voltage in the overhead wire"><span class="vl">Voltage</span>
+        <button type="button" class="btn sq" id="ohedn" aria-label="Lower line voltage by 0.1 kV">−</button>
         <output id="oheout" class="ohev" aria-live="polite">25.0 kV</output>
-        <button type="button" class="btn sq" id="oheup" aria-label="Raise line voltage by 0.1 kV">+</button></span>
-        <button type="button" class="btn" id="ohenom">Back to 25</button>
-      </div>
-      <div class="ohezone" id="ohezone"></div>
-      <p class="hintsm">The normal supply is 25 kV. The WAP-7 has full power down to 22.5 kV and stops pulling below 16.5. Hold a button to change the voltage faster.</p>
+        <button type="button" class="btn sq" id="oheup" aria-label="Raise line voltage by 0.1 kV">+</button>
+        <button type="button" class="btn sq" id="ohenom" aria-label="Back to 25 kV"><span>Back to&nbsp;</span>25</button></div>
     </div>
+    <p class="ohezone" id="ohezone"></p>
 
     <div class="simgrid">
       <div class="card loco liv4" id="L4">
-        <div class="livhead"><b>WAP-4</b><span>tap changer · DC motors</span></div>
+        <div class="livhead"><b>WAP-4</b><div class="drv"><span>Driver</span><span class="seg2" role="group" aria-label="WAP-4 driver"><button type="button" class="btn" data-drv="w4" data-v="auto">Auto</button><button type="button" class="btn" data-drv="w4" data-v="me">Me</button></span></div></div>
+        <section class="sect gsect" aria-label="WAP-4 cab gauges">
+          <div class="desk"><div class="speedbox"><svg id="sp4" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="speedo"><span id="v4">0</span><small>km/h</small></div></div><div class="gauges" id="g4"></div><div class="nr"><span>Notch indicator</span><output id="nr4">0</output></div></div>
+          <div class="flowbar" id="fb4" aria-hidden="true"></div>
+          <div class="warn" id="w4" role="status"></div>
+        </section>
         <section class="sect" aria-label="WAP-4 cab controls">
           <h3 class="secthead">Cab controls</h3>
-          <div class="ctlrow"><span class="lbl">Driver</span>
-            <span class="seg2" role="group" aria-label="WAP-4 driver"><button type="button" class="btn" data-drv="w4" data-v="auto">Auto</button><button type="button" class="btn" data-drv="w4" data-v="me">Me</button></span></div>
           <div class="ctlrow"><svg class="wheel" viewBox="0 0 60 60" aria-hidden="true"><g id="wheel4"><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="6"/><path d="M30 30V6M30 30L10 42M30 30L50 42" stroke="currentColor" stroke-width="5"/><circle cx="30" cy="30" r="6" fill="currentColor"/></g></svg><span class="lbl">Master controller (MP) handwheel, notch</span>
             <span class="stepper"><button type="button" class="btn sq" id="n4dn" aria-label="Notch down">−</button>
             <output id="n4out" class="big">0 / 32</output>
@@ -83,30 +75,21 @@
               <button type="button" class="btn sq" data-mps="0">0</button><button type="button" class="btn sq" data-mps="1">1</button><button type="button" class="btn sq" data-mps="2">2</button></span></div>
           <p class="hintsm">Each notch moves the tap changer one step. From notch 20, the MPS lever can weaken the motors' magnetic field.</p>
         </section>
-        <section class="sect" aria-label="WAP-4 cab gauges">
-          <h3 class="secthead">Cab gauges</h3>
-          <div class="desk"><div class="speedbox"><svg id="sp4" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="speedo"><span id="v4">0</span><small>km/h</small></div></div><div class="gauges" id="g4"></div><p class="airnote">The coloured bands show the limits used in this simulator.</p><div class="nr"><span>Notch indicator</span><output id="nr4">0</output></div></div>
-          <div class="flowbar" id="fb4" aria-hidden="true"></div>
-          <div class="warn" id="w4" role="status"></div>
-        </section>
         <details class="sect" data-pair="log"><summary class="secthead">Event log</summary><ul class="log" id="log4"></ul></details>
         <details class="sect" data-pair="in"><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r4"></div></details>
       </div>
       <div class="card loco liv7" id="L7">
-        <div class="livhead"><b>WAP-7</b><span>IGBT converters · 3-phase motors</span></div>
+        <div class="livhead"><b>WAP-7</b><div class="drv"><span>Driver</span><span class="seg2" role="group" aria-label="WAP-7 driver"><button type="button" class="btn" data-drv="w7" data-v="auto">Auto</button><button type="button" class="btn" data-drv="w7" data-v="me">Me</button></span></div></div>
+        <section class="sect gsect" aria-label="WAP-7 cab gauges">
+          <div class="desk"><div class="speedbox"><svg id="sp7" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="speedo"><span id="v7">0</span><small>km/h</small></div></div><div class="gauges" id="g7"></div><div class="ddu"><div>Driver display</div><div class="rows" id="d7"></div></div></div>
+          <div class="flowbar" id="fb7" aria-hidden="true"></div>
+          <div class="warn" id="w7" role="status"></div>
+        </section>
         <section class="sect" aria-label="WAP-7 cab controls">
           <h3 class="secthead">Cab controls</h3>
-          <div class="ctlrow"><span class="lbl">Driver</span>
-            <span class="seg2" role="group" aria-label="WAP-7 driver"><button type="button" class="btn" data-drv="w7" data-v="auto">Auto</button><button type="button" class="btn" data-drv="w7" data-v="me">Me</button></span></div>
           <div class="ctlrow"><label class="lbl" for="te7">Throttle, share of available pull</label><output id="te7out" class="big">100%</output></div>
           <input type="range" id="te7" min="0" max="100" step="5" value="100">
           <p class="hintsm">The driver asks for a share of the pull available at that speed, and the converters work out the voltage and frequency. The real lever also controls braking, which this run does not include.</p>
-        </section>
-        <section class="sect" aria-label="WAP-7 cab gauges">
-          <h3 class="secthead">Cab gauges</h3>
-          <div class="desk"><div class="speedbox"><svg id="sp7" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="speedo"><span id="v7">0</span><small>km/h</small></div></div><div class="gauges" id="g7"></div><p class="airnote">Each bogie, or wheeled frame, carries three motors. The meters show its pull as a percentage of the most it can give from a standstill. Green is for pulling and red is for braking, which this run does not include.</p><div class="ddu"><div>Driver display</div><div class="rows" id="d7"></div></div></div>
-          <div class="flowbar" id="fb7" aria-hidden="true"></div>
-          <div class="warn" id="w7" role="status"></div>
         </section>
         <details class="sect" data-pair="log"><summary class="secthead">Event log</summary><ul class="log" id="log7"></ul></details>
         <details class="sect" data-pair="in"><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r7"></div></details>
@@ -120,7 +103,11 @@
     </div>
   <details><summary>Notes on the simulator</summary>
     <div class="split even">
-      <div class="prose"><h3>What passengers feel</h3>
+      <div class="prose"><h3>Changing the voltage</h3>
+        <p>The normal supply is 25 kilovolts (kV). The WAP-7 has full power down to 22.5 kV and stops pulling below 16.5. Lower the voltage during a run to see how each locomotive copes. Holding a button changes it faster.</p>
+        <h3>Reading the gauges</h3>
+        <p>On the WAP-4, the coloured bands show the limits used in this simulator. On the WAP-7, each bogie, or wheeled frame, carries three motors, and the meters show its pull as a percentage of the most it can give from a standstill. Green is for pulling and red is for braking, which this run does not include.</p>
+        <h3>What passengers feel</h3>
         <p>Passengers do not notice the WAP-4's uneven pull. Each notch adds only about 10 to 50 kilonewtons to a train that weighs about 1,160 tonnes with its locomotive, and the extra pull fades over several seconds.</p>
         <p>The WAP-4's motors also soften jolts, because their pull drops as soon as the locomotive runs ahead of the train. The WAP-7 holds its pull steady, which is partly why a hard start can feel jerkier.</p></div>
       <div class="prose"><h3>Why 20 kV can beat 25 kV</h3>

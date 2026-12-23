@@ -1,13 +1,13 @@
 /* Poster fields for the page, cab instruments in the simulator. Tokens on :root with a dark-mode override. */
 :root{
   color-scheme:light;
-  --bg:#f3ecdd; --paper:#fffaf0; --ink:#1f2629; --muted:#59605f; --line:#c9bfa6;
+  --bg:#fefcf8; --paper:#f5f3ed; --ink:#1f2629; --muted:#59605f; --line:#d0ccc1;
   --power:#b84a17; --power-bg:#f6dfd0; --aux:#2a6883; --aux-bg:#d9e8ed; --ctrl:#5d4f9a; --ctrl-bg:#e5e1f4;
-  --air:#46702f; --air-bg:#e0ebd6; --cool:#75642a; --cool-bg:#efe6c6; --hotel:#9a3f7a; --hotel-bg:#f3e1ec; --grey-bg:#e9e2d0;
-  --maroon:#7b1e26; --cream:#f7ecd0; --yellow:#e0c48f; --maroon-field:#66343a; --slate:#28404a; --dark:#1f2629; --head:#7b1e26;
+  --air:#46702f; --air-bg:#e0ebd6; --cool:#75642a; --cool-bg:#efe6c6; --hotel:#9a3f7a; --hotel-bg:#f3e1ec; --grey-bg:#e6e3db;
+  --maroon:#7b1e26; --cream:#f7ecd0; --yellow:#e0c48f; --sky:#b9dde8; --black:#0e1011; --maroon-field:#66343a; --dark:#1f2629; --head:#7b1e26;
   --display:Jost,"Century Gothic",system-ui,sans-serif; --body:"Public Sans",system-ui,sans-serif; --mono:var(--body);
 }
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme:dark){.black{border-bottom:1px solid var(--line)}:root{
   color-scheme:dark;
   --bg:#171c1e; --paper:#20272a; --ink:#ece6d8; --muted:#a9aea8; --line:#434c4f;
   --power:#ef8a55; --power-bg:#3d2417; --aux:#6fb6d4; --aux-bg:#16313c; --ctrl:#a99be6; --ctrl-bg:#2a2545;
@@ -25,27 +25,25 @@ h3{font-size:20px;line-height:1.3}
 p{margin:0}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--aux);outline-offset:2px}
-.hero :focus-visible,.yellow>.in>:focus-visible{outline-color:var(--dark)}
-.maroon :focus-visible,.slate :focus-visible{outline-color:var(--yellow)}
+.hero :focus-visible{outline-color:var(--dark)}
+.maroon :focus-visible,.black :focus-visible{outline-color:var(--yellow)}
 figure :focus-visible,.card :focus-visible{outline-color:var(--aux)}
 
 /* Opening screen */
-.hero{background:var(--yellow);color:var(--dark)}
+.hero{background:var(--sky);color:var(--dark)}
 .top{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:6px;font-size:15px}
 .top a{flex:none;padding-block:10px;text-decoration:none}
 .top a:hover{text-decoration:underline}
 .intro{padding-block:26px 22px;display:grid;gap:12px;justify-items:start}
 .intro h1{color:var(--maroon);max-width:20em}
 .intro p{max-width:62ch}
-#heroart{display:block;width:100%;height:auto}
+#heroart{display:block;width:100%;height:auto;aspect-ratio:1440/640}
+@media (max-width:699px){#heroart{aspect-ratio:760/700}}
 @media (min-width:1100px){.intro{position:relative;z-index:1}#heroart{margin-top:-11vw}}
 
 /* Colour fields */
 .field>.in{padding-block:52px;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 .maroon{background:var(--maroon-field);color:var(--cream);--head:var(--cream)}
-.slate{background:var(--slate);color:var(--cream);--head:var(--cream)}
-.yellow{background:var(--yellow);color:var(--dark);--head:var(--maroon)}
-.maroon+.slate,.slate+.maroon{border-top:0}
 .head{display:grid;gap:6px}
 .prose{display:grid;gap:12px;align-content:start;max-width:64ch}
 .prose h3:not(:first-child){margin-top:12px}
@@ -57,7 +55,7 @@ figure :focus-visible,.card :focus-visible{outline-color:var(--aux)}
 .simp,.cap{font-size:14.5px}
 .simp{border-top:1px solid currentColor;padding-top:10px}
 .cap{color:var(--muted)}
-.maroon>.in>.cap,.slate>.in>.cap{color:inherit}
+.maroon>.in>.cap{color:inherit}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid currentColor}
 th{font-weight:600}
@@ -139,14 +137,13 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--power)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.primary{background:var(--maroon);border-color:var(--maroon);color:var(--cream)}
 .btn.sq{min-width:44px;padding-inline:10px}
-.howto{margin:0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
-.clock{margin-left:auto;display:inline-flex;align-items:baseline;gap:8px;font-size:15px}
+.clock{order:1;margin-left:auto;display:inline-flex;align-items:baseline;gap:8px;font-size:15px}
 .clock output{font-size:22px;font-weight:600}
 .inl{display:inline-flex;align-items:center;gap:8px;font-size:15px}
 select{font:16px var(--body);min-height:44px;padding:4px 8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:0}
-.ohectl,.ctlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ctlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ohev{font-size:22px;font-weight:600;min-width:4.6em;text-align:center}
-.ohezone{font-weight:600;min-height:1.6em}
+.ohezone{font-size:14.5px;color:var(--muted);min-height:1.6em}
 .hintsm{font-size:14.5px;color:var(--muted)}
 .simgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 @media (min-width:760px){.simgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.loco{grid-row:span 5;grid-template-rows:subgrid}}
@@ -166,7 +163,6 @@ output.big{font-size:18px;font-weight:600;min-width:4.2em;text-align:center}
 /* The desk keeps its enamel colours in both themes */
 .desk{background:#a5aba8;color:#1f2629;margin-inline:-16px;padding:16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:center}
 .liv4 .desk{background:#b3b5ab}
-@media (max-width:480px){.desk{grid-template-columns:minmax(0,1fr)}.speedbox{max-width:230px;margin:auto}}
 .speedbox{text-align:center}
 .speedbox svg{width:100%;height:auto;display:block}
 .rim{fill:#15191b}.dface{fill:#f8f6ee}
@@ -200,7 +196,6 @@ output.big{font-size:18px;font-weight:600;min-width:4.2em;text-align:center}
 @media (max-width:480px){.ddu .rows{grid-template-columns:minmax(0,1fr)}}
 .nr{grid-column:1/-1;background:#15191b;color:#f8f6ee;padding:12px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:15px}
 .nr output{font-size:26px;font-weight:600}
-.airnote{grid-column:1/-1;font-size:14px}
 .warn{font-weight:600;color:var(--power);min-height:1.6em}
 .flowbar{height:6px;background:var(--grey-bg)}
 .flowbar.live{background:repeating-linear-gradient(90deg,var(--power) 0 10px,transparent 10px 20px);background-size:20px 100%}
@@ -220,8 +215,11 @@ canvas{width:100%;height:220px;display:block}
 .k4{background:var(--power)}.k7{background:var(--aux)}
 .chead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
 
-/* Pages: a coloured band with the title, then content on cream */
-.sand{background:var(--yellow);color:var(--dark);--head:var(--maroon)}
+/* Pages: a band with the title (black, or a locomotive's livery), then content on near-white */
+/* WAP-7 livery: white body, red stripe */
+.seven{background:#f7f7f2;color:var(--dark);--head:var(--dark);border-bottom:10px solid #d3282c}
+.seven :focus-visible{outline-color:var(--dark)}
+.black{background:var(--black);color:#f6f5f1;--head:#fff}
 .band h1{color:var(--head)}
 .lead{padding-block:22px 34px;display:grid;gap:8px}
 .lead p{max-width:62ch}
@@ -246,3 +244,20 @@ main>.in>details[open]{padding-bottom:22px}
 .loco details.sect{display:block;padding-block:4px}
 .loco details.sect[open]{padding-bottom:18px}
 .closing{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:26px}
+/* Simulator page: one slim bar, then the gauges straight away */
+.volt{display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.volt .ohev{font-size:18px;min-width:4.3em}
+.simpage>.in{padding-top:14px;gap:12px}
+.simpage .simgrid,.simpage .two{margin-bottom:12px}
+.simpage .livhead{align-items:center;padding-block:5px}
+.drv{display:flex;align-items:center;gap:10px}
+.drv .btn{background:transparent;border-color:currentColor;color:inherit;min-height:44px}
+.drv .btn[aria-pressed=true]{background:var(--li);color:var(--lb);border-color:var(--li)}
+.simpage .gsect{padding-top:0}
+/* Phones: two rows of controls, and the dial stays beside the meters */
+@media (max-width:640px){
+  .simbar{gap:8px}.simbar .btn{padding-inline:12px}.simbar .btn.sq{padding-inline:8px}
+  .clock{order:0}.clock span,.inl span,.vl,#ohenom span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .volt{margin-left:auto}
+  .desk{gap:8px;padding-inline:8px;grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.travel span{font-size:10px}.liv4 .travel span{width:calc(100% - 14px)}.gauges{gap:4px;padding-inline:5px}.gl,.gv{font-size:11.5px;letter-spacing:-.02em}.gv small{font-size:10px}
+}

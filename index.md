@@ -1,4 +1,4 @@
-# WAP-4 vs WAP-7: how India's electric locomotives work
+# Two generations of mainstay electric traction: WAP4 vs WAP7
 
 On the WAP-4, the driver controls the motors by hand, turning a wheel one notch at a time. On the newer WAP-7, the driver asks for a certain amount of pull and computers do the rest. The WAP-7 can also return power to the grid when it brakes.
 
@@ -106,7 +106,7 @@ The rates shown are how often the power switches operate. The control computers 
 
 Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Let the computer drive, or take over one of them.
 
-- To watch, leave both drivers on Auto and press “Start from 0.”
+- To watch, leave both drivers on Auto and press Start.
 - To race, switch one locomotive to Me. The computer drives the other.
 - To test them, lower the voltage at the pantograph during a run and see how each one copes.
 
