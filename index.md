@@ -1,8 +1,8 @@
 # Two generations of mainstay electric traction: WAP4 vs WAP7
 
-The WAP-7 carries far more electronics than the older WAP-4, but that is only part of the story. What the driver asks of the locomotive, and what it asks of the driver, has changed too.
+The WAP-7 carries far more electronics than the older WAP-4. The way the driver works with the locomotive has changed fundamentally too.
 
-Underneath, the two work on different principles. The WAP-4 is, at heart, a transformer with an adjustable output. The WAP-7 is a waveform generator. This guide explains how each locomotive works and what changed between them.
+The two also run on different principles. The WAP-4 is a transformer with an adjustable output, while the WAP-7 is a waveform generator. This guide explains how each locomotive works and what changed between them.
 
 ## How the WAP-4 works
 
@@ -10,9 +10,9 @@ The motors can take only so much voltage and so much current. On the WAP-4, keep
 
 ### The basic idea
 
-At heart, the WAP-4 is a transformer with a movable tap. Each notch picks a share of the transformer's output voltage and sends it to the motors: notch 16 gives about half, and notch 32 gives all of it.
+The WAP-4 works as a transformer with a movable tap. Each notch picks a share of the transformer's output voltage and sends it to the motors: notch 16 gives about half, and notch 32 gives all of it.
 
-The motors need direct current, so the supply is rectified and smoothed on the way. But what the driver selects is, in essence, what the motors get.
+The motors need direct current, so the supply is rectified and smoothed on the way. Apart from those steps, the motors get the voltage the driver selects.
 
 ### From wire to wheels
 
@@ -25,7 +25,7 @@ The motors need direct current, so the supply is rectified and smoothed on the w
 
 ### Staying within the limits
 
-The WAP-4 has 32 notches, but a driver cannot simply run up through them. Each one puts more voltage on the motors, and the motors have limits.
+The WAP-4 has 32 notches, but a driver cannot run straight up through them. Each one puts more voltage on the motors, and the motors have limits.
 
 | What to watch | The limit |
 |---|---|
@@ -33,7 +33,7 @@ The WAP-4 has 32 notches, but a driver cannot simply run up through them. Each o
 | Motor voltage | 750 volts |
 | Grip | The wheels slip if the pull is more than the rails can hold |
 
-At a standstill, current is the problem. A motor that is barely turning offers little resistance, so even a few notches bring a rush of current. In this guide's [simulator](https://etraction.sriramp.me/drive), taking the fourth notch before the train has moved opens the main breaker and cuts the power.
+At a standstill, current is the problem. A motor that is barely turning does little to oppose the supply, so even a few notches bring a rush of current. In this guide's [simulator](https://etraction.sriramp.me/drive), taking the fourth notch before the train has moved opens the main breaker and cuts the power.
 
 So the driver takes a notch and watches the ammeter jump. As the train gains speed the current falls back, and only then is there room for another notch. This is repeated all the way up, with an eye on the ammeter, the voltmeters and any sign of wheel slip.
 
@@ -43,21 +43,21 @@ At higher speeds, voltage becomes the limit. From notch 20, the driver can use a
 
 The notches are not marked around the handwheel. It rests at N, for neutral, with a plus on one side and a minus on the other. Turned to plus, it adds one notch and springs back to N. Turned to minus, it takes one away and springs back again.
 
-Holding it over does not help. A relay allows one notch for each turn, and the wheel must return to N before the next. A separate indicator on the desk shows which notch the locomotive has reached.
+Holding the wheel over has no further effect. A relay allows one notch for each turn, and the wheel must return to N before the next. A separate indicator on the desk shows which notch the locomotive has reached.
 
-This account is simplified. Drivers do all this while also responding to signals, gradients and the feel of the train.
+This account is simplified. Drivers do all this while also responding to signals and gradients.
 
 This plan is a schematic. The larger equipment is placed according to railway and manufacturer documents, but the order of the smaller cabinets is approximate.
 
 ## How the WAP-7 works
 
-The WAP-7 starts with the same 25,000 volts. Fast electronic switches have replaced the tap changer, and computers, not the driver, keep the motors within their limits.
+The WAP-7 starts with the same 25,000 volts. Fast electronic switches have replaced the tap changer, and computers now keep the motors within their limits.
 
 ### The basic idea
 
 The WAP-7 puts a reservoir between the wire and the motors. It keeps a bank of capacitors charged from the overhead supply, then draws on that charge to build a new supply of its own.
 
-In effect, it is a waveform generator. The driver asks for an amount of pull, and the locomotive creates the waves, at the voltage and frequency, that will produce it.
+This makes it a waveform generator. The driver asks for an amount of pull, and the locomotive creates the waves, at the voltage and frequency, that will produce it.
 
 ### From wire to wheels
 
@@ -74,7 +74,7 @@ One lever controls both pulling and electric braking. Pushed forward, it asks fo
 
 The motors still have limits, but the driver no longer has to guard them. A driver can ask for full pull from a standstill. The computers bring the current up at a safe rate, hold the voltage in range and ease off if the wheels begin to slip.
 
-There are still meters on the desk, but the next move no longer depends on them. That leaves more of the driver's attention for the line ahead.
+There are still meters on the desk, but the driver does not have to check them before every change. That leaves more of the driver's attention for the line ahead.
 
 There are two traction converters, labelled SR1 and SR2, and each feeds three motors. If one fails, the locomotive can continue on the other. Select either one on the plan to look inside its cabinet.
 
@@ -90,7 +90,7 @@ Between the overhead wire and the WAP-7's motors sits a bank of capacitors held 
 - DC link: Held at about 2,800 volts
 - Motor side: The inverters and motors. They draw only on the DC link.
 
-It helps to think of the link as a reservoir. The line converters keep filling it, and the inverters draw from it to generate the waves that drive the motors. It is a small one, holding only a moment's worth of power, so it has to be refilled continuously.
+The link works like a reservoir. The line converters keep filling it, and the inverters draw from it to generate the waves that drive the motors. It is a small one, holding only a moment's worth of energy, so it has to be refilled continuously.
 
 The line converters hold the link at its set voltage, and the inverters never deal with the overhead wire directly. As far as the motors are concerned, the supply hardly changes.
 
@@ -130,7 +130,7 @@ The driver is part of the loop. Take a notch too soon and the current goes past 
 | Motor speed and current | Inverter voltage and frequency | 100 to 400 times a second |
 | Voltage spikes on the DC link | A resistor that burns off the excess | Only when needed |
 
-The driver is now outside the loop, setting the target for pull. These loops hold it, and keep the motors within their limits along the way.
+The driver is now outside the loop, setting the target for pull. These loops hold it and keep the motors within their limits.
 
 The rates shown are how often the power switches operate. The control computers run calculations of their own, at speeds the manual does not give.
 
@@ -160,7 +160,7 @@ The model covers acceleration only and treats all six motors as identical. The m
 
 ### What the driver no longer does
 
-On the WAP-4, every notch is a judgement. The driver checks the current, the voltage and the grip of the wheels, takes one step and checks again. On the WAP-7, the driver asks for pull or for braking, and the locomotive watches those limits itself.
+On the WAP-4, the driver has to judge every notch, checking the motor current, the voltage and the grip of the wheels first. On the WAP-7, the driver asks for pull or for braking, and the locomotive watches those limits itself.
 
 Good engineering often has this effect. A task that once needed constant attention becomes something people can rely on without thinking about it.
 

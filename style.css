@@ -1,17 +1,12 @@
-/* Poster fields for the page, cab instruments in the simulator. Tokens on :root with a dark-mode override. */
+/* Poster fields for the page, cab instruments in the simulator. The site is always dark, whatever the device setting. */
 :root{
-  color-scheme:light;
-  --bg:#fefcf8; --paper:#f5f3ed; --ink:#1f2629; --muted:#59605f; --line:#d0ccc1;
-  --power:#b84a17; --power-bg:#f6dfd0; --aux:#2a6883; --aux-bg:#d9e8ed; --ctrl:#5d4f9a; --ctrl-bg:#e5e1f4;
-  --air:#46702f; --air-bg:#e0ebd6; --cool:#75642a; --cool-bg:#efe6c6; --hotel:#9a3f7a; --hotel-bg:#f3e1ec; --grey-bg:#e6e3db;
-  --maroon:#7b1e26; --cream:#f7ecd0; --yellow:#e0c48f; --sky:#b9dde8; --black:#0e1011; --maroon-field:#66343a; --dark:#1f2629; --head:#7b1e26;
+  color-scheme:dark;
+  --bg:#14181a; --paper:#1e2528; --raised:#2b3438; --ink:#ece8de; --muted:#adb3ae; --line:#3d4649; --edge:#7d8788;
+  --power:#f08e5a; --power-bg:#41271a; --aux:#76bbd8; --aux-bg:#17343f; --ctrl:#b1a4ea; --ctrl-bg:#2d284a;
+  --air:#93c579; --air-bg:#22371b; --cool:#d6c273; --cool-bg:#393319; --hotel:#e394c9; --hotel-bg:#3e2135; --grey-bg:#2b3337;
+  --maroon:#7b1e26; --cream:#f7ecd0; --yellow:#e0c48f; --sky:#b9dde8; --black:#0b0d0e; --maroon-field:#5a2329; --dark:#1f2629; --head:#e0c48f;
   --display:Jost,"Century Gothic",system-ui,sans-serif; --body:"Public Sans",system-ui,sans-serif; --mono:var(--body);
 }
-@media (prefers-color-scheme:dark){.black{border-bottom:1px solid var(--line)}:root{
-  color-scheme:dark;
-  --bg:#171c1e; --paper:#20272a; --ink:#ece6d8; --muted:#a9aea8; --line:#434c4f;
-  --power:#ef8a55; --power-bg:#3d2417; --aux:#6fb6d4; --aux-bg:#16313c; --ctrl:#a99be6; --ctrl-bg:#2a2545;
-  --air:#8fc174; --air-bg:#1f3218; --cool:#d1bd6d; --cool-bg:#352f16; --hotel:#e08cc4; --hotel-bg:#3a1e31; --grey-bg:#2d3538; --head:#e0c48f}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -53,11 +48,11 @@ figure :focus-visible,.card :focus-visible{outline-color:var(--aux)}
 @media (min-width:820px){.split{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:48px}.split.even,.two{grid-template-columns:repeat(2,minmax(0,1fr))}.two{gap:22px}}
 @media (min-width:820px){.split:not(.even)>.prose{position:sticky;top:28px}}
 .simp,.cap{font-size:14.5px}
-.simp{border-top:1px solid currentColor;padding-top:10px}
+.simp{border-top:1px solid var(--edge);padding-top:10px}
 .cap{color:var(--muted)}
 .maroon>.in>.cap{color:inherit}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid currentColor}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--edge)}
 th{font-weight:600}
 figure,.card{margin:0;background:var(--paper);color:var(--ink);padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-width:0}
 .scroll{overflow-x:auto}
@@ -133,14 +128,14 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--power)}
 .chain .arw{text-align:center;color:var(--power);line-height:1.5}
 
 /* Simulator */
-.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--raised);border-color:var(--edge)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.primary{background:var(--maroon);border-color:var(--maroon);color:var(--cream)}
 .btn.sq{min-width:44px;padding-inline:10px}
 .clock{order:1;margin-left:auto;display:inline-flex;align-items:baseline;gap:8px;font-size:15px}
 .clock output{font-size:22px;font-weight:600}
 .inl{display:inline-flex;align-items:center;gap:8px;font-size:15px}
-select{font:16px var(--body);min-height:44px;padding:4px 8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:0}
+select{font:16px var(--body);min-height:44px;padding:4px 8px;border:1.5px solid var(--edge);background:var(--raised);color:var(--ink);border-radius:0}
 .ctlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ohev{font-size:22px;font-weight:600;min-width:4.6em;text-align:center}
 .ohezone{font-size:14.5px;color:var(--muted);min-height:1.6em}
@@ -218,11 +213,11 @@ canvas{width:100%;height:220px;display:block}
 .k4{background:var(--power)}.k7{background:var(--aux)}
 .chead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
 
-/* Pages: a band with the title (black, or a locomotive's livery), then content on near-white */
+/* Pages: a band with the title (black, or a locomotive's livery), then content on a dark page */
 /* WAP-7 livery: white body, red stripe */
 .seven{background:#f7f7f2;color:var(--dark);--head:var(--dark);border-bottom:10px solid #d3282c}
 .seven :focus-visible{outline-color:var(--dark)}
-.black{background:var(--black);color:#f6f5f1;--head:#fff}
+.black{background:var(--black);color:#f6f5f1;--head:#fff;border-bottom:1px solid var(--line)}
 .band h1{color:var(--head)}
 .lead{padding-block:22px 34px;display:grid;gap:8px}
 .lead p{max-width:62ch}
@@ -265,9 +260,12 @@ main>.in>details[open]{padding-bottom:22px}
   .desk{gap:8px;padding-inline:8px;grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.travel span{font-size:10px}.liv4 .travel span{width:calc(100% - 14px)}.gauges{gap:4px;padding-inline:5px}.gl,.gv{font-size:11.5px;letter-spacing:-.02em}.gv small{font-size:10px}
 }
 
-/* Soft shadows mark what can be pressed. They lift on hover and go flat when pressed or chosen. */
-.btn,.seg button,select{box-shadow:0 1px 2px rgb(0 0 0/.18),0 2px 5px rgb(0 0 0/.14)}
-.btn:hover,.seg button:hover,select:hover{box-shadow:0 2px 3px rgb(0 0 0/.2),0 4px 9px rgb(0 0 0/.18)}
-.btn:active,.btn:disabled,.btn[aria-pressed=true],.seg button:active,.seg button[aria-pressed=true]{box-shadow:none}
-.blk>rect,.part>rect{filter:drop-shadow(0 1px 1.5px rgb(0 0 0/.22))}
-@media (prefers-reduced-motion:no-preference){.btn,.seg button,select{transition:box-shadow .15s}}
+/* What can be pressed brightens under the pointer. Chosen and unavailable buttons stay as they are. */
+@media (hover:hover){
+  .btn:not(:disabled,[aria-pressed=true]):hover,.seg button:not([aria-pressed=true]):hover,select:hover{background:#435056;border-color:var(--ink)}
+  .btn.primary:hover{background:#a32a34;border-color:#a32a34}
+  .hero .ctas .btn:not(.primary):hover{background:#3a4448;border-color:#3a4448}
+  .drv .btn:not([aria-pressed=true]):hover{background:rgb(128 128 128/.35);border-color:currentColor}
+  .blk:hover>rect,.part:hover>rect{filter:brightness(1.45)}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.seg button,select{transition:background-color .15s,border-color .15s}.blk>rect,.part>rect{transition:filter .15s}}
