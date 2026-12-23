@@ -1,18 +1,18 @@
 # Two generations of mainstay electric traction: WAP4 vs WAP7
 
-The WAP-7 carries far more electronics than the older WAP-4. The way the driver works with the locomotive has changed fundamentally too.
+The WAP-7 carries far more electronics than the older WAP-4. The way the loco pilot works with the locomotive has changed fundamentally too.
 
 The two also run on different principles. The WAP-4 is a transformer with an adjustable output, while the WAP-7 is a waveform generator. This guide explains how each locomotive works and what changed between them.
 
 ## How the WAP-4 works
 
-The motors can take only so much voltage and so much current. On the WAP-4, keeping them within those limits while the train gathers speed is the driver's job.
+The motors can take only so much voltage and so much current. On the WAP-4, keeping them within those limits while the train gathers speed is the loco pilot's job.
 
 ### The basic idea
 
 The WAP-4 works as a transformer with a movable tap. Each notch picks a share of the transformer's output voltage and sends it to the motors: notch 16 gives about half, and notch 32 gives all of it.
 
-The motors need direct current, so the supply is rectified and smoothed on the way. Apart from those steps, the motors get the voltage the driver selects.
+The motors need direct current, so the supply is rectified and smoothed on the way. Apart from those steps, the motors get the voltage the loco pilot selects.
 
 ### From wire to wheels
 
@@ -25,7 +25,7 @@ The motors need direct current, so the supply is rectified and smoothed on the w
 
 ### Staying within the limits
 
-The WAP-4 has 32 notches, but a driver cannot run straight up through them. Each one puts more voltage on the motors, and the motors have limits.
+The WAP-4 has 32 notches, but a loco pilot, as Indian Railways calls its drivers, cannot run straight up through them. Each one puts more voltage on the motors, and the motors have limits.
 
 | What to watch | The limit |
 |---|---|
@@ -35,9 +35,9 @@ The WAP-4 has 32 notches, but a driver cannot run straight up through them. Each
 
 At a standstill, current is the problem. A motor that is barely turning does little to oppose the supply, so even a few notches bring a rush of current. In this guide's [simulator](https://etraction.sriramp.me/drive), taking the fourth notch before the train has moved opens the main breaker and cuts the power.
 
-So the driver takes a notch and watches the ammeter jump. As the train gains speed the current falls back, and only then is there room for another notch. This is repeated all the way up, with an eye on the ammeter, the voltmeters and any sign of wheel slip.
+So the loco pilot takes a notch and watches the ammeter jump. As the train gains speed the current falls back, and only then is there room for another notch. This is repeated all the way up, with an eye on the ammeter, the voltmeters and any sign of wheel slip.
 
-At higher speeds, voltage becomes the limit. From notch 20, the driver can use a second lever, marked MPS, to weaken the motors' magnetic field. That lets more current through without raising the voltage.
+At higher speeds, voltage becomes the limit. From notch 20, the loco pilot can use a second lever, marked MPS, to weaken the motors' magnetic field. That lets more current through without raising the voltage.
 
 ### A wheel that springs back
 
@@ -45,7 +45,7 @@ The notches are not marked around the handwheel. It rests at N, for neutral, wit
 
 Holding the wheel over has no further effect. A relay allows one notch for each turn, and the wheel must return to N before the next. A separate indicator on the desk shows which notch the locomotive has reached.
 
-This account is simplified. Drivers do all this while also responding to signals and gradients.
+This account is simplified. Loco pilots do all this while also responding to signals and gradients.
 
 This plan is a schematic. The larger equipment is placed according to railway and manufacturer documents, but the order of the smaller cabinets is approximate.
 
@@ -57,7 +57,7 @@ The WAP-7 starts with the same 25,000 volts. Fast electronic switches have repla
 
 The WAP-7 puts a reservoir between the wire and the motors. It keeps a bank of capacitors charged from the overhead supply, then draws on that charge to build a new supply of its own.
 
-This makes it a waveform generator. The driver asks for an amount of tractive effort, or pull at the wheels, and the locomotive creates the waves, at the voltage and frequency, that will produce it.
+This makes it a waveform generator. The loco pilot asks for an amount of tractive effort, or pull at the wheels, and the locomotive creates the waves, at the voltage and frequency, that will produce it.
 
 ### From wire to wheels
 
@@ -68,13 +68,13 @@ This makes it a waveform generator. The driver asks for an amount of tractive ef
 5. Inverters turn the DC back into AC, this time as three overlapping waves. These are the three phases that give this type of locomotive its name.
 6. Six induction motors turn the wheels. Their speed follows the frequency of the waves.
 
-### The driver's job
+### The loco pilot's job
 
-One lever controls both pulling and electric braking. Pushed forward, it asks for tractive effort. Drawn back, it asks for braking effort. Unlike the WAP-4's handwheel, it stays where the driver puts it.
+One lever controls both pulling and electric braking. Pushed forward, it asks for tractive effort. Drawn back, it asks for braking effort. Unlike the WAP-4's handwheel, it stays where the loco pilot puts it.
 
-The motors still have limits, but the driver no longer has to guard them. A driver can ask for full tractive effort from a standstill. The computers bring the current up at a safe rate, hold the voltage in range and ease off if the wheels begin to slip.
+The motors still have limits, but the loco pilot no longer has to guard them. A loco pilot can ask for full tractive effort from a standstill. The computers bring the current up at a safe rate, hold the voltage in range and ease off if the wheels begin to slip.
 
-There are still meters on the desk, but the driver does not have to check them before every change. That leaves more of the driver's attention for the line ahead.
+There are still meters on the desk, but the loco pilot does not have to check them before every change. That leaves more of the loco pilot's attention for the line ahead.
 
 There are two traction converters, labelled SR1 and SR2, and each feeds three motors. If one fails, the locomotive can continue on the other. Select either one on the plan to look inside its cabinet.
 
@@ -112,7 +112,7 @@ On a phone, scroll the drawings sideways to see the whole locomotive. Both locom
 
 ## What keeps each locomotive steady
 
-A feedback loop measures something, compares it with a target and makes a correction. Both locomotives depend on one. On the WAP-4, it runs through the driver.
+A feedback loop measures something, compares it with a target and makes a correction. Both locomotives depend on one. On the WAP-4, it runs through the loco pilot.
 
 ### On the WAP-4
 
@@ -120,7 +120,7 @@ Each notch sets a fixed voltage. But as the motors spin, they generate a voltage
 
 The next notch restores the current, and the cycle repeats. Plotted against speed, the tractive effort looks like the teeth of a saw. The pattern is easy to see in the [simulator](https://etraction.sriramp.me/drive), in the second chart.
 
-The driver is part of the loop. Take a notch too soon and the current goes past its limit. Wait too long and the train loses tractive effort. All of this happens at human speed: the simulator's automatic driver acts no more than once a second.
+The loco pilot is part of the loop. Take a notch too soon and the current goes past its limit. Wait too long and the train loses tractive effort. All of this happens at human speed: the simulator's automatic loco pilot acts no more than once a second.
 
 ### On the WAP-7
 
@@ -130,7 +130,7 @@ The driver is part of the loop. Take a notch too soon and the current goes past 
 | Motor speed and current | Inverter voltage and frequency | 100 to 400 times a second |
 | Voltage spikes on the DC link | A resistor that burns off the excess | Only when needed |
 
-The driver is now outside the loop, setting the target for tractive effort. These loops hold it and keep the motors within their limits.
+The loco pilot is now outside the loop, setting the target for tractive effort. These loops hold it and keep the motors within their limits.
 
 The rates shown are how often the power switches operate. The control computers run calculations of their own, at speeds the manual does not give.
 
@@ -138,7 +138,7 @@ The rates shown are how often the power switches operate. The control computers 
 
 Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Let the computer drive, or take over one of them.
 
-- To watch, leave both drivers on Auto and press Start.
+- To watch, leave both loco pilots on Auto and press Start.
 - To race, switch one locomotive to Me. The computer drives the other.
 - To test them, lower the voltage at the pantograph during a run and see how each one copes.
 
@@ -150,17 +150,17 @@ The WAP-4's motors also soften jolts, because their tractive effort drops as soo
 
 ### Why 20 kV can beat 25 kV
 
-A higher voltage in the wire does not always make the WAP-4 quicker. It also makes each notch a bigger step, so the driver may have to settle for one further below the 750-volt limit.
+A higher voltage in the wire does not always make the WAP-4 quicker. It also makes each notch a bigger step, so the loco pilot may have to settle for one further below the 750-volt limit.
 
 ### What the simulator leaves out
 
-The train is about 1,050 tonnes, or 22 modern LHB coaches, on level track. The automatic drivers accelerate as hard as the limits allow, which real drivers would not. On the WAP-4, the automatic driver drops a few notches before it uses the weak-field lever. Real drivers may do this differently.
+The train is about 1,050 tonnes, or 22 modern LHB coaches, on level track. The automatic loco pilots accelerate as hard as the limits allow, which real loco pilots would not. On the WAP-4, the automatic loco pilot drops a few notches before it uses the weak-field lever. Real loco pilots may do this differently.
 
 The model covers acceleration only and treats all six motors as identical. The motor constants and train resistance are estimates. Real cabs also have brake gauges, a battery meter and many more switches.
 
-### What the driver no longer does
+### What the loco pilot no longer does
 
-On the WAP-4, the driver has to judge every notch, checking the motor current, the voltage and the grip of the wheels first. On the WAP-7, the driver asks for tractive or braking effort, and the locomotive watches those limits itself.
+On the WAP-4, the loco pilot has to judge every notch, checking the motor current, the voltage and the grip of the wheels first. On the WAP-7, the loco pilot asks for tractive or braking effort, and the locomotive watches those limits itself.
 
 Good engineering often has this effect. A task that once needed constant attention becomes something people can rely on without thinking about it.
 
@@ -178,7 +178,7 @@ The interactive version, with the simulator, is at https://etraction.sriramp.me/
 - Transformer + tap changer: An oil-cooled transformer that weighs 12.2 tonnes and is rated at about 5,400 kVA. The tap changer sits on top. Its 32 positions raise the motor voltage in steps of about 32 volts, using heavy switches and resistors to move from one to the next.
 - Silicon rectifier 2: A second diode bridge, connected in parallel with the first on the AC side.
 - Smoothing reactors: Iron-cored coils that smooth the uneven DC from the rectifiers before it reaches the motors. Each is rated at 1,250 volts and 1,050 amperes and has its own blower.
-- Contactor & relay panels: Electrically operated switches and relays. They connect the motors, reverse their direction, change over to braking and weaken the motor fields when the driver moves the MPS lever.
+- Contactor & relay panels: Electrically operated switches and relays. They connect the motors, reverse their direction, change over to braking and weaken the motor fields when the loco pilot moves the MPS lever.
 - Blower 2 + oil cooling: A second blower for the traction motors, along with the pump and radiator that cool the transformer oil.
 - Arno converter: A rotating machine that turns a single-phase 415-volt supply into the three-phase power needed by the blowers and compressors. Many locomotives were later fitted with electronic converters instead.
 
@@ -191,7 +191,7 @@ The interactive version, with the simulator, is at https://etraction.sriramp.me/
 - Traction converter SR1: A stainless-steel cabinet that weighs 2.7 tonnes and stands about 2.1 metres tall. It holds everything needed to power the first bogie: line converters, the DC link and the inverters for three motors. The drawing below shows what is inside.
 - Traction converter SR2: Identical to SR1, it feeds the three motors on the second bogie. If one converter fails, the locomotive can continue on the other.
 - Cooling units & blowers: Radiators and blowers for the transformer oil and the converter coolant, along with the traction motor blowers. Conversions to IGBT equipment reused the radiator section that had cooled the older, oil-filled converters.
-- Hotel load converters: Two 500 kVA converters that supply the coaches with 750-volt, three-phase power, an arrangement known as head-on generation. Each coach steps the supply down to 415 volts. The driver turns it on with a switch marked BLHO, and must do so again after each neutral section, a short stretch of wire with no power. Only some WAP-7s have this equipment, and its position on this plan is approximate.
+- Hotel load converters: Two 500 kVA converters that supply the coaches with 750-volt, three-phase power, an arrangement known as head-on generation. Each coach steps the supply down to 415 volts. The loco pilot turns it on with a switch marked BLHO, and must do so again after each neutral section, a short stretch of wire with no power. Only some WAP-7s have this equipment, and its position on this plan is approximate.
 - Aux converter box 2: Two more 130 kVA auxiliary converters and the battery charger. If one of the three converters is taken out of use, the others share its load.
 - Control cubicle SB2: The second vehicle control computer. It acts as a backup and can take over from the first.
 
@@ -223,7 +223,7 @@ The explanations are simplified, and the simulator gives only a rough picture of
 
 ### Sources and photographs
 
-- [IRFCA: Inside WAP-4](https://irfca.org/members/sites/zubin/WAP4.html) by Zubin Dotivala. Captioned photographs of the machine room and the driver's desk.
+- [IRFCA: Inside WAP-4](https://irfca.org/members/sites/zubin/WAP4.html) by Zubin Dotivala. Captioned photographs of the machine room and the loco pilot's desk.
 - [IRFCA: Electric Loco Tap Changer Operation](https://irfca.org/docs/tapchanger.html). The source for how the WAP-4 takes one notch at a time.
 - [IRFCA: cab photos of electric locomotives](https://irfca.org/gallery/Locos/Electric/electric_cab_photos). Used as a reference for the simulator's instruments.
 - [Advanced Rail Controls: driver display manual (PDF)](https://www.arc.net.in/PDF/ARC_DOS_DDU_User_Manual.pdf). The source for the WAP-7's display in the simulator.

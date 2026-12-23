@@ -57,7 +57,7 @@
 
     <div class="simgrid">
       <div class="card loco liv4" id="L4">
-        <div class="livhead"><b>WAP-4</b><div class="drv"><span>Driver</span><span class="seg2" role="group" aria-label="WAP-4 driver"><button type="button" class="btn" data-drv="w4" data-v="auto">Auto</button><button type="button" class="btn" data-drv="w4" data-v="me">Me</button></span></div></div>
+        <div class="livhead"><b>WAP-4</b><div class="drv"><span>Loco pilot</span><span class="seg2" role="group" aria-label="WAP-4 loco pilot"><button type="button" class="btn" data-drv="w4" data-v="auto">Auto</button><button type="button" class="btn" data-drv="w4" data-v="me">Me</button></span></div></div>
         <section class="sect gsect" aria-label="WAP-4 cab gauges">
           <div class="desk"><div class="speedbox"><svg id="sp4" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="speedo"><span id="v4">0</span><small>km/h</small></div></div><div class="gauges" id="g4"></div><div class="nr"><span>Notch indicator</span><output id="nr4">0</output></div></div>
           <div class="flowbar" id="fb4" aria-hidden="true"></div>
@@ -80,7 +80,7 @@
         <details class="sect" data-pair="in"><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r4"></div></details>
       </div>
       <div class="card loco liv7" id="L7">
-        <div class="livhead"><b>WAP-7</b><div class="drv"><span>Driver</span><span class="seg2" role="group" aria-label="WAP-7 driver"><button type="button" class="btn" data-drv="w7" data-v="auto">Auto</button><button type="button" class="btn" data-drv="w7" data-v="me">Me</button></span></div></div>
+        <div class="livhead"><b>WAP-7</b><div class="drv"><span>Loco pilot</span><span class="seg2" role="group" aria-label="WAP-7 loco pilot"><button type="button" class="btn" data-drv="w7" data-v="auto">Auto</button><button type="button" class="btn" data-drv="w7" data-v="me">Me</button></span></div></div>
         <section class="sect gsect" aria-label="WAP-7 cab gauges">
           <div class="desk"><div class="speedbox"><svg id="sp7" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="speedo"><span id="v7">0</span><small>km/h</small></div></div><div class="gauges" id="g7"></div><div class="ddu"><div>Driver display</div><div class="rows" id="d7"></div></div></div>
           <div class="flowbar" id="fb7" aria-hidden="true"></div>
@@ -90,7 +90,7 @@
           <h3 class="secthead">Cab controls</h3>
           <div class="ctlrow"><label class="lbl" for="te7">Throttle, share of available tractive effort</label><output id="te7out" class="big">100%</output></div>
           <input type="range" id="te7" min="0" max="100" step="5" value="100">
-          <p class="hintsm">The driver asks for a share of the tractive effort (TE) available at that speed, and the lever stays where it is put. The computers keep the motors within their limits. The real lever also controls braking, which this run does not include.</p>
+          <p class="hintsm">The loco pilot asks for a share of the tractive effort (TE) available at that speed, and the lever stays where it is put. The computers keep the motors within their limits. The real lever also controls braking, which this run does not include.</p>
         </section>
         <details class="sect" data-pair="log"><summary class="secthead">Event log</summary><ul class="log" id="log7"></ul></details>
         <details class="sect" data-pair="in"><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r7"></div></details>
@@ -113,15 +113,15 @@
         <p>Passengers do not notice the WAP-4's uneven tractive effort. Each notch adds only about 10 to 50 kilonewtons to a train that weighs about 1,160 tonnes with its locomotive, and the extra effort fades over several seconds.</p>
         <p>The WAP-4's motors also soften jolts, because their tractive effort drops as soon as the locomotive runs ahead of the train. The WAP-7 holds its tractive effort steady, which is partly why a hard start can feel jerkier.</p></div>
       <div class="prose"><h3>Why 20 kV can beat 25 kV</h3>
-        <p>A higher voltage in the wire does not always make the WAP-4 quicker. It also makes each notch a bigger step, so the driver may have to settle for one further below the 750-volt limit.</p>
+        <p>A higher voltage in the wire does not always make the WAP-4 quicker. It also makes each notch a bigger step, so the loco pilot may have to settle for one further below the 750-volt limit.</p>
         <h3>What the simulator leaves out</h3>
-        <p>The train is about 1,050 tonnes, or 22 modern LHB coaches, on level track. The automatic drivers accelerate as hard as the limits allow, which real drivers would not. On the WAP-4, the automatic driver drops a few notches before it uses the weak-field lever. Real drivers may do this differently.</p>
+        <p>The train is about 1,050 tonnes, or 22 modern LHB coaches, on level track. The automatic loco pilots accelerate as hard as the limits allow, which real loco pilots would not. On the WAP-4, the automatic loco pilot drops a few notches before it uses the weak-field lever. Real loco pilots may do this differently.</p>
         <p>The model covers acceleration only and treats all six motors as identical. The motor constants and train resistance are estimates. Real cabs also have brake gauges, a battery meter and many more switches.</p></div>
     </div>
   </details>
-  <div class="closing"><h2>What the driver no longer does</h2>
+  <div class="closing"><h2>What the loco pilot no longer does</h2>
   <div class="prose wide big">
-    <p>On the WAP-4, the driver has to judge every notch, checking the motor current, the voltage and the grip of the wheels first. On the WAP-7, the driver asks for tractive or braking effort, and the locomotive watches those limits itself.</p>
+    <p>On the WAP-4, the loco pilot has to judge every notch, checking the motor current, the voltage and the grip of the wheels first. On the WAP-7, the loco pilot asks for tractive or braking effort, and the locomotive watches those limits itself.</p>
     <p>Good engineering often has this effect. A task that once needed constant attention becomes something people can rely on without thinking about it.</p>
   </div>
   </div>

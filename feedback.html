@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What keeps each locomotive steady | WAP-4 vs WAP-7</title>
-<meta name="description" content="A feedback loop measures something, compares it with a target and makes a correction. Both locomotives depend on one. On the WAP-4, it runs through the driver.">
+<meta name="description" content="A feedback loop measures something, compares it with a target and makes a correction. Both locomotives depend on one. On the WAP-4, it runs through the loco pilot.">
 <link rel="canonical" href="https://etraction.sriramp.me/feedback">
 <link rel="alternate" type="text/markdown" href="/index.md">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://etraction.sriramp.me/feedback">
 <meta property="og:title" content="What keeps each locomotive steady | WAP-4 vs WAP-7">
-<meta property="og:description" content="A feedback loop measures something, compares it with a target and makes a correction. Both locomotives depend on one. On the WAP-4, it runs through the driver.">
+<meta property="og:description" content="A feedback loop measures something, compares it with a target and makes a correction. Both locomotives depend on one. On the WAP-4, it runs through the loco pilot.">
 <meta property="og:image" content="https://etraction.sriramp.me/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Illustration: a maroon WAP-4 runs along an embankment with blue coaches while a white WAP-7 passes in the foreground with red coaches, among green paddy fields, palms and trees">
@@ -35,13 +35,13 @@
   </nav>
   <div class="in lead">
     <h1>What keeps each locomotive steady</h1>
-    <p>A feedback loop measures something, compares it with a target and makes a correction. Both locomotives depend on one. On the WAP-4, it runs through the driver.</p>
+    <p>A feedback loop measures something, compares it with a target and makes a correction. Both locomotives depend on one. On the WAP-4, it runs through the loco pilot.</p>
   </div>
 </header>
 
 <main class="field"><div class="in">
   <div class="two">
-    <figure class="liv4"><figcaption class="livhead"><b>WAP-4: corrected by the driver</b></figcaption><svg class="loop" id="loop4" viewBox="0 0 360 250" role="img" aria-label="Loop: motors, meters, driver, tap changer, back to motors"></svg></figure>
+    <figure class="liv4"><figcaption class="livhead"><b>WAP-4: corrected by the loco pilot</b></figcaption><svg class="loop" id="loop4" viewBox="0 0 360 250" role="img" aria-label="Loop: motors, meters, loco pilot, tap changer, back to motors"></svg></figure>
     <figure class="liv7"><figcaption class="livhead"><b>WAP-7: corrected by computer</b></figcaption><svg class="loop" id="loop7" viewBox="0 0 360 250" role="img" aria-label="Loop: motors and DC link, sensors, control rack, converters, back to motors and DC link"></svg></figure>
   </div>
   <div class="split even">
@@ -49,7 +49,7 @@
       <h3>On the WAP-4</h3>
       <p>Each notch sets a fixed voltage. But as the motors spin, they generate a voltage of their own that opposes the supply. It rises with speed, so less current flows and the tractive effort, the force that pulls the train, drops away. It falls faster than the current does, because that same current creates the motors' magnetic field.</p>
       <p>The next notch restores the current, and the cycle repeats. Plotted against speed, the tractive effort looks like the teeth of a saw. The pattern is easy to see in the <a href="drive.html">simulator</a>, in the second chart.</p>
-      <p>The driver is part of the loop. Take a notch too soon and the current goes past its limit. Wait too long and the train loses tractive effort. All of this happens at human speed: the simulator's automatic driver acts no more than once a second.</p>
+      <p>The loco pilot is part of the loop. Take a notch too soon and the current goes past its limit. Wait too long and the train loses tractive effort. All of this happens at human speed: the simulator's automatic loco pilot acts no more than once a second.</p>
     </div>
     <div class="prose">
       <h3>On the WAP-7</h3>
@@ -61,7 +61,7 @@
           <tr><td>Voltage spikes on the DC link</td><td>A resistor that burns off the excess</td><td>Only when needed</td></tr>
         </tbody>
       </table>
-      <p>The driver is now outside the loop, setting the target for tractive effort. These loops hold it and keep the motors within their limits.</p>
+      <p>The loco pilot is now outside the loop, setting the target for tractive effort. These loops hold it and keep the motors within their limits.</p>
       <p class="simp">The rates shown are how often the power switches operate. The control computers run calculations of their own, at speeds the manual does not give.</p>
     </div>
   </div>

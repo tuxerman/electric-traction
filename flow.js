@@ -4,8 +4,8 @@ const S7=side(document.getElementById("o7"),cfg7("o7"));
 const S4=side(document.getElementById("o4"),cfg4("o4"));
 let mode="motor";
 const CH={
- "WAP-4":{motor:[["Overhead wire","25 kV, 50 Hz"],["Pantograph + main breaker (DJ)","on the roof"],["Transformer + tap changer","32 notches, chosen by the driver"],["Silicon rectifiers","diodes, which pass power one way only"],["Smoothing reactors (SL)","iron-cored chokes under the floor"],["Line contactors + reverser","direction set by switching"],["6 DC series motors","HS15250A, 630 kW, 750 V each"]],
-       motorCap:"Every change in voltage is a physical step. When the voltage in the wire drops, so does the motor voltage, until the driver takes another notch.",
+ "WAP-4":{motor:[["Overhead wire","25 kV, 50 Hz"],["Pantograph + main breaker (DJ)","on the roof"],["Transformer + tap changer","32 notches, chosen by the loco pilot"],["Silicon rectifiers","diodes, which pass power one way only"],["Smoothing reactors (SL)","iron-cored chokes under the floor"],["Line contactors + reverser","direction set by switching"],["6 DC series motors","HS15250A, 630 kW, 750 V each"]],
+       motorCap:"Every change in voltage is a physical step. When the voltage in the wire drops, so does the motor voltage, until the loco pilot takes another notch.",
        brake:[["6 DC motors as generators","fields fed from the rectifier at a low notch"],["Braking contactors","reconnect the armatures"],["Roof resistor grids","blower-cooled"],["Heat to the air","the energy is lost"]],
        brakeCap:"The diodes cannot pass power back to the wire, so the energy is lost. The braking effect also fades at low speed."},
  "WAP-7":{motor:[["Overhead wire","25 kV, 50 Hz"],["Pantograph + main breaker (VCB)","on the roof"],["Main transformer","four 1269 V windings, no taps"],["Four-quadrant line converters (4QC)","IGBT, 250 Hz, unity power factor"],["DC link","held at about 2,800 V"],["Motor inverters","variable voltage and frequency, 0–2180 V"],["6 induction motors","3 per converter"]],
