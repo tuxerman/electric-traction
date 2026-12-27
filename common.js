@@ -6,14 +6,14 @@ function side(svg,cfg){
   const defs=el("defs",{});const m=el("marker",{id:"ah"+cfg.k,viewBox:"0 0 10 10",refX:"7",refY:"5",markerWidth:"4",markerHeight:"4",orient:"auto"});
   m.append(el("path",{d:"M1 1L9 5L1 9z",style:"fill:var(--power)"}));defs.append(m);svg.append(defs);
   // The machine room is drawn cut open. The painted cabs, the running gear and the wire follow the true outlines and proportions.
-  const add=(n,a)=>{const e=el(n,a);svg.append(e);return e},w7=cfg.livery===7,metal="#6c777b",dark="#2b3438",glass="#33444b";
+  const add=(n,a)=>{const e=el(n,a);svg.append(e);return e},w7=cfg.livery===7,metal="#6c777b",dark="#12171a",glass="#33444b";
   add("path",{d:"M0 279H900",stroke:"var(--edge)","stroke-width":5});
   add("path",{d:"M0 22H900",stroke:"var(--muted)","stroke-width":2});
   txt(svg,892,40,"Overhead wire, 25 kV",{a:"end",fill:"var(--muted)"});
   // both ends match: draw one and mirror it
   for(const t of ["","matrix(-1 0 0 1 900 0)"]){
     const g=add("g",t?{transform:t}:{}),p=(d,fill)=>g.append(el("path",{d,fill}));
-    p(w7?"M24 200H70V222L62 256H30L24 222z":"M27 188H101V206H78L68 257H37z",w7?dark:"#3a454a");p(`M8 205h4v18h-4zM12 210h${w7?14:22}v8H12z`,metal);
+    p(w7?"M24 200H70V222L62 256H30L24 222z":"M27 188H101V206H78L68 257H37z",dark);p(`M8 205h4v18h-4zM12 210h${w7?14:22}v8H12z`,metal);
     if(w7){
       p("M20 190L24 160L40 92H101V190z","#f6f6f2");p("M22.9 168L24 160L25.2 155H101V168z","#d7262e");
       p("M40 92L74 78H101V92z","#aab4b6");p("M60 71H82L79 78H70z",metal);
