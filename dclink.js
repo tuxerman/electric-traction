@@ -9,7 +9,7 @@ function showLink(){
   const set=(k,t,f)=>{document.getElementById("lv-"+k).textContent=t;document.getElementById(`lv-${k}-b`).style.width=f*100+"%"};
   set("line",V.toFixed(1)+" kV",V/27.5);set("w4",Math.round(w4)+" V",V/27.5);
   set("dc",cut?"Not regulated":"2,800 V",cut?0:1);set("p7",Math.round(p7*100)+"%",p7);
-  document.getElementById("lvmsg").textContent=cut?"The voltage is too low for the converters, and the WAP-7 stops pulling.":V<22.5?"The DC link holds steady, but the WAP-7 has less power to offer. The WAP-4's motor voltage has dropped with the supply.":"The DC link holds steady and the WAP-7 has full power. The WAP-4's motor voltage rises and falls with the supply.";
+  document.getElementById("lvmsg").textContent=cut?"The voltage is too low for the converters and the WAP-7 stops pulling.":V<22.5?"The DC link holds steady but the WAP-7 has less power to offer. The WAP-4's motor voltage has dropped with the supply.":"The DC link holds steady and the WAP-7 has full power. The WAP-4's motor voltage rises and falls with the supply.";
 }
 lv.addEventListener("input",showLink);showLink();
 }

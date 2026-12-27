@@ -14,7 +14,7 @@ function init(){
   for(const id of ["log4","log7"])$(id).innerHTML="";
   $("result").textContent="";wheelN=0;wheelHeld=false;clearTimeout(wheelT);turn(0);
   if(isAuto("w7"))teLogged=100;
-  for(const k of ["w4","w7"])log(k==="w4"?"log4":"log7",`${isAuto(k)?"The computer is driving":"You are driving"}, with ${lineV.toFixed(1)} kV at the pantograph`);
+  for(const k of ["w4","w7"])log(k==="w4"?"log4":"log7",`${isAuto(k)?"The computer is driving":"You are driving"} with ${lineV.toFixed(1)} kV at the pantograph`);
 }
 function log(which,msg){
   const ul=$(which),li=document.createElement("li");
@@ -169,7 +169,7 @@ function render(){
   setGauge("g7","b1",d.TE/TEMAX7*100);setGauge("g7","b2",d.TE/TEMAX7*100);
   setGauge("g7","kv",V,V<16.5?"bad":V<22.5?"warnm":"");
   setSpeedo(7,w7.v);
-  $("w7").textContent=w7.low?"The supply is below 16.5 kV, so power to the motors is cut.":V<22.5&&w7.TE>0?`Power is limited to ${Math.round(100*V/22.5)}%, but the DC link still holds 2,800 V.`:"";
+  $("w7").textContent=w7.low?"Power to the motors is cut because the supply is below 16.5 kV.":V<22.5&&w7.TE>0?`Power is limited to ${Math.round(100*V/22.5)}% but the DC link still holds 2,800 V.`:"";
   for(const [id,p] of [["fb4",P4],["fb7",d.Pm]]){const fb=$(id);fb.style.setProperty("--dur",p>50?Math.max(0.25,2.4-p/2200)+"s":"0s");fb.classList.toggle("live",p>50&&S.running)}
   for(const b of [$("n4up"),$("n4dn"),...document.querySelectorAll("[data-mps]")])b.disabled=isAuto("w4");
   $("te7").disabled=isAuto("w7");
@@ -223,8 +223,8 @@ $("simrun").onclick=()=>{init();start();showGauges()};
 $("simpause").onclick=()=>{if(S.running){S.running=false;$("simpause").textContent="Resume";render()}else start()};
 $("simreset").onclick=()=>{S.running=false;init();render()};
 function zone(V){
-  const p=Math.round(100*Math.abs(V/25-1)),four=`At the same notch, the WAP-4's motors get ${p}% ${V<25?"less":"more"} voltage than normal.`;
-  if(V<16.5)return `Too low for the WAP-7's converters, which have cut power to the motors. ${four}`;
+  const p=Math.round(100*Math.abs(V/25-1)),four=`The WAP-4's motors get ${p}% ${V<25?"less":"more"} voltage than normal at the same notch.`;
+  if(V<16.5)return `Too low for the WAP-7's converters. They have cut power to the motors. ${four}`;
   if(V===16.5)return "The lowest voltage the WAP-7's converters can use.";
   if(V<22.5)return `The WAP-7 is limited to ${Math.round(100*V/22.5)}% of its power. ${four}`;
   if(V<25)return `The WAP-7 still has full power. ${four}`;

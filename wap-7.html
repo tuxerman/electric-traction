@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the WAP-7 works | WAP-4 vs WAP-7</title>
-<meta name="description" content="The WAP-7 starts with the same 25,000 volts. Fast electronic switches have replaced the tap changer, and computers now keep the motors within their limits.">
+<meta name="description" content="The WAP-7 starts with the same 25,000 volts but replaces the tap changer with fast electronic switches. Computers now keep the motors within their limits.">
 <link rel="canonical" href="https://etraction.sriramp.me/wap-7">
 <link rel="alternate" type="text/markdown" href="/index.md">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://etraction.sriramp.me/wap-7">
 <meta property="og:title" content="How the WAP-7 works | WAP-4 vs WAP-7">
-<meta property="og:description" content="The WAP-7 starts with the same 25,000 volts. Fast electronic switches have replaced the tap changer, and computers now keep the motors within their limits.">
+<meta property="og:description" content="The WAP-7 starts with the same 25,000 volts but replaces the tap changer with fast electronic switches. Computers now keep the motors within their limits.">
 <meta property="og:image" content="https://etraction.sriramp.me/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Illustration: a maroon WAP-4 runs along an embankment with blue coaches while a white WAP-7 passes in the foreground with red coaches, among green paddy fields, palms and trees">
@@ -35,7 +35,7 @@
   </nav>
   <div class="in lead">
     <h1>How the WAP-7 works</h1>
-    <p>The WAP-7 starts with the same 25,000 volts. Fast electronic switches have replaced the tap changer, and computers now keep the motors within their limits.</p>
+    <p>The WAP-7 starts with the same 25,000 volts but replaces the tap changer with fast electronic switches. Computers now keep the motors within their limits.</p>
   </div>
 </header>
 
@@ -43,22 +43,22 @@
   <div class="split">
     <div class="prose">
       <h3>The basic idea</h3>
-      <p>The WAP-7 puts a reservoir between the wire and the motors. It keeps a bank of capacitors charged from the overhead supply, then draws on that charge to build a new supply of its own.</p>
-      <p>This makes it a waveform generator. The loco pilot asks for an amount of tractive effort, or pull at the wheels, and the locomotive creates the waves, at the voltage and frequency, that will produce it.</p>
+      <p>The WAP-7 puts a reservoir between the wire and the motors. It keeps a bank of capacitors charged from the overhead supply and draws on that charge to build a new supply of its own.</p>
+      <p>This makes it a waveform generator. The loco pilot asks for a certain tractive effort and the locomotive generates waves at the voltage and frequency needed to produce it.</p>
       <h3>From wire to wheels</h3>
       <ol>
-        <li>The pantograph collects alternating current (AC) from the overhead wire, as on the WAP-4.</li>
-        <li>A transformer under the floor lowers the voltage. It has no tap changer.</li>
-        <li>Line converters turn the AC into direct current (DC). They use electronic switches called IGBTs and, unlike the WAP-4's diodes, can pass power in both directions.</li>
-        <li>A bank of capacitors, known as the DC link, holds that supply at a steady 2,800 volts or so.</li>
-        <li>Inverters turn the DC back into AC, this time as three overlapping waves. These are the three phases that give this type of locomotive its name.</li>
-        <li>Six induction motors turn the wheels. Their speed follows the frequency of the waves.</li>
+        <li>The pantograph collects AC from the overhead wire as it does on the WAP-4.</li>
+        <li>A transformer under the floor steps the voltage down. It has no tap changer.</li>
+        <li>Line converters turn the AC into DC using electronic switches called IGBTs. Unlike the WAP-4's diodes, these converters can pass power in both directions.</li>
+        <li>A bank of capacitors known as the DC link holds that supply steady at about 2,800 volts.</li>
+        <li>Inverters turn the DC back into AC in the form of three overlapping waves. These are the three phases that give this type of locomotive its name.</li>
+        <li>Six induction motors turn the wheels at a speed that follows the frequency of the waves.</li>
       </ol>
       <h3>The loco pilot's job</h3>
-      <p>One lever controls both pulling and electric braking. Pushed forward, it asks for tractive effort. Drawn back, it asks for braking effort. Unlike the WAP-4's handwheel, it stays where the loco pilot puts it.</p>
-      <p>The motors still have limits, but the loco pilot no longer has to guard them. A loco pilot can ask for full tractive effort from a standstill. The computers bring the current up at a safe rate, hold the voltage in range and ease off if the wheels begin to slip.</p>
-      <p>There are still meters on the desk, but the loco pilot does not have to check them before every change. That leaves more of the loco pilot's attention for the line ahead.</p>
-      <p>There are two traction converters, labelled SR1 and SR2, and each feeds three motors. If one fails, the locomotive can continue on the other. Select either one on the plan to look inside its cabinet.</p>
+      <p>One lever controls both pulling and electric braking. The loco pilot pushes it forward for tractive effort and draws it back for braking effort. It stays where it is put, unlike the WAP-4's handwheel.</p>
+      <p>The motors still have limits but the loco pilot no longer has to guard them. It is fine to ask for full tractive effort from a standstill because the computers bring the current up at a safe rate. They also hold the voltage in range and ease off if the wheels begin to slip.</p>
+      <p>There are still meters on the desk but the loco pilot does not have to check them before every change. That leaves more attention for the line ahead.</p>
+      <p>Two traction converters labelled SR1 and SR2 feed three motors each. The locomotive can continue on one if the other fails. Select either one on the plan to look inside its cabinet.</p>
       <p class="simp">This account is simplified. The locomotive also has auxiliary converters, cooling circuits and protection systems. The plan shows where the main ones are.</p>
     </div>
     <figure class="liv7">
@@ -76,7 +76,7 @@
     <span><i class="sw" style="background:var(--hotel)"></i>Coach (hotel) power</span>
     <span><i class="sw dash"></i>Under the floor or on the roof</span>
   </div>
-  <p class="cap">This plan is a schematic. The larger equipment is placed according to railway and manufacturer documents, but the order of the smaller cabinets is approximate. The WAP-7 is shown with the newer IGBT type of converter.</p>
+  <p class="cap">This plan is a schematic. The larger equipment is placed according to railway and manufacturer documents but the order of the smaller cabinets is approximate. The WAP-7 is shown with the newer IGBT type of converter.</p>
   <dialog class="panel pop" id="panel" aria-labelledby="ptitle"></dialog>
 
 </div></main>

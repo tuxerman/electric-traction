@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drive them yourself | WAP-4 vs WAP-7</title>
-<meta name="description" content="Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Let the computer drive, or take over one of them.">
+<meta name="description" content="Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Let the computer drive or take over one of them yourself.">
 <link rel="canonical" href="https://etraction.sriramp.me/drive">
 <link rel="alternate" type="text/markdown" href="/index.md">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://etraction.sriramp.me/drive">
 <meta property="og:title" content="Drive them yourself | WAP-4 vs WAP-7">
-<meta property="og:description" content="Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Let the computer drive, or take over one of them.">
+<meta property="og:description" content="Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Let the computer drive or take over one of them yourself.">
 <meta property="og:image" content="https://etraction.sriramp.me/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Illustration: a maroon WAP-4 runs along an embankment with blue coaches while a white WAP-7 passes in the foreground with red coaches, among green paddy fields, palms and trees">
@@ -35,7 +35,7 @@
   </nav>
   <div class="in lead">
     <h1>Drive them yourself</h1>
-    <p>Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Press Start to watch the computer drive both, or switch one to Me and race it.</p>
+    <p>Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Press Start to watch the computer drive both or switch one to Me and race it.</p>
   </div>
 </header>
 
@@ -74,7 +74,7 @@
           <div class="ctlrow"><span class="lbl">Weak-field lever (MPS)</span>
             <span class="seg2" role="group" aria-label="Weak-field lever position">
               <button type="button" class="btn sq" data-mps="0">0</button><button type="button" class="btn sq" data-mps="1">1</button><button type="button" class="btn sq" data-mps="2">2</button></span></div>
-          <p class="hintsm">Each turn gives one notch, up or down, and the wheel springs back to N. Before taking another, check that the current is below 900 A and the voltage below 750 V. From notch 20, the MPS lever can weaken the motors' magnetic field.</p>
+          <p class="hintsm">Each turn gives one notch up or down and the wheel springs back to N. Check that the current is below 900 A and the voltage below 750 V before taking another. From notch 20 the MPS lever can weaken the motors' magnetic field.</p>
         </section>
         <details class="sect" data-pair="log"><summary class="secthead">Event log</summary><ul class="log" id="log4"></ul></details>
         <details class="sect" data-pair="in"><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r4"></div></details>
@@ -88,9 +88,9 @@
         </section>
         <section class="sect" aria-label="WAP-7 cab controls">
           <h3 class="secthead">Cab controls</h3>
-          <div class="ctlrow"><label class="lbl" for="te7">Throttle, share of available tractive effort</label><output id="te7out" class="big">100%</output></div>
+          <div class="ctlrow"><label class="lbl" for="te7">Throttle (share of available tractive effort)</label><output id="te7out" class="big">100%</output></div>
           <input type="range" id="te7" min="0" max="100" step="5" value="100">
-          <p class="hintsm">The loco pilot asks for a share of the tractive effort (TE) available at that speed, and the lever stays where it is put. The computers keep the motors within their limits. The real lever also controls braking, which this run does not include.</p>
+          <p class="hintsm">The loco pilot asks for a share of the tractive effort (TE) available at that speed and the lever stays where it is put. The computers keep the motors within their limits. The real lever also controls braking but this run does not include it.</p>
         </section>
         <details class="sect" data-pair="log"><summary class="secthead">Event log</summary><ul class="log" id="log7"></ul></details>
         <details class="sect" data-pair="in"><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r7"></div></details>
@@ -107,21 +107,21 @@
       <div class="prose"><h3>Changing the voltage</h3>
         <p>The normal supply is 25 kilovolts (kV). The WAP-7 has full power down to 22.5 kV and stops pulling below 16.5. Lower the voltage during a run to see how each locomotive copes. Holding a button changes it faster.</p>
         <h3>Reading the gauges</h3>
-        <p>On the WAP-4, the coloured bands show the limits used in this simulator. On the WAP-7, each bogie, or wheeled frame, carries three motors, and the meters show its tractive effort as a percentage of the most it can give from a standstill. Green is for tractive effort and red is for braking effort, which this run does not include.</p>
+        <p>The coloured bands on the WAP-4's meters show the limits used in this simulator. Each WAP-7 bogie carries three motors and the meters show its tractive effort as a percentage of the most it can give from a standstill. Green is for tractive effort. Red is for braking effort, which this run does not include.</p>
         <p>The WAP-7's display is based on the manual for one make of screen fitted to these locomotives. TE/BE stands for tractive or braking effort. W is the effort demanded and X is the effort achieved. The real screen also shows speed, brake pressures and the state of other equipment.</p>
         <h3>What passengers feel</h3>
-        <p>Passengers do not notice the WAP-4's uneven tractive effort. Each notch adds only about 10 to 50 kilonewtons to a train that weighs about 1,160 tonnes with its locomotive, and the extra effort fades over several seconds.</p>
-        <p>The WAP-4's motors also soften jolts, because their tractive effort drops as soon as the locomotive runs ahead of the train. The WAP-7 holds its tractive effort steady, which is partly why a hard start can feel jerkier.</p></div>
+        <p>Passengers do not notice the WAP-4's uneven tractive effort. Each notch adds only about 10 to 50 kilonewtons to a train that weighs about 1,160 tonnes with its locomotive. The extra effort then fades over several seconds.</p>
+        <p>The WAP-4's motors also soften jolts because their tractive effort drops as soon as the locomotive runs ahead of the train. The WAP-7 holds its tractive effort steady. This is partly why a hard start can feel jerkier.</p></div>
       <div class="prose"><h3>Why 20 kV can beat 25 kV</h3>
-        <p>A higher voltage in the wire does not always make the WAP-4 quicker. It also makes each notch a bigger step, so the loco pilot may have to settle for one further below the 750-volt limit.</p>
+        <p>A higher voltage in the wire does not always make the WAP-4 quicker. It also makes each notch a bigger step and the loco pilot may have to settle for one that is further below the 750-volt limit.</p>
         <h3>What the simulator leaves out</h3>
-        <p>The train is about 1,050 tonnes, or 22 modern LHB coaches, on level track. The automatic loco pilots accelerate as hard as the limits allow, which real loco pilots would not. On the WAP-4, the automatic loco pilot drops a few notches before it uses the weak-field lever. Real loco pilots may do this differently.</p>
+        <p>The train is made up of about 22 modern LHB coaches weighing 1,050 tonnes and runs on level track. The automatic loco pilots accelerate as hard as the limits allow, which real loco pilots would not do. The one on the WAP-4 drops a few notches before it uses the weak-field lever. Real loco pilots may do this differently.</p>
         <p>The model covers acceleration only and treats all six motors as identical. The motor constants and train resistance are estimates. Real cabs also have brake gauges, a battery meter and many more switches.</p></div>
     </div>
   </details>
   <div class="closing"><h2>What the loco pilot no longer does</h2>
   <div class="prose wide big">
-    <p>On the WAP-4, the loco pilot has to judge every notch, checking the motor current, the voltage and the grip of the wheels first. On the WAP-7, the loco pilot asks for tractive or braking effort, and the locomotive watches those limits itself.</p>
+    <p>On the WAP-4 the loco pilot has to judge every notch by first checking the motor current, the voltage and the grip of the wheels. On the WAP-7 the loco pilot asks for tractive or braking effort and the locomotive watches those limits itself.</p>
     <p>Good engineering often has this effect. A task that once needed constant attention becomes something people can rely on without thinking about it.</p>
   </div>
   </div>

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The DC link: one steady voltage | WAP-4 vs WAP-7</title>
-<meta name="description" content="Between the overhead wire and the WAP-7's motors sits a bank of capacitors held at about 2,800 volts. It allows the two sides to work independently.">
+<meta name="description" content="A bank of capacitors held at about 2,800 volts sits between the overhead wire and the WAP-7's motors. It allows the two sides to work independently.">
 <link rel="canonical" href="https://etraction.sriramp.me/dc-link">
 <link rel="alternate" type="text/markdown" href="/index.md">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://etraction.sriramp.me/dc-link">
 <meta property="og:title" content="The DC link: one steady voltage | WAP-4 vs WAP-7">
-<meta property="og:description" content="Between the overhead wire and the WAP-7's motors sits a bank of capacitors held at about 2,800 volts. It allows the two sides to work independently.">
+<meta property="og:description" content="A bank of capacitors held at about 2,800 volts sits between the overhead wire and the WAP-7's motors. It allows the two sides to work independently.">
 <meta property="og:image" content="https://etraction.sriramp.me/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Illustration: a maroon WAP-4 runs along an embankment with blue coaches while a white WAP-7 passes in the foreground with red coaches, among green paddy fields, palms and trees">
@@ -35,7 +35,7 @@
   </nav>
   <div class="in lead">
     <h1>The DC link: one steady voltage</h1>
-    <p>Between the overhead wire and the WAP-7's motors sits a bank of capacitors held at about 2,800 volts. It allows the two sides to work independently.</p>
+    <p>A bank of capacitors held at about 2,800 volts sits between the overhead wire and the WAP-7's motors. It allows the two sides to work independently.</p>
   </div>
 </header>
 
@@ -47,11 +47,11 @@
   </div>
   <div class="split even">
     <div class="prose">
-      <p>The link works like a reservoir. The line converters keep filling it, and the inverters draw from it to generate the waves that drive the motors. It is a small one, holding only a moment's worth of energy, so it has to be refilled continuously.</p>
-      <p>The line converters hold the link at its set voltage, and the inverters never deal with the overhead wire directly. As far as the motors are concerned, the supply hardly changes.</p>
-      <p>Software engineers will recognise the arrangement. The DC link is a decoupling layer, and it works much like a service with a service-level objective, a stated standard that other systems can plan around. As long as the input stays within range, the output holds steady.</p>
-      <p>There are limits. When the wire drops below about 22.5 kilovolts, the link holds its voltage but the locomotive has less power to offer. Below about 16.5 kilovolts, the converters can no longer regulate the link, and power to the motors is cut.</p>
-      <p>The WAP-4 has no such buffer. When the voltage in the wire drops, its motors feel it at once.</p>
+      <p>The link works like a reservoir. The line converters keep filling it while the inverters draw from it to generate the waves that drive the motors. It holds only a moment's worth of energy and has to be refilled continuously.</p>
+      <p>The line converters hold the link at its set voltage so the inverters never deal with the overhead wire directly. As far as the motors are concerned the supply hardly changes.</p>
+      <p>Software engineers will recognise the DC link as a decoupling layer. It works much like a service with a service-level objective, which is a stated standard that other systems can plan around. The output holds steady as long as the input stays within range.</p>
+      <p>There are limits. When the wire drops below about 22.5 kilovolts, the link holds its voltage but the locomotive has less power to offer. Below about 16.5 kilovolts the converters can no longer regulate the link and power to the motors is cut.</p>
+      <p>The WAP-4 has no such buffer. Its motors feel any drop in the wire's voltage at once.</p>
     </div>
     <div class="card try">
       <label for="lv"><b>Change the voltage in the overhead wire</b></label>
