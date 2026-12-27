@@ -64,7 +64,7 @@ function drawPlan(svg,list,loco){
     g.append(el("rect",{x,y:b.y,width:w,height:b.h,rx:5,fill:b.off?"none":`var(--${b.cat}-bg)`,stroke:b.off?"var(--muted)":`var(--${b.cat})`,"stroke-width":1.5,"stroke-dasharray":b.off?"6 5":"none"}));
     if(b.t){
       const low=b.id==="sl4";const cy=low?b.y+b.h-12:b.y+b.h/2;
-      const t1=el("text",{x:x+w/2,y:low?cy-14:cy-(b.s?3:-5),"text-anchor":"middle",fill:"var(--ink)","font-family":"var(--display)","font-weight":600,"font-size":b.h>=60?15:14});t1.textContent=b.t;g.append(t1);
+      const t1=el("text",{x:x+w/2,y:low?cy-14:cy-(b.s?3:-5),"text-anchor":"middle",fill:"var(--ink)","font-family":"var(--body)","font-weight":600,"font-size":b.h>=60?15:14});t1.textContent=b.t;g.append(t1);
       if(b.s){const t2=el("text",{x:x+w/2,y:low?cy+2:cy+12,"text-anchor":"middle",fill:"var(--muted)","font-size":11});t2.textContent=b.s;g.append(t2)}
     }else{
       const t=el("text",{x:x+8,y:b.y+b.h-8,fill:"var(--muted)","font-family":"var(--mono)","font-size":11});t.textContent="Main transformer · under floor";g.append(t);
