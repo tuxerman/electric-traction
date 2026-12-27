@@ -6,7 +6,7 @@ function side(svg,cfg){
   const defs=el("defs",{});const m=el("marker",{id:"ah"+cfg.k,viewBox:"0 0 10 10",refX:"7",refY:"5",markerWidth:"4",markerHeight:"4",orient:"auto"});
   m.append(el("path",{d:"M1 1L9 5L1 9z",style:"fill:var(--power)"}));defs.append(m);svg.append(defs);
   // The machine room is drawn cut open. The painted cabs, the running gear and the wire follow the true outlines and proportions.
-  const add=(n,a)=>{const e=el(n,a);svg.append(e);return e},w7=cfg.livery===7,metal="#59656a",dark="#2b3438",glass="#22343c";
+  const add=(n,a)=>{const e=el(n,a);svg.append(e);return e},w7=cfg.livery===7,metal="#6c777b",dark="#2b3438",glass="#33444b";
   add("path",{d:"M0 279H900",stroke:"var(--edge)","stroke-width":5});
   add("path",{d:"M0 22H900",stroke:"var(--muted)","stroke-width":2});
   txt(svg,892,40,"Overhead wire, 25 kV",{a:"end",fill:"var(--muted)"});
@@ -19,7 +19,7 @@ function side(svg,cfg){
       p("M40 92L74 78H101V92z","#aab4b6");p("M60 71H82L79 78H70z",metal);
       p("M32.5 124L38.6 98H42L36.5 124z",glass);p("M48 126L54 101H72V126z",glass);p("M79 101H94V126H79z",glass);
     }else{
-      p("M27 188L56 90Q59 80 70 80H101V188z","#8c2b30");p("M31.1 174L35.3 160H101V174z","#e3d39b");
+      p("M27 188L56 90Q59 80 70 80H101V188z","#92333a");p("M31.1 174L35.3 160H101V174z","#e4d7ac");
       p("M51 124L59.3 96H71V124z",glass);p("M77 96H93V124H77z",glass);
       p("M64 72H78V80H64z","#dfe4e2");
     }

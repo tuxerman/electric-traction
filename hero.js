@@ -9,7 +9,7 @@ const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fil
 const L=(d,c,w,x="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x}/>`;
 const wheel=x=>`<circle cx="${x}" cy="-5.4" r="5.4" fill="#4a5357"/><circle cx="${x}" cy="-5.4" r="3.7" fill="#7f8a8d"/><circle cx="${x}" cy="-5.4" r="1.3" fill="${under}"/>`;
 // The gap under a vehicle is painted in the field's own green, so that a pole behind the train never shows between the wheels.
-const below=(n,f)=>R(9,-12,n-18,f===NEAR?11.6:11.4,f),FAR="#8cbf5a",NEAR="#4f9145";
+const below=(n,f)=>R(9,-12,n-18,f===NEAR?11.6:11.4,f),FAR="#9bb87e",NEAR="#689c61";
 // Bogie: wheels, then a frame that dips between the axles.
 const bogie=(c,axles,f)=>axles.map(a=>wheel(c+a)).join("")+P(`M${c+axles[0]-6} -11H${c+axles.at(-1)+6}V-7.6H${c+axles.at(-1)+3}L${c+axles.at(-1)-3} -5.6H${c+axles[0]+3}L${c+axles[0]-3} -7.6H${c+axles[0]-6}z`,f);
 // Single-arm pantograph: up = raised to the wire at 57 dm, k = which way the knee points (always towards the middle of the locomotive).
@@ -69,18 +69,18 @@ function wap7(){
 
 // Coaches: blue ICF stock behind the WAP-4, red and grey LHB stock behind the WAP-7.
 function coach(k){
-  const icf=k==="icf",n=icf?213:236,b=icf?"#2f6fae":"#8b9391",w=[];
+  const icf=k==="icf",n=icf?213:236,b=icf?"#437ab1":"#959b99",w=[];
   const c0=icf?26:30,step=icf?10.2:12.2,cnt=Math.floor((n-2*c0)/step);
   for(let i=0;i<cnt;i++)w.push(R(c0+(n-2*c0-cnt*step)/2+i*step+1.6,-28,step-3.4,7,glass,icf?.5:1));
-  return below(n,icf?FAR:NEAR)+R(4,-12.6,n-8,3.6,under)+R(n/2-26,-10,18,6,"#3d474b")+R(n/2+2,-10,26,5,"#4a5458")
-  +bogie(33,[-13,13],"#4c5559")+bogie(n-33,[-13,13],"#4c5559")
+  return below(n,icf?FAR:NEAR)+R(4,-12.6,n-8,3.6,under)+R(n/2-26,-10,18,6,"#4c565a")+R(n/2+2,-10,26,5,"#596265")
+  +bogie(33,[-13,13],"#5a6366")+bogie(n-33,[-13,13],"#5a6366")
   +P(`M0 -12V-36Q0 -40.4 5 -40.4H${n-5}Q${n} -40.4 ${n} -36V-12z`,b)
-  +P(`M0 -35.4Q0 -40.4 5 -40.4H${n-5}Q${n} -40.4 ${n} -35.4z`,icf?"#b9c1c3":"#c6cbca")
-  +(icf?R(0,-30.4,n,11.8,"#cfe3ec"):P(`M0 -35.4H${n}V-18H0z`,"#d63a2b"))
+  +P(`M0 -35.4Q0 -40.4 5 -40.4H${n-5}Q${n} -40.4 ${n} -35.4z`,icf?"#c0c5c7":"#cbcfce")
+  +(icf?R(0,-30.4,n,11.8,"#d6e4eb"):P(`M0 -35.4H${n}V-18H0z`,"#c8584d"))
   +w.join("")
   // From each end: a small frosted toilet window, then the door, then the passenger windows
-  +[4.6,n-9].map(x=>R(x,-28,4.4,4.8,icf?"#86a3b1":"#e6eeee",.5)).join("")
-  +[icf?14:16,n-(icf?21:23)].map(x=>R(x,-32.6,7,19.6,icf?"#28608f":"#a92b20")+R(x+1.8,-28,3.4,7,glass,.5)).join("");
+  +[4.6,n-9].map(x=>R(x,-28,4.4,4.8,icf?"#94a9b3":"#e9efef",.5)).join("")
+  +[icf?14:16,n-(icf?21:23)].map(x=>R(x,-32.6,7,19.6,icf?"#3b6d96":"#ad3e35")+R(x+1.8,-28,3.4,7,glass,.5)).join("");
 }
 // Place a whole train. x = nose, y = rail level, s = pixels per decimetre, dir = 1 faces right, end = how far back it must reach.
 function train(x,y,s,dir,end,loco,len,k){
@@ -95,7 +95,7 @@ function palm(x,y,h,lean,c,c2,trunk){
   const frond=([a,b],i)=>{const r=h*.36,ex=tx+a*r,ey=ty+b*r,mx=tx+a*r*.5,my=ty+Math.min(b,.1)*r-r*.26;
     return P(`M${tx} ${ty}Q${mx} ${my} ${ex} ${ey}Q${mx-a*r*.04} ${my+r*.36} ${tx} ${ty}z`,i%2?c2:c)};
   return P(`M${x-h*.024} ${y}Q${x+lean*.2} ${y-h*.55} ${tx-h*.011} ${ty}h${h*.022}Q${x+lean*.3+h*.022} ${y-h*.5} ${x+h*.028} ${y}z`,trunk)
-  +f.map(frond).join("")+[[-.02,.035],[.028,.03],[.004,.055]].map(([a,b])=>`<circle cx="${tx+a*h}" cy="${ty+b*h}" r="${h*.02}" fill="#a5782f"/>`).join("");
+  +f.map(frond).join("")+[[-.02,.035],[.028,.03],[.004,.055]].map(([a,b])=>`<circle cx="${tx+a*h}" cy="${ty+b*h}" r="${h*.02}" fill="#ab884f"/>`).join("");
 }
 // Palmyra: the tall, round-headed palm that stands along field edges.
 const palmyra=(x,y,h,c)=>L(`M${x} ${y}V${y-h}`,c,h*.05)+P([0,45,90,135,180,225,270,315].map(a=>{const t=a*Math.PI/180,r=h*.2,u=t+.3,v=t-.3;
@@ -107,26 +107,26 @@ function tree(x,y,r,c,hi,trunk){
   +e(-.55,-.92,.52,.36,c)+e(.55,-.95,.55,.38,c)+e(0,-1.2,.66,.46,c)+e(0,-.86,.7,.3,c)
   +e(-.2,-1.36,.36,.2,hi)+e(.55,-1.1,.3,.16,hi)+e(-.62,-1.04,.24,.13,hi);
 }
-const cloud=(x,y,s)=>P(`M${x} ${y}a${13*s} ${13*s} 0 0 1 ${10*s} ${-25*s}a${24*s} ${24*s} 0 0 1 ${44*s} ${-10*s}a${19*s} ${19*s} 0 0 1 ${32*s} ${12*s}a${12*s} ${12*s} 0 0 1 ${8*s} ${23*s}z`,"#f6fbfb");
-const house=(x,y,s,w)=>R(x,y-15*s,34*s,15*s,w)+P(`M${x-4*s} ${y-14*s}L${x+5*s} ${y-26*s}H${x+29*s}L${x+38*s} ${y-14*s}z`,"#b9573a")+R(x+14*s,y-10*s,6*s,10*s,"#5d4a42");
-const egret=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${L("M-1 0V-9M2 0V-9","#4a4a42",.8)}${P("M-9 -9Q-3 -17 4 -14Q6 -18 4 -22Q3 -26 7 -26L12 -24.6L7.6 -23.8Q10 -17 5 -11Q0 -7 -9 -9z","#fdfcf5")}</g>`;
+const cloud=(x,y,s)=>P(`M${x} ${y}a${13*s} ${13*s} 0 0 1 ${10*s} ${-25*s}a${24*s} ${24*s} 0 0 1 ${44*s} ${-10*s}a${19*s} ${19*s} 0 0 1 ${32*s} ${12*s}a${12*s} ${12*s} 0 0 1 ${8*s} ${23*s}z`,"#f8fbfb");
+const house=(x,y,s,w)=>R(x,y-15*s,34*s,15*s,w)+P(`M${x-4*s} ${y-14*s}L${x+5*s} ${y-26*s}H${x+29*s}L${x+38*s} ${y-14*s}z`,"#b37563")+R(x+14*s,y-10*s,6*s,10*s,"#72625b");
+const egret=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${L("M-1 0V-9M2 0V-9","#62625b",.8)}${P("M-9 -9Q-3 -17 4 -14Q6 -18 4 -22Q3 -26 7 -26L12 -24.6L7.6 -23.8Q10 -17 5 -11Q0 -7 -9 -9z","#fcfcf7")}</g>`;
 // Rows of young rice: small tufts, larger towards the viewer.
 function rice(W,y,gap,h,c,off=0){let d="";for(let x=off;x<W;x+=gap)d+=`M${x} ${y}l${-h*.35} ${-h*.8}M${x} ${y}v${-h}M${x} ${y}l${h*.35} ${-h*.8}`;return L(d,c,h*.14,'stroke-linecap="round"')}
 
 // Paddy plots between the two lines: rows deepen towards the viewer and the banks between them converge on the horizon.
 // A few plots are flooded and reflect the sky.
 function paddy(W,ys){
-  const vx=W*.52,vy=150,X=(u,y)=>vx+u*(y-vy),g=["#9ccb60","#86ba52","#a9d36c","#7bb04c"];let d="",banks="";
+  const vx=W*.52,vy=150,X=(u,y)=>vx+u*(y-vy),g=["#a7c284","#96b478","#b1c98e","#8dac71"];let d="",banks="";
   for(let r=0;r<ys.length-1;r++){const a=ys[r],b=ys[r+1],w=[1.05,.92,.84][r];
     for(let i=-9;i<9;i++){const u=(i+(r%2?.5:.2))*w,v=u+w,k=(i+20)*(r+3)+r;
       if(X(v,b)<0&&X(v,a)<0||X(u,b)>W&&X(u,a)>W)continue;
       const q=`M${X(u,a)} ${a}H${X(v,a)}L${X(v,b)} ${b}H${X(u,b)}z`,wet=k%7===2;
-      d+=P(q,wet?"#a9d6dd":g[k%4]);banks+=q;
-      if(wet)d+=L([.35,.62,.86].map((f,j)=>{const y=a+(b-a)*f,x0=X(u,y),x1=X(v,y);return `M${x0+(x1-x0)*(.16+j*.17)} ${y}h${(x1-x0)*.3}`}).join(""),"#d9eff1",1.6);
+      d+=P(q,wet?"#bcd6da":g[k%4]);banks+=q;
+      if(wet)d+=L([.35,.62,.86].map((f,j)=>{const y=a+(b-a)*f,x0=X(u,y),x1=X(v,y);return `M${x0+(x1-x0)*(.16+j*.17)} ${y}h${(x1-x0)*.3}`}).join(""),"#e1eeef",1.6);
     }}
-  return d+L(banks,"#5c8f3e",3,'stroke-linejoin="round"');
+  return d+L(banks,"#729a5a",3,'stroke-linejoin="round"');
 }
-const culvert=(x,y)=>P(`M${x-24} ${y}V${y-19}H${x+24}V${y}z`,"#cdb796")+R(x-27,y-22,54,4,"#e0cfb2")+P(`M${x-11} ${y}V${y-6}a11 9 0 0 1 22 0V${y}z`,"#3c4a40");
+const culvert=(x,y)=>P(`M${x-24} ${y}V${y-19}H${x+24}V${y}z`,"#cbbfac")+R(x-27,y-22,54,4,"#ddd3c3")+P(`M${x-11} ${y}V${y-6}a11 9 0 0 1 22 0V${y}z`,"#556259");
 
 let narrow=null,runs=[],at=0,frame=0;
 function drawHero(){
@@ -137,31 +137,31 @@ function drawHero(){
   for(let x=s?120:160;x<W;x+=s?250:320)masts+=`M${x} ${y4}V${w4-14}M${x} ${w4-10}L${x+26} ${w4}M${x} ${w4+6}L${x+26} ${w4}`;
   for(let x=s?96:290;x<W;x+=s?430:560)near+=`M${x} ${y7}V${w7-24}M${x} ${w7-18}L${x+44} ${w7}M${x} ${w7+12}L${x+44} ${w7}`;
   // a belt of trees on the far side of the fields
-  for(let i=0,x=-10;x<W+40;i++,x+=30+(i*37%23))belt+=`<ellipse cx="${x}" cy="${268+(i*13%7)}" rx="${22+(i*29%14)}" ry="${11+(i*17%9)}" fill="${i%3?"#4f8a55":"#5f9a5c"}"/>`;
-  const far=(s?[60,96,600,640,700]:[70,104,150,980,1012,1060,1290,1330]).map((x,i)=>palmyra(x,272,44+(i*11%17),"#3f7650")).join("");
+  for(let i=0,x=-10;x<W+40;i++,x+=30+(i*37%23))belt+=`<ellipse cx="${x}" cy="${268+(i*13%7)}" rx="${22+(i*29%14)}" ry="${11+(i*17%9)}" fill="${i%3?"#69966d":"#7b9f79"}"/>`;
+  const far=(s?[60,96,600,640,700]:[70,104,150,980,1012,1060,1290,1330]).map((x,i)=>palmyra(x,272,44+(i*11%17),"#598667")).join("");
   art.setAttribute("viewBox",`0 0 ${W} ${H}`);
-  art.innerHTML=`<circle cx="${s?610:1130}" cy="${s?92:112}" r="${s?46:54}" fill="#fdf3cf"/>
+  art.innerHTML=`<circle cx="${s?610:1130}" cy="${s?92:112}" r="${s?46:54}" fill="#f6f1dc"/>
   ${s?cloud(60,84,1)+cloud(430,60,.8):cloud(840,70,1.2)+cloud(1220,128,1.5)+cloud(980,150,.8)}
-  ${P(`M0 226Q${x(.1)} 170 ${x(.22)} 206T${x(.46)} 192T${x(.7)} 210T${W} 172V480H0z`,"#8dbcc4")}
-  ${P(`M0 262Q${x(.16)} 206 ${x(.34)} 246T${x(.66)} 232T${W} 222V480H0z`,"#74ab9c")}
-  ${far}${belt}${P(`M0 272H${W}V500H0z`,"#8cbf5a")}
-  ${s?"":house(1150,294,1.1,"#f3e6cc")+house(1200,297,.9,"#e9d3ae")}
-  ${L(masts,"#59686c",3)}${L(`M0 ${w4}H${W}`,"#59686c",1.6)}
+  ${P(`M0 226Q${x(.1)} 170 ${x(.22)} 206T${x(.46)} 192T${x(.7)} 210T${W} 172V480H0z`,"#a4bfc4")}
+  ${P(`M0 262Q${x(.16)} 206 ${x(.34)} 246T${x(.66)} 232T${W} 222V480H0z`,"#8eaea5")}
+  ${far}${belt}${P(`M0 272H${W}V500H0z`,"#9bb87e")}
+  ${s?"":house(1150,294,1.1,"#efe7d8")+house(1200,297,.9,"#e3d7c1")}
+  ${L(masts,"#6f7b7e",3)}${L(`M0 ${w4}H${W}`,"#6f7b7e",1.6)}
   ${paddy(W,[346,372,406,456])}
-  ${P(`M0 ${y4+4}H${W}V348Q${x(.8)} 353 ${x(.6)} 348T${x(.2)} 349T0 347z`,"#5a9a48")}${P(`M0 ${y4+4}H${W}V324Q${x(.75)} 330 ${x(.5)} 325T0 326z`,"#6fae52")}
+  ${P(`M0 ${y4+4}H${W}V348Q${x(.8)} 353 ${x(.6)} 348T${x(.2)} 349T0 347z`,"#73a166")}${P(`M0 ${y4+4}H${W}V324Q${x(.75)} 330 ${x(.5)} 325T0 326z`,"#87ab76")}
   ${(s?[640]:[640,1180]).map(c=>culvert(c,350)).join("")}
-  ${P(`M0 ${y4+1}H${W}V${y4+11}H0z`,"#a39a8c")}${P(`M0 ${y4-1}H${W}v3H0z`,"#d3dadb")}
+  ${P(`M0 ${y4+1}H${W}V${y4+11}H0z`,"#aca69e")}${P(`M0 ${y4-1}H${W}v3H0z`,"#dadede")}
   <g data-run="${run}">${train(n4,y4,s4,1,-20-run,wap4(),188,"icf")}</g>
-  ${P(`M0 444Q${x(.25)} 414 ${x(.5)} 438T${W} 424V${H}H0z`,"#4f9145")}
-  ${s?tree(690,470,46,"#2f6b3c","#4a8a48","#6b4c38"):tree(330,476,58,"#2f6b3c","#4a8a48","#6b4c38")+tree(415,472,38,"#37753f","#54944d","#6b4c38")}
-  ${L(near,"#59686c",5)}${L(`M0 ${w7}H${W}`,"#59686c",2)}
-  ${P(`M0 ${y7+2}H${W}V${y7+24}H0z`,"#a39a8c")}${P(`M0 ${y7+2}H${W}v5H0z`,"#6d6259")}${P(`M0 ${y7-1}H${W}v4H0z`,"#d3dadb")}
+  ${P(`M0 444Q${x(.25)} 414 ${x(.5)} 438T${W} 424V${H}H0z`,"#689c61")}
+  ${s?tree(690,470,46,"#4a7e56","#649663","#7e6353"):tree(330,476,58,"#4a7e56","#649663","#7e6353")+tree(415,472,38,"#528659","#6e9d69","#7e6353")}
+  ${L(near,"#6f7b7e",5)}${L(`M0 ${w7}H${W}`,"#6f7b7e",2)}
+  ${P(`M0 ${y7+2}H${W}V${y7+24}H0z`,"#aca69e")}${P(`M0 ${y7+2}H${W}v5H0z`,"#7f766f")}${P(`M0 ${y7-1}H${W}v4H0z`,"#dadede")}
   <g data-run="${-run}">${train(n7,y7,s7,-1,W+20+run,wap7(),205,"lhb")}</g>
-  ${P(`M0 ${y7+20}Q${x(.3)} ${y7+14} ${x(.6)} ${y7+21}T${W} ${y7+18}V${H}H0z`,"#3b7d3c")}
-  ${P(`M0 ${y7+38}Q${x(.4)} ${y7+30} ${x(.7)} ${y7+38}T${W} ${y7+34}V${H}H0z`,"#7dbb4a")}
-  ${rice(W,y7+54,17,12,"#5a9c3c")}${rice(W,y7+72,23,16,"#4b8d38",9)}${rice(W,H+4,29,20,"#3b7d3c",3)}
+  ${P(`M0 ${y7+20}Q${x(.3)} ${y7+14} ${x(.6)} ${y7+21}T${W} ${y7+18}V${H}H0z`,"#568c57")}
+  ${P(`M0 ${y7+38}Q${x(.4)} ${y7+30} ${x(.7)} ${y7+38}T${W} ${y7+34}V${H}H0z`,"#90b372")}
+  ${rice(W,y7+54,17,12,"#71a45a")}${rice(W,y7+72,23,16,"#649955",9)}${rice(W,H+4,29,20,"#568c57",3)}
   ${s?egret(540,H-16,1.5):egret(1010,H-22,1.5)+egret(1052,H-12,1.8)}
-  ${s?palm(30,H-30,270,14,"#2f7a3f","#4b9a4a","#7a5a41"):palm(110,H-26,350,44,"#2f7a3f","#4b9a4a","#7a5a41")+palm(232,H-30,240,-24,"#2a6e3a","#43904a","#6b4c38")}`;
+  ${s?palm(30,H-30,270,14,"#4b8a59","#69a168","#8a705b"):palm(110,H-26,350,44,"#4b8a59","#69a168","#8a705b")+palm(232,H-30,240,-24,"#468154","#5f9b64","#7e6353")}`;
   runs=[...art.querySelectorAll("[data-run]")];place();
 }
 // Scrolling drives both trains forward, and scrolling back reverses them. run = how far each travels by the time the picture has left the screen.

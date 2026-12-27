@@ -1,10 +1,10 @@
 /* Poster fields for the page, cab instruments in the simulator. The site is always dark, whatever the device setting. */
 :root{
   color-scheme:dark;
-  --bg:#14181a; --paper:#1e2528; --raised:#2b3438; --ink:#ece8de; --muted:#adb3ae; --line:#3d4649; --edge:#7d8788;
-  --power:#f08e5a; --power-bg:#41271a; --aux:#76bbd8; --aux-bg:#17343f; --ctrl:#b1a4ea; --ctrl-bg:#2d284a;
-  --air:#93c579; --air-bg:#22371b; --cool:#d6c273; --cool-bg:#393319; --hotel:#e394c9; --hotel-bg:#3e2135; --grey-bg:#2b3337;
-  --maroon:#7b1e26; --cream:#f7ecd0; --yellow:#e0c48f; --sky:#b9dde8; --black:#0b0d0e; --maroon-field:#5a2329; --dark:#1f2629; --head:#e0c48f;
+  --bg:#22272a; --paper:#2c3337; --raised:#394246; --ink:#f0ede6; --muted:#bcc1be; --line:#4b5458; --edge:#8d9698;
+  --power:#f2986a; --power-bg:#4c382f; --aux:#9cc3d3; --aux-bg:#2b414a; --ctrl:#c0b8e2; --ctrl-bg:#3d3a50;
+  --air:#abc79b; --air-bg:#364431; --cool:#d6ca97; --cool-bg:#474333; --hotel:#dcaacb; --hotel-bg:#4a3743; --grey-bg:#394145;
+  --maroon:#842830; --cream:#f5edd9; --yellow:#dfcba4; --sky:#cbe2e9; --black:#191d1f; --maroon-field:#65343a; --dark:#262d30; --head:#dfcba4;
   --display:Archivo,system-ui,sans-serif; --hw:800; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:var(--body);
 }
 *{box-sizing:border-box}
@@ -102,7 +102,7 @@ figure,.card{margin:0;background:var(--paper);color:var(--ink);padding:16px;disp
 .refs span,.refs>p{display:block;color:var(--muted)}
 
 /* Livery headers: WAP-4 maroon with a cream band, WAP-7 white with a red stripe */
-.liv4{--lb:#8c2b30;--ls:#e3d39b;--li:#fff}
+.liv4{--lb:#92333a;--ls:#e4d7ac;--li:#fff}
 .liv7{--lb:#f6f6f2;--ls:#d7262e;--li:#1d2326}
 .livhead{margin:-16px -16px 0;padding:10px 16px;background:var(--lb);color:var(--li);border-bottom:10px solid var(--ls);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}
 .livhead b{font:var(--hw) 18px/1.3 var(--display)}
@@ -196,8 +196,8 @@ output.big{font-size:18px;font-weight:600;min-width:4.2em;text-align:center}
 .ladder{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;height:16px}
 .ladder i{background:var(--grey-bg)}.ladder i.on{background:var(--power)}
 /* The desk keeps its enamel colours in both themes */
-.desk{background:#a5aba8;color:#1f2629;margin-inline:-16px;padding:16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:center}
-.liv4 .desk{background:#93ab6c}
+.desk{background:#b4b9b6;color:#1f2629;margin-inline:-16px;padding:16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:center}
+.liv4 .desk{background:#a9b793}
 .speedbox{text-align:center}
 .speedbox svg{width:100%;height:auto;display:block}
 .rim{fill:#15191b}.dface{fill:#f8f6ee}
