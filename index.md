@@ -136,7 +136,7 @@ The rates shown are how often the power switches operate. The control computers 
 
 ## Drive them yourself
 
-Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Let the computer drive or take over one of them yourself.
+Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilometres an hour. Let the computer drive or take over one of them yourself. The computer gives the WAP-7 full tractive effort from the start but keeps the WAP-4 within the 900 amperes its motors can carry continuously.
 
 - To watch, leave both loco pilots on Auto and press Start.
 - To race, switch one locomotive to Me. The computer drives the other.
@@ -152,9 +152,15 @@ The WAP-4's motors also soften jolts because their tractive effort drops as soon
 
 In this simulator the WAP-4 is slower at 27.5 kV than at 22.5. A higher voltage in the wire makes each notch a bigger step and the loco pilot may have to settle for one that is further below the 750-volt limit.
 
+### How the computer drives
+
+On the WAP-7 the computer asks for full tractive effort all the way to 110 km/h. Real loco pilots would usually build up more gently.
+
+On the WAP-4 it drives more cautiously. It keeps the motors below 900 amperes, which they can carry all day, and takes notches until they reach 750 volts. Only then does it use the weak-field lever. The motors can take more current for a few minutes and a loco pilot in a hurry could use that to close some of the gap.
+
 ### What the simulator leaves out
 
-The train is made up of about 22 modern LHB coaches weighing 1,050 tonnes and runs on level track. The automatic loco pilots accelerate as hard as the limits allow, which real loco pilots would not do. The one on the WAP-4 takes notches until the motors reach 750 volts and only then uses the weak-field lever.
+The train is made up of about 22 modern LHB coaches weighing 1,050 tonnes and runs on level track.
 
 The model covers acceleration only and treats all six motors as identical. The motor constants and train resistance are estimates. Real cabs also have brake gauges, a battery meter and many more switches.
 
