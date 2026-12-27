@@ -144,17 +144,17 @@ Both locomotives pull the same 1,050-tonne train from a standstill to 110 kilome
 
 ### What passengers feel
 
-Passengers do not notice the WAP-4's uneven tractive effort. Each notch adds only about 10 to 50 kilonewtons to a train that weighs about 1,160 tonnes with its locomotive. The extra effort then fades over several seconds.
+Passengers do not notice the WAP-4's uneven tractive effort. Each notch adds only about 10 to 60 kilonewtons to a train that weighs about 1,160 tonnes with its locomotive. The extra effort then fades over several seconds.
 
 The WAP-4's motors also soften jolts because their tractive effort drops as soon as the locomotive runs ahead of the train. The WAP-7 holds its tractive effort steady. This is partly why a hard start can feel jerkier.
 
-### Why 20 kV can beat 25 kV
+### Why more voltage is not always quicker
 
-A higher voltage in the wire does not always make the WAP-4 quicker. It also makes each notch a bigger step and the loco pilot may have to settle for one that is further below the 750-volt limit.
+In this simulator the WAP-4 is slower at 27.5 kV than at 22.5. A higher voltage in the wire makes each notch a bigger step and the loco pilot may have to settle for one that is further below the 750-volt limit.
 
 ### What the simulator leaves out
 
-The train is made up of about 22 modern LHB coaches weighing 1,050 tonnes and runs on level track. The automatic loco pilots accelerate as hard as the limits allow, which real loco pilots would not do. The one on the WAP-4 drops a few notches before it uses the weak-field lever. Real loco pilots may do this differently.
+The train is made up of about 22 modern LHB coaches weighing 1,050 tonnes and runs on level track. The automatic loco pilots accelerate as hard as the limits allow, which real loco pilots would not do. The one on the WAP-4 takes notches until the motors reach 750 volts and only then uses the weak-field lever.
 
 The model covers acceleration only and treats all six motors as identical. The motor constants and train resistance are estimates. Real cabs also have brake gauges, a battery meter and many more switches.
 
@@ -233,6 +233,8 @@ The explanations are simplified and the simulator gives only a rough picture of 
 
 - [Introduction to Electric Locomotive (PDF)](https://rskr.irimee.in/sites/default/files/Electric%20Locomotive.pdf): WAP-4 ratings and the energy saved by braking (IRIMEE)
 - [Electric Loco Tap Changer Operation](https://irfca.org/docs/tapchanger.html): How the WAP-4 takes one notch at a time (IRFCA)
+- [Optimized Algorithms for Effective Driving of Tap Changer Controlled Electric Locomotives](https://globalrailelectrica.com/experts-column/optimized-algorithms-for-effective-driving-of-tap-changer-controlled-electric-locomotives-in-indian-railways-a-case-study/): When to take each notch and weaken the field on a WAP-4 (Shayak Bhattacharjee, IIT Kanpur)
+- [Electric locomotive classes](https://irfca.org/faq/faq-loco2e.html): The WAP-4 motor's rated speed (IRFCA)
 
 #### How the WAP-7 works
 

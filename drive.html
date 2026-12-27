@@ -73,7 +73,7 @@
           <div class="ladder" id="ladder" aria-hidden="true"></div>
           <div class="ctlrow"><span class="lbl">Weak-field lever (MPS)</span>
             <span class="seg2" role="group" aria-label="Weak-field lever position">
-              <button type="button" class="btn sq" data-mps="0">0</button><button type="button" class="btn sq" data-mps="1">1</button><button type="button" class="btn sq" data-mps="2">2</button></span></div>
+              <button type="button" class="btn sq" data-mps="0">0</button><button type="button" class="btn sq" data-mps="1">1</button><button type="button" class="btn sq" data-mps="2">2</button><button type="button" class="btn sq" data-mps="3">3</button><button type="button" class="btn sq" data-mps="4">4</button></span></div>
           <p class="hintsm">Each turn gives one notch up or down and the wheel springs back to N. Check that the current is below 900 A and the voltage below 750 V before taking another. From notch 20 the MPS lever can weaken the motors' magnetic field.</p>
         </section>
         <details class="sect" data-pair="log"><summary class="secthead">Event log</summary><ul class="log" id="log4"></ul></details>
@@ -110,12 +110,12 @@
         <p>The coloured bands on the WAP-4's meters follow photographs of a real desk. The small red marks show the limits of 900 amperes and 750 volts. The ammeter is marked in thousands of amperes (kA) and its lower part is for braking, which this run does not include. Each WAP-7 bogie carries three motors and the meters show its tractive effort as a percentage of the most it can give from a standstill. Green is for tractive effort. Red is for braking effort, which this run does not include.</p>
         <p>The WAP-7's display is based on the manual for one make of screen fitted to these locomotives. TE/BE stands for tractive or braking effort. W is the effort demanded and X is the effort achieved. The real screen also shows speed, brake pressures and the state of other equipment.</p>
         <h3>What passengers feel</h3>
-        <p>Passengers do not notice the WAP-4's uneven tractive effort. Each notch adds only about 10 to 50 kilonewtons to a train that weighs about 1,160 tonnes with its locomotive. The extra effort then fades over several seconds.</p>
+        <p>Passengers do not notice the WAP-4's uneven tractive effort. Each notch adds only about 10 to 60 kilonewtons to a train that weighs about 1,160 tonnes with its locomotive. The extra effort then fades over several seconds.</p>
         <p>The WAP-4's motors also soften jolts because their tractive effort drops as soon as the locomotive runs ahead of the train. The WAP-7 holds its tractive effort steady. This is partly why a hard start can feel jerkier.</p></div>
-      <div class="prose"><h3>Why 20 kV can beat 25 kV</h3>
-        <p>A higher voltage in the wire does not always make the WAP-4 quicker. It also makes each notch a bigger step and the loco pilot may have to settle for one that is further below the 750-volt limit.</p>
+      <div class="prose"><h3>Why more voltage is not always quicker</h3>
+        <p>In this simulator the WAP-4 is slower at 27.5 kV than at 22.5. A higher voltage in the wire makes each notch a bigger step and the loco pilot may have to settle for one that is further below the 750-volt limit.</p>
         <h3>What the simulator leaves out</h3>
-        <p>The train is made up of about 22 modern LHB coaches weighing 1,050 tonnes and runs on level track. The automatic loco pilots accelerate as hard as the limits allow, which real loco pilots would not do. The one on the WAP-4 drops a few notches before it uses the weak-field lever. Real loco pilots may do this differently.</p>
+        <p>The train is made up of about 22 modern LHB coaches weighing 1,050 tonnes and runs on level track. The automatic loco pilots accelerate as hard as the limits allow, which real loco pilots would not do. The one on the WAP-4 takes notches until the motors reach 750 volts and only then uses the weak-field lever.</p>
         <p>The model covers acceleration only and treats all six motors as identical. The motor constants and train resistance are estimates. Real cabs also have brake gauges, a battery meter and many more switches.</p></div>
     </div>
   </details>

@@ -2,7 +2,8 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const G=9.81,TRAIL=1050,M4=112.8,M7=123;
-const ALPHA=[1,0.78,0.6],C4=15.9,R4=0.12,RM=0.04,ADH4=0.25*M4*G,TEMAX7=322,PMAX7=4500;
+// C4 puts 750 V and 900 A at 895 rpm (the motor's rating). ALPHA follows the shunt speeds in Bhattacharjee's Table 1.
+const ALPHA=[1,0.83,0.75,0.66,0.54],C4=13.3,R4=0.12,RM=0.04,ADH4=0.25*M4*G,TEMAX7=322,PMAX7=4500;
 let lineV=25;
 const res=(v,M)=>M*G*(1.2+0.01*v+0.00025*v*v)/1000;
 const phi=I=>I/(I+300);
@@ -41,11 +42,12 @@ function step4(dt){
   if(isAuto("w4")&&!w.trip&&S.t-w.lastAct>=1){
     const at=(n,m)=>solve4(n,m,w.v,S.V),ok=s=>s.I<=900&&s.Um<=750;
     const top=m=>{let n=32;while(n>0&&!ok(at(n,m)))n--;return n}; // highest notch inside both limits
-    const best=top(w.mps),weak=w.mps<2?top(w.mps+1):0,n0=w.n;
-    // Weaken the field once that pulls harder, dropping notches first to keep the current under 900 A
-    if(w.n>=20&&weak>=20&&at(weak,w.mps+1).TE>at(best,w.mps).TE){
+    const best=top(w.mps),weak=w.mps<4?top(w.mps+1):0,n0=w.n;
+    const full=w.n>=best&&(best===32||at(best+1,w.mps).Um>750); // no more voltage to be had at this field
+    // At full voltage, weaken the field once that pulls harder, dropping notches first to keep the current under 900 A
+    if(full&&w.n>=20&&weak>=20&&at(weak,w.mps+1).TE>at(best,w.mps).TE){
       if(w.n>weak){w.n--;log("log4",`Notch back to ${w.n}: makes room to weaken the field`)}
-      else{w.mps++;w.lastAct=S.t;log("log4",`MPS ${w.mps}: motor field weakened to ${ALPHA[w.mps]*100}%`)}
+      else{w.mps++;w.lastAct=S.t;log("log4",`MPS ${w.mps}: motor field weakened to ${Math.round(ALPHA[w.mps]*100)}%`)}
     }
     else if(w.n>best){const s=at(w.n,w.mps);w.n--;log("log4",`Notch back to ${w.n}: ${s.Um>750?"the motors were over 750 V":"the motors were over 900 A"}`)}
     else if(w.n<best){w.n++;if(w.n===1||w.n%4===0)log("log4",`Notch ${w.n}: ${Math.round(at(w.n,w.mps).U0)} V to the motors`)}
@@ -148,7 +150,7 @@ function render(){
   setRow("r4","rect",`${r0(r.U0)} V`,r.U0/1100);
   setRow("r4","emf",r.E?`${r0(r.E)} V · gap ${r0(r.U0-r.E)} V`:"0 V",(r.E||0)/1100);
   setRow("r4","sl",`${r0(3*r.I)} A per bogie`,3*r.I/3000);
-  setRow("r4","fld",`${ALPHA[w.mps]*100}% · MPS ${w.mps}`,ALPHA[w.mps]);
+  setRow("r4","fld",`${Math.round(ALPHA[w.mps]*100)}% · MPS ${w.mps}`,ALPHA[w.mps]);
   setRow("r4","te",`${r0(w.TE)} kN · ${r0(P4)} kW`,w.TE/330,w.slip);
   const mvs=r.Um>750?"bad":r.Um>720?"warnm":"";
   setGauge("g4","mv",r.Um,mvs);setGauge("g4","mw",r.Um,mvs);
@@ -278,7 +280,7 @@ for(const [id,d] of [["n4dn",-1],["n4up",1]]){
   b.addEventListener("keydown",e=>{if(e.repeat&&e.key==="Enter")e.preventDefault()});
   b.addEventListener("click",e=>{if(e.detail===0){nudge(d);notch(d)}});
 }
-for(const b of document.querySelectorAll("[data-mps]"))b.onclick=()=>{const m=+b.dataset.mps;if(m>0&&S.w4.n<20){$("w4").textContent="The MPS lever can be used only from notch 20.";return}S.w4.mps=m;log("log4",`MPS ${m}: field ${ALPHA[m]*100}%`);render()};
+for(const b of document.querySelectorAll("[data-mps]"))b.onclick=()=>{const m=+b.dataset.mps;if(m>0&&S.w4.n<20){$("w4").textContent="The MPS lever can be used only from notch 20.";return}S.w4.mps=m;log("log4",`MPS ${m}: field ${Math.round(ALPHA[m]*100)}%`);render()};
 $("te7").oninput=()=>{S.w7.dem=+$("te7").value/100;if(!S.running&&S.w7.dem>0)start();render();
   settle("te",logTe)};
 for(const b of document.querySelectorAll("[data-drv]"))b.onclick=()=>{
