@@ -4,7 +4,9 @@ const $=id=>document.getElementById(id);
 const G=9.81,TRAIL=1050,M4=112.8,M7=123;
 // C4 puts 750 V and 900 A at 895 rpm (the motor's rating). ALPHA follows the shunt speeds in Bhattacharjee's Table 1.
 const ALPHA=[1,0.83,0.75,0.66,0.54],C4=13.3,R4=0.12,RM=0.04,ADH4=0.25*M4*G,TEMAX7=322,PMAX7=4500;
-let lineV=25;
+// Rectifier overload relay (QRSI): 4000 A per block feeding three motors, so about 1333 A each. 900 A is a rating, not a trip.
+const TRIP4=4000/3;
+let lineV=25,vLogged=25,vAt=0; // vLogged and vAt: last voltage in the event log, and when it last changed
 const res=(v,M)=>M*G*(1.2+0.01*v+0.00025*v*v)/1000;
 const phi=I=>I/(I+300);
 let S;
@@ -13,13 +15,14 @@ function init(){
     w4:{v:0,x:0,TE:0,n:0,mps:0,trip:false,lastAct:0,done:null,r:null,slip:false},
     w7:{v:0,x:0,TE:0,W:0,done:null,low:false,cp:false}};
   for(const id of ["log4","log7"])$(id).innerHTML="";
-  $("result").textContent="";wheelN=0;wheelHeld=false;clearTimeout(wheelT);turn(0);
+  vLogged=lineV;$("result").textContent="";wheelN=0;wheelHeld=false;clearTimeout(wheelT);turn(0);
   if(isAuto("w7"))teLogged=100;
   for(const k of ["w4","w7"])log(k==="w4"?"log4":"log7",`${isAuto(k)?"The computer is driving":"You are driving"} with ${lineV.toFixed(1)} kV at the pantograph`);
 }
-function log(which,msg){
+function log(which,msg,t=S.t){
+  if(vLogged!==lineV)logV(); // a voltage change goes in before anything it causes
   const ul=$(which),li=document.createElement("li");
-  li.innerHTML=`<span>${fmtT(S.t)}</span>${msg}`;ul.prepend(li);
+  li.innerHTML=`<span>${fmtT(t)}</span>${msg}`;ul.prepend(li);
   while(ul.children.length>8)ul.lastChild.remove();
 }
 const fmtT=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
@@ -48,11 +51,11 @@ function step4(dt){
     const weaker=full&&w.mps<4&&w.n>=20&&at(w.n,w.mps+1);
     if(weaker&&ok(weaker)&&weaker.TE>at(w.n,w.mps).TE){w.mps++;w.lastAct=S.t;log("log4",`MPS ${w.mps}: motor field weakened to ${Math.round(ALPHA[w.mps]*100)}%`)}
     else if(w.n>best){const s=at(w.n,w.mps);w.n--;log("log4",`Notch back to ${w.n}: ${s.Um>750?"the motors were over 750 V":"the motors were over 900 A"}`)}
-    else if(w.n<best){w.n++;if(w.n===1||w.n%4===0)log("log4",`Notch ${w.n}: ${Math.round(at(w.n,w.mps).U0)} V to the motors`)}
+    else if(w.n<best){w.n++;if(w.n===1||w.n%4===0){const s=at(w.n,w.mps);log("log4",`Notch ${w.n}: motors at ${Math.round(s.Um)} V and ${Math.round(s.I)} A`)}}
     if(w.n!==n0)w.lastAct=S.t;
   }
   let r=solve4(w.n,w.mps,w.v,S.V);
-  if(!w.trip&&r.I>1000){w.trip=true;log("log4","Too much current. The main breaker opened and will reset at notch 0.")}
+  if(!w.trip&&r.I>TRIP4){w.trip=true;log("log4","Too much current. The main breaker opened and will reset at notch 0.")}
   if(w.trip){if(w.n===0){w.trip=false;log("log4","Main breaker closed again")}else r={I:0,U0:0,Vsec:0,Um:0,TE:0}}
   w.slip=r.TE>ADH4;
   const TE=Math.min(r.TE,ADH4*0.95);
@@ -236,7 +239,7 @@ function zone(V){
 }
 // Log a control change once it settles, so a held button or a dragged slider gives one entry.
 const settle=(key,fn)=>{clearTimeout(settle[key]);settle[key]=setTimeout(fn,700)};
-let vLogged=lineV,teLogged=+$("te7").value;
+let teLogged=+$("te7").value;
 // the slider moves in 5% steps, so the auto-driver logs once per step it actually moves
 function logTe(){
   const v=+$("te7").value;if(v===teLogged)return;
@@ -246,12 +249,12 @@ function logTe(){
 function logV(){
   const a=vLogged,b=lineV;if(a===b)return;vLogged=b;
   const pct=Math.round(100*Math.abs(b/a-1)),head=`Pantograph ${a.toFixed(1)} → ${b.toFixed(1)} kV`;
-  log("log4",`${head}: motor supply ${b>a?"up":"down"} ${pct}% at the same notch`);
-  log("log7",`${head}: `+(b<16.5?"power to the motors cut":b<22.5?`power limited to ${Math.round(100*b/22.5)}%, DC link steady`:"full power, DC link steady"));
+  log("log4",`${head}: motor supply ${b>a?"up":"down"} ${pct}% at the same notch`,vAt);
+  log("log7",`${head}: `+(b<16.5?"power to the motors cut":b<22.5?`power limited to ${Math.round(100*b/22.5)}%, DC link steady`:"full power, DC link steady"),vAt);
 }
 function setV(v){
   v=Math.round(Math.min(27.5,Math.max(16,v))*10)/10;if(v===lineV)return;
-  lineV=v;S.V=v;$("oheout").textContent=v.toFixed(1)+" kV";$("ohezone").textContent=zone(v);
+  lineV=v;S.V=v;vAt=S.t;$("oheout").textContent=v.toFixed(1)+" kV";$("ohezone").textContent=zone(v);
   $("ohedn").disabled=v<=16;$("oheup").disabled=v>=27.5;
   settle("v",logV);
   render();

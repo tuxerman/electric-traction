@@ -33,7 +33,7 @@ A loco pilot cannot run straight up through the 32 notches. Each one puts more v
 | Motor voltage | 750 volts |
 | Grip | The wheels slip if the tractive effort (the pull at the wheels) is more than the rails can hold |
 
-At a standstill the problem is current. A spinning motor generates a back-EMF that opposes the supply but a motor that is barely turning generates very little. Even a few notches bring a rush of current. If you take the fourth notch in the [simulator](https://etraction.sriramp.me/drive) before the train has moved, the main breaker opens and cuts the power.
+At a standstill the problem is current. A spinning motor generates a back-EMF that opposes the supply but a motor that is barely turning generates very little. Even a few notches bring a rush of current. If you take the sixth notch in the [simulator](https://etraction.sriramp.me/drive) before the train has moved, the main breaker opens and cuts the power.
 
 The loco pilot therefore takes a notch and watches the ammeter jump. The current falls back as the train gains speed and only then is there room for another notch. This is repeated all the way up with a constant eye on the ammeter, the voltmeters and any sign of wheel slip.
 
