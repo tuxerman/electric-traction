@@ -31,13 +31,16 @@ figure :focus-visible,.card :focus-visible{outline-color:var(--aux)}
 .top a:hover{text-decoration:underline}
 .intro{padding-block:26px 22px;display:grid;gap:12px;justify-items:start}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-/* Title: a plain line above two plates in the locomotives' liveries */
-.intro h1{color:var(--dark);display:grid;gap:12px;justify-items:start}
-.kicker{font-size:clamp(20px,2vw,24px);line-height:1.25;text-wrap:balance}
-.plates{display:flex;align-items:center;gap:clamp(12px,1.6vw,18px)}
-.plate{background:var(--lb);color:var(--li);border-bottom:6px solid var(--ls);padding:4px 12px 3px;font-size:30px;line-height:1.1;letter-spacing:.03em}
-.plates .vs{font-size:19px}
-@media (min-width:700px){.plate{font-size:clamp(32px,3vw,38px)}}
+/* Title: the two names, each underlined in its livery colour, with the phrase below */
+.intro h1{color:var(--dark);display:grid;gap:14px;justify-items:start}
+.names{display:flex;align-items:baseline;gap:.32em;font-size:clamp(36px,12vw,46px);line-height:1}
+@media (min-width:700px){.names{font-size:clamp(46px,5vw,60px)}}
+.names b{font-weight:500;padding-bottom:.14em;border-bottom:7px solid}
+.names .n4{color:var(--maroon);border-color:var(--maroon)}
+.names .n7{border-color:#d3282c}
+.names i{font-style:normal;font-size:.42em;color:#3d5560}
+.kicker{font-size:clamp(19px,2vw,23px);line-height:1.3;text-wrap:balance}
+.intro h1+p{margin-top:8px}
 .intro p{max-width:62ch}
 #heroart{display:block;width:100%;height:auto;aspect-ratio:1440/640}
 /* Phones: the picture comes straight after the title, and the introduction sits below it on the dark page */
@@ -82,9 +85,21 @@ figure,.card{margin:0;background:var(--paper);color:var(--ink);padding:16px;disp
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .sw{width:14px;height:14px;border:1px solid var(--muted)}
 .legend .dash{border-style:dashed}
-.sources{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:12px;font-size:15px}
-.sources ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:88ch}
-.sources a{overflow-wrap:anywhere}
+/* About page: set like a colophon, with small labels beside one quiet text size and references smaller still */
+.field.about>.in{gap:0;padding-block:28px 64px}
+.about section{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-block:32px;border-top:1px solid var(--line)}
+.about section:first-child{border-top:0}
+@media (min-width:760px){.about section{grid-template-columns:200px minmax(0,1fr);gap:32px}}
+.about section>div{display:grid;gap:12px;max-width:62ch}
+.about h2{font-size:17px;line-height:1.5}
+.about a{text-decoration-color:var(--edge);text-decoration-thickness:1px}
+.about a:hover{text-decoration-color:currentColor}
+.about section>.refs{max-width:none;gap:32px;font-size:14px;line-height:1.5}
+.refgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 48px}
+@media (min-width:900px){.refgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.refs h3{font:600 14px/1.5 var(--body);margin-bottom:10px}
+.refs ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.refs span,.refs>p{display:block;color:var(--muted)}
 
 /* Livery headers: WAP-4 maroon with a cream band, WAP-7 white with a red stripe */
 .liv4{--lb:#8c2b30;--ls:#e3d39b;--li:#fff}
@@ -182,7 +197,7 @@ output.big{font-size:18px;font-weight:600;min-width:4.2em;text-align:center}
 .ladder i{background:var(--grey-bg)}.ladder i.on{background:var(--power)}
 /* The desk keeps its enamel colours in both themes */
 .desk{background:#a5aba8;color:#1f2629;margin-inline:-16px;padding:16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:center}
-.liv4 .desk{background:#b3b5ab}
+.liv4 .desk{background:#93ab6c}
 .speedbox{text-align:center}
 .speedbox svg{width:100%;height:auto;display:block}
 .rim{fill:#15191b}.dface{fill:#f8f6ee}
@@ -194,20 +209,32 @@ output.big{font-size:18px;font-weight:600;min-width:4.2em;text-align:center}
 .gauges{display:flex;gap:8px;background:#15191b;color:#f8f6ee;padding:10px 8px}
 .meter{flex:1 1 0;min-width:0;text-align:center;display:grid;gap:5px}
 .gl{font-size:13px;white-space:nowrap}
-.face{background:#f8f6ee;color:#1f2629;height:158px;padding-block:12px}
-.liv4 .face{background:#262c2e;color:#f8f6ee}
+.face{background:#f8f6ee;color:#1f2629;height:184px;padding-block:12px}
 .travel{position:relative;height:100%}
 .travel span{position:absolute;left:0;width:calc(100% - 18px);text-align:right;font-size:12px;line-height:14px;transform:translateY(50%)}
 .travel>b{position:absolute;right:0;width:16px;height:3px;background:#cf2a2a;transform:translateY(50%)}
-.liv4 .travel>b{background:#fff;height:4px}
 .band i{position:absolute;right:3px;width:9px}
-.liv7 .face{border:4px solid #3a4246;padding-inline:3px}
-.liv7 .face.creamy{border-color:#ece2b4}
+.liv7 .gauges{gap:4px}
+.liv7 .face{border:8px solid #3a464c;border-radius:5px;padding-inline:3px;box-sizing:border-box}
+.liv7 .face.creamy{border-color:#ece2b4;border-radius:8px}
 .liv7 .travel span{width:calc(100% - 17px)}
 .liv7 .travel>b{left:0;right:0;width:auto;height:2px;background:#10161a}
 .liv7 .band i{right:0;width:12px}
 .band u{position:absolute;inset:0 0 0 auto;width:12px;border-right:1.5px solid #10161a;background:linear-gradient(#10161a 0 1px,transparent 1px)}
 .travel em{position:absolute;left:1px;font:600 11px/14px var(--body);transform:translateY(50%)}
+/* WAP-4: black housings with curved ends and two screws, set in a green desk. Colour band on the left, scale beside it, orange pointer. */
+.liv4 .gauges{background:none;color:#1f2629;padding:0;gap:6px}
+.liv4 .gl{font-weight:600;line-height:1.25}
+.liv4 .face{position:relative;background:#121617;color:#f1eee4;border-radius:50%/14px;height:200px;padding:36px 6px 24px}
+.liv4 .face::before,.liv4 .face::after{content:"";position:absolute;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#c9cdc6}
+.liv4 .face::before{top:6px}.liv4 .face::after{bottom:6px}
+.liv4 .band i{left:0;right:auto;width:9px}
+.liv4 .band u{inset:0 auto 0 15px;width:6px;border:0;border-left:1px solid #f1eee4;background-image:linear-gradient(#f1eee4 0 1px,transparent 1px)}
+.liv4 .travel s{position:absolute;left:9px;border:3px solid transparent;border-left:5px solid #ff6a5c;border-right:0;transform:translateY(50%)}
+.liv4 .travel em{left:23px}
+.liv4 .travel span{left:24px;width:auto;text-align:left;font-size:11.5px}
+.liv4 .travel>b{left:-2px;right:auto;width:22px;height:4px;background:#ff8a3c}
+.liv4 .gv{background:#121617;color:#f8f6ee;padding:3px 0}
 .gv{font-size:14px;font-weight:600;white-space:nowrap}.gv small{font-size:12px;font-weight:400}
 .gv.warnm{color:#f0c04a}.gv.bad{color:#ff8a80}
 .ddu{background:#070908;color:#c9d0cc;grid-column:1/-1;padding:12px;display:grid;gap:10px}
@@ -277,10 +304,11 @@ main>.in>details[open]{padding-bottom:22px}
 .simpage .gsect{padding-top:0}
 /* Phones: two rows of controls, and the dial stays beside the meters */
 @media (max-width:640px){
+  .liv4 .gauges{gap:3px;padding:0}.liv4 .face{padding-inline:4px}.liv4 .band i{width:6px}.liv4 .band u{left:11px;width:4px}.liv4 .travel s{left:6px;border-left-width:4px}.liv4 .travel em{left:17px}.liv4 .travel span{left:18px;font-size:10px}.liv4 .travel>b{width:14px}.liv7 .face{border-width:5px;padding-inline:1px}
   .simbar{gap:8px}.simbar .btn{padding-inline:12px}.simbar .btn.sq{padding-inline:8px}
   .clock{order:0}.clock span,.inl span,.vl,#ohenom span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .volt{margin-left:auto}
-  .desk{gap:8px;padding-inline:8px;grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.travel span{font-size:10px}.liv4 .travel span{width:calc(100% - 14px)}.gauges{gap:4px;padding-inline:5px}.gl,.gv{font-size:11.5px;letter-spacing:-.02em}.gv small{font-size:10px}
+  .desk{gap:8px;padding-inline:8px;grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.travel span{font-size:10px}.gauges{gap:4px;padding-inline:5px}.gl,.gv{font-size:11.5px;letter-spacing:-.02em}.gv small{font-size:10px}
 }
 
 /* What can be pressed brightens under the pointer. Chosen and unavailable buttons stay as they are. */

@@ -40,11 +40,22 @@ const PARTS=[
 ];
 const all={};
 function drawPlan(svg,list,loco){
-  svg.append(el("rect",{x:20,y:10,width:320,height:880,rx:46,fill:"var(--bg)",stroke:"var(--muted)","stroke-width":1.5}));
-  for(const [y,lab] of [[18,"Cab 1"],[808,"Cab 2"]]){
-    svg.append(el("rect",{x:32,y,width:296,height:80,rx:36,fill:"var(--paper)",stroke:"var(--line)"}));
-    txt(svg,180,y+46,lab,{fill:"var(--muted)",f:"var(--mono)",size:13});
+  // Seen from above with the roof off: machine room walls, then a painted cab at each end with buffers, windscreens, desk and seats
+  const seven=loco==="WAP-7",paint=seven?"#f6f6f2":"#8c2b30",band=seven?"#d7262e":"#e3d39b";
+  svg.setAttribute("viewBox","0 -14 360 928");
+  svg.append(el("rect",{x:20,y:100,width:320,height:700,fill:"var(--bg)",stroke:"var(--muted)","stroke-width":2.5}));
+  for(const t of ["","matrix(1 0 0 -1 0 900)"]){
+    const g=el("g",t?{transform:t}:{}),p=(d,fill)=>g.append(el("path",{d,fill}));
+    p("M84 -4H96V8H84zM76 -10H104V-4H76zM264 -4H276V8H264zM256 -10H284V-4H256zM172 -8H188V8H172z","#59656a");
+    p(seven?"M20 104V34Q21 10 48 7Q180 0 312 7Q339 10 340 34V104z":"M20 104V30L44 6H316L340 30V104z",paint);
+    p(seven?"M20 38V34Q21 10 48 7Q180 0 312 7Q339 10 340 34V38Q338 18 312 15Q180 8 48 15Q22 18 20 38z":"M20 40V30L44 6H316L340 30V40L313 14H47z",band);
+    p("M54 22H174V32H50zM186 22H306L310 32H186z","#22343c");
+    p("M32 40H328V98H32z","var(--paper)");
+    p("M44 44H316V54H44z","#59656a");
+    p("M78 64H106V86H78zM254 64H282V86H254z","var(--raised)");
+    svg.append(g);
   }
+  txt(svg,180,81,"Cab 1",{fill:"var(--muted)",size:13});txt(svg,180,828,"Cab 2",{fill:"var(--muted)",size:13});
   for(const x of [52,308])svg.append(el("line",{x1:x,y1:110,x2:x,y2:800,stroke:"var(--line)","stroke-dasharray":"2 6"}));
   const order=[...list].sort((a,b)=>(b.off?1:0)-(a.off?1:0));
   for(const b of order){

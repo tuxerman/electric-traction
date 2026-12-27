@@ -41,7 +41,7 @@ At higher speeds the limit is voltage. From notch 20 the loco pilot can use a se
 
 ### A wheel that springs back
 
-The handwheel has no notch numbers around it. It rests at N for neutral with a plus on one side and a minus on the other. Turning it to plus adds one notch and turning it to minus takes one away. Either way it springs back to N.
+The handwheel has no notch numbers around it. It rests at a position marked N with a plus on one side and a minus on the other. Turning it to plus adds one notch and turning it to minus takes one away. Either way it springs back to N.
 
 Holding the wheel over has no further effect. A relay allows only one notch per turn and the wheel must return to N before the next. A separate indicator on the desk shows which notch the locomotive has reached.
 
@@ -213,24 +213,37 @@ The interactive version with the simulator is at https://etraction.sriramp.me/.
 
 A guide to two Indian Railways electric locomotives based on technical manuals and photographs.
 
-This guide grew out of conversations with Claude about how a modern electric locomotive can send power back to the grid. It was built with Claude Code in October 2026 and redesigned that December.
-
 Crafted by [Sriram Padmanabhan](https://www.sriramp.me/).
+
+This guide grew out of conversations with Claude about how a modern electric locomotive can send power back to the grid. It was built with Claude Code in October 2026 and redesigned that December.
 
 ### Accuracy
 
 The explanations are simplified and the simulator gives only a rough picture of how the locomotives behave. If you find a mistake, please [report it on GitHub](https://github.com/tuxerman/electric-traction/issues).
 
-### Sources and photographs
+### Sources
 
-- [IRFCA: Inside WAP-4](https://irfca.org/members/sites/zubin/WAP4.html) by Zubin Dotivala. Captioned photographs of the machine room and the loco pilot's desk.
-- [IRFCA: Electric Loco Tap Changer Operation](https://irfca.org/docs/tapchanger.html). The source for how the WAP-4 takes one notch at a time.
-- [IRFCA: cab photos of electric locomotives](https://irfca.org/gallery/Locos/Electric/electric_cab_photos). Used as a reference for the simulator's instruments.
-- [Advanced Rail Controls: driver display manual (PDF)](https://www.arc.net.in/PDF/ARC_DOS_DDU_User_Manual.pdf). The source for the WAP-7's display in the simulator.
-- [IRFCA photo gallery: electric locomotives](https://irfca.org/gallery/Locos/Electric/). Includes albums on the WAP-7, WAG-9 and WAP-5.
-- [CLW / Hind Rectifiers IGBT propulsion manual (PDF)](https://clw.indianrailways.gov.in/uploads/3phase/Operatinal%20%26%20maintance%20%26%20troubleshoting%20manual.pdf). The source for the converter ratings and cabinet layout. Pages 48 to 75 show the cabinet.
-- [IRIMEE: Introduction to Electric Locomotive (PDF)](https://rskr.irimee.in/sites/default/files/Electric%20Locomotive.pdf). The source for the WAP-4's ratings and the figure for energy saved by braking.
-- [CLW main transformer specification (PDF)](https://clw.indianrailways.gov.in/uploads/Specification%20Main%20Trasformer%206531%20KVA.pdf).
-- [RDSO loco specification (PDF)](https://rdso.indianrailways.gov.in/uploads/files/Specification%20No%20RDSO_2008_EL_SPEC_0066_%20Rev_%200%20Low%20Speed%20FRIEGHT%20(1).pdf). The source for the operating voltage range.
-- [Head on Generation paper (PDF)](https://rskr.irimee.in/sites/default/files/Paper%20on%20HOG.pdf) and [Medha hotel load converter presentation (PDF)](https://rskr.irimee.in/sites/default/files/MEDHA%20HOTEL%20LOAD%20.pdf). On supplying the coaches with power from the locomotive.
-- For video, search YouTube for “WAP-7 machine room” or “WAG-9 engine room walkthrough.”
+#### Photographs
+
+- [Inside WAP-4](https://irfca.org/members/sites/zubin/WAP4.html): Machine room and loco pilot's desk with captions, by Zubin Dotivala (IRFCA)
+- [Cab photos of electric locomotives](https://irfca.org/gallery/Locos/Electric/electric_cab_photos): Reference for the simulator's instruments (IRFCA)
+- [Electric locomotive gallery](https://irfca.org/gallery/Locos/Electric/): Albums on the WAP-7, WAG-9 and WAP-5 (IRFCA)
+
+#### How the WAP-4 works
+
+- [Introduction to Electric Locomotive (PDF)](https://rskr.irimee.in/sites/default/files/Electric%20Locomotive.pdf): WAP-4 ratings and the energy saved by braking (IRIMEE)
+- [Electric Loco Tap Changer Operation](https://irfca.org/docs/tapchanger.html): How the WAP-4 takes one notch at a time (IRFCA)
+
+#### How the WAP-7 works
+
+- [IGBT propulsion manual (PDF)](https://clw.indianrailways.gov.in/uploads/3phase/Operatinal%20%26%20maintance%20%26%20troubleshoting%20manual.pdf): Converter ratings and cabinet layout, shown on pages 48 to 75 (CLW and Hind Rectifiers)
+- [Main transformer specification (PDF)](https://clw.indianrailways.gov.in/uploads/Specification%20Main%20Trasformer%206531%20KVA.pdf): Transformer windings and ratings (CLW)
+- [Locomotive specification (PDF)](https://rdso.indianrailways.gov.in/uploads/files/Specification%20No%20RDSO_2008_EL_SPEC_0066_%20Rev_%200%20Low%20Speed%20FRIEGHT%20(1).pdf): Operating voltage range (RDSO)
+- [Driver display manual (PDF)](https://www.arc.net.in/PDF/ARC_DOS_DDU_User_Manual.pdf): The WAP-7's display in the simulator (Advanced Rail Controls)
+
+#### Power for the coaches
+
+- [Head on Generation paper (PDF)](https://rskr.irimee.in/sites/default/files/Paper%20on%20HOG.pdf): Supplying the coaches from the locomotive (RDSO and IRIMEE)
+- [Hotel load converter presentation (PDF)](https://rskr.irimee.in/sites/default/files/MEDHA%20HOTEL%20LOAD%20.pdf): The converters that do it (Medha)
+
+For video, search YouTube for “WAP-7 machine room” or “WAG-9 engine room walkthrough”.

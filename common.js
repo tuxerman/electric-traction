@@ -5,20 +5,45 @@ const txt=(svg,x,y,s,o={})=>{const t=el("text",{x,y,"text-anchor":o.a||"middle",
 function side(svg,cfg){
   const defs=el("defs",{});const m=el("marker",{id:"ah"+cfg.k,viewBox:"0 0 10 10",refX:"7",refY:"5",markerWidth:"4",markerHeight:"4",orient:"auto"});
   m.append(el("path",{d:"M1 1L9 5L1 9z",style:"fill:var(--power)"}));defs.append(m);svg.append(defs);
-  // quiet structure (body, cabs, bogies, rail) so the equipment and the flow lines carry the colour
-  svg.append(el("line",{x1:10,y1:276,x2:890,y2:276,stroke:"var(--line)","stroke-width":2}));
-  svg.append(el("rect",{x:20,y:80,width:860,height:120,rx:12,fill:"var(--bg)",stroke:"var(--line)","stroke-width":1.5}));
-  for(const x of [100,800])svg.append(el("line",{x1:x,y1:84,x2:x,y2:196,stroke:"var(--line)"}));
-  txt(svg,60,145,"Cab 1",{fill:"var(--muted)",f:"var(--mono)"});txt(svg,840,145,"Cab 2",{fill:"var(--muted)",f:"var(--mono)"});
-  for(const px of [230,670]){
-    svg.append(el("polyline",{points:`${px-28},80 ${px},50 ${px+28},80`,fill:"none",stroke:"var(--muted)","stroke-width":2}));
-    svg.append(el("line",{x1:px-22,y1:46,x2:px+22,y2:46,stroke:"var(--muted)","stroke-width":3,"stroke-linecap":"round"}));
-    txt(svg,px,32,"Pantograph",{fill:"var(--muted)"});
+  // The machine room is drawn cut open. The painted cabs, the running gear and the wire follow the true outlines and proportions.
+  const add=(n,a)=>{const e=el(n,a);svg.append(e);return e},w7=cfg.livery===7,metal="#59656a",dark="#2b3438",glass="#22343c";
+  add("path",{d:"M0 279H900",stroke:"var(--edge)","stroke-width":5});
+  add("path",{d:"M0 22H900",stroke:"var(--muted)","stroke-width":2});
+  txt(svg,892,40,"Overhead wire, 25 kV",{a:"end",fill:"var(--muted)"});
+  // both ends match: draw one and mirror it
+  for(const t of ["","matrix(-1 0 0 1 900 0)"]){
+    const g=add("g",t?{transform:t}:{}),p=(d,fill)=>g.append(el("path",{d,fill}));
+    p(w7?"M24 200H70V222L62 256H30L24 222z":"M27 188H101V206H78L68 257H37z",w7?dark:"#3a454a");p(`M8 205h4v18h-4zM12 210h${w7?14:22}v8H12z`,metal);
+    if(w7){
+      p("M20 190L24 160L40 92H101V190z","#f6f6f2");p("M22.9 168L24 160L25.2 155H101V168z","#d7262e");
+      p("M40 92L74 78H101V92z","#aab4b6");p("M60 71H82L79 78H70z",metal);
+      p("M32.5 124L38.6 98H42L36.5 124z",glass);p("M48 126L54 101H72V126z",glass);p("M79 101H94V126H79z",glass);
+    }else{
+      p("M27 188L56 90Q59 80 70 80H101V188z","#8c2b30");p("M31.1 174L35.3 160H101V174z","#e3d39b");
+      p("M51 124L59.3 96H71V124z",glass);p("M77 96H93V124H77z",glass);
+      p("M64 72H78V80H64z","#dfe4e2");
+    }
   }
-  for(const [x0] of [[cfg.b1],[cfg.b2]]){
-    svg.append(el("rect",{x:x0,y:206,width:200,height:46,rx:6,fill:"none",stroke:"var(--line)","stroke-dasharray":"5 5","stroke-width":1.5}));
-    for(const i of [0,1,2])svg.append(el("circle",{cx:x0+35+i*65,cy:259,r:15,fill:"var(--paper)",stroke:"var(--line)","stroke-width":2}));
-    txt(svg,x0+100,226,cfg.motorLabel,{size:13,w:600,fill:"var(--muted)"});
+  add("rect",{x:101,y:80,width:698,height:120,fill:"var(--bg)"});
+  add("path",{d:"M101 80H799",stroke:"#aab4b6","stroke-width":4});
+  if(w7)add("path",{d:"M20 190H101V197H799V190H880V204H20z",fill:dark});else add("path",{d:"M101 200H799",stroke:metal,"stroke-width":3});
+  for(const [x,s] of [[70,"Cab 1"],[830,"Cab 2"]])txt(svg,x,w7?146:151,s,{fill:w7?"#1d2326":"#fff",w:600});
+  // One pantograph is up and one is folded, as in service. Knees point to the middle.
+  const pan=(x,k,up)=>{
+    add("path",{d:`M${x-16} 73H${x+16}M${x-11} 73V79M${x+11} 73V79`,stroke:"var(--muted)","stroke-width":3});
+    add("path",{d:up?`M${x-8*k} 72L${x+24*k} 54L${x-6*k} 25`:`M${x-16*k} 69L${x+22*k} 65L${x-14*k} 61`,fill:"none",stroke:"#d99a2b","stroke-width":3.5,"stroke-linejoin":"round"});
+    add("path",{d:up?`M${x-22} 24H${x+10}`:`M${x-30} 60H${x+2}`,stroke:"var(--ink)","stroke-width":4,"stroke-linecap":"round"});
+  };
+  pan(210,1,true);pan(690,-1,false);
+  txt(svg,176,52,"Pantograph",{a:"end",fill:"var(--muted)"});txt(svg,716,64,"Pantograph (lowered)",{a:"start",fill:"var(--muted)"});
+  // Bogies: full-size wheels with a motor on every axle, and a frame that dips between them
+  for(const c of [cfg.b1,cfg.b2]){
+    for(const x of [c-78,c,c+78]){
+      add("circle",{cx:x,cy:252,r:24.5,fill:metal});add("circle",{cx:x,cy:252,r:18.5,fill:"#7f8a8d"});
+      add("circle",{cx:x,cy:252,r:9,fill:"var(--power-bg)",stroke:"var(--power)","stroke-width":2});
+    }
+    add("path",{d:`M${c-104} 207H${c+104}V232H${c+94}L${c+88} 236H${c+66}L${c+52} 248H${c+26}L${c+12} 236H${c-12}L${c-26} 248H${c-52}L${c-66} 236H${c-88}L${c-94} 232H${c-104}z`,fill:dark,stroke:metal,"stroke-width":1.5});
+    txt(svg,c,225,cfg.motorLabel,{size:13,w:600});
   }
   // grey boxes: equipment off the traction path. Name lines in the body font, the IR code (in brackets) in mono.
   for(const g of cfg.grey){
@@ -52,7 +77,7 @@ function side(svg,cfg){
 }
 const rev=a=>[...a].reverse();
 const S7flows=[[[245,62],[432,62]],[[450,74],[450,202]],[[384,204],[384,190]],[[516,204],[516,190]],[[310,172],[250,172],[250,203]],[[582,172],[650,172],[650,203]]];
-const cfg7=k=>({k,b1:100,b2:600,motorLabel:"3 induction motors",
+const cfg7=k=>({k,livery:7,b1:182,b2:718,motorLabel:"3 induction motors",
   greySize:9,
   grey:[{x:116,w:56,l:["Control","cubicle","(SB1)"]},{x:176,w:56,l:["Aux","converter","(BUR1)"]},{x:236,w:56,l:["Air","compressor","(CP)"]},
         {x:590,w:42,l:["Cooling","unit"]},{x:702,w:46,l:["Aux","converter","(BUR2)"]},{x:751,w:44,l:["Control","cubicle","(SB2)"]}],
@@ -62,12 +87,12 @@ const cfg7=k=>({k,b1:100,b2:600,motorLabel:"3 induction motors",
          {x:635,y:96,w:64,h:60,cat:"hotel",lines:["Hotel","load conv.","(HLC 1+2)"],small:true},
          {x:330,y:206,w:240,h:40,off:true,cat:"power",lines:["Main transformer","under floor, no taps"]}],
   flows:{motor:S7flows,brake:S7flows.map(rev)},
-  notes:{brake:[[340,74,"back to the 25 kV line"]]},
+  notes:{brake:[[322,52,"back to the 25 kV line"]]},
   // hotel winding (in the transformer) -> hotel load converters -> IV coupler at the loco end
-  hotelFlows:[[[566,204],[566,192],[667,192],[667,160]],[[667,94],[667,88],[876,88],[876,186],[891,186]]],
-  hotelNotes:[[870,74,"to the coaches",'end']]});
+  hotelFlows:[[[566,204],[566,192],[667,192],[667,160]],[[686,162],[686,197],[892,197]]],
+  hotelNotes:[[698,184,"to the coaches",'start']]});
 const S4mot=[[[245,62],[296,62]],[[344,62],[450,62],[450,88]],[[380,150],[364,150]],[[520,150],[536,150]],[[332,183],[332,203]],[[568,183],[568,203]],[[300,226],[284,226]],[[600,226],[616,226]]];
-const cfg4=k=>({k,b1:80,b2:620,motorLabel:"3 DC series motors",
+const cfg4=k=>({k,livery:4,b1:180,b2:720,motorLabel:"3 DC series motors",
   greySize:10,
   grey:[{x:116,w:64,l:["Air","compressor","(CP)"]},{x:186,w:70,l:["Motor","blower 1","(MVMT1)"]},
         {x:650,w:70,l:["Motor","blower 2","(MVMT2)"]},{x:726,w:60,l:["Arno","converter"]}],

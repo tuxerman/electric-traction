@@ -90,19 +90,23 @@ function d7(){
 const R4rows=[["wire","Current from the wire"],["tap","Tap changer"],["rect","Rectifiers, DC out"],["emf","Motor back-EMF"],["sl","Smoothing reactors (SL)"],["fld","Motor field"],["te","Tractive effort (not shown in the cab)"]];
 const R7rows=[["wire","Current from the wire"],["tr","Transformer secondary"],["lc","Line converters"],["dc","DC link"],["inv","Inverters out"],["ma","Motor current, each"]];
 // Upright desk meters: [key, label, unit, min, max, ticks, coloured bands, caption]
-const G4=[["kv","Line","kV",0,30,[0,10,20,30],[[27.5,"g"],[30,"r"]]],["ma","Motor 4","A",0,1200,[0,300,600,900,1200],[[900,"g"],[1000,"y"],[1200,"r"]]],["mv","Motor 5","V",0,1000,[0,250,500,750,1000],[[720,"g"],[750,"y"],[1000,"r"]]],["mw","Motor 6","V",0,1000,[0,250,500,750,1000],[[720,"g"],[750,"y"],[1000,"r"]]]];
+// WAP-4 scales, bands and tags follow IRFCA's close-up of a real desk (P4_7.jpg) and a newer photo from the owner.
+// The ammeter reads in kA with zero part-way up: the lower part is for braking. UA-2 also has a second scale for the auxiliary supply, left out here.
+// The last item adds the unit on the face and a small red mark at the limit.
+const VM=[0,900,[0,200,400,600,800],[[375,"y"],[750,"g"],[900,"r"]],[9,[[107,"V"]],"",750]];
+const G4=[["ma","Motor 4<br>(A-4)","A",-1000,1500,[-1000,-500,0,500,1000,1500],[[-750,"r"],[0,"y"],[800,"g"],[1200,"o"],[1500,"r"]],[25,[[107,"kA"]],"",900]],["mv","Motor 5<br>(U-5)","V",...VM],["mw","Motor 6<br>(U-6)","V",...VM],["kv","Line<br>(UA-2)","kV",0,35,[0,10,20,30],[[17.5,"o"],[27.5,"g"],[35,"r"]],[35,[[107,"kV"]],""]]];
 // WAP-7 bands, scales and lettering follow a photo of a real desk panel. The last item is [minor divisions, lettering on the face, bezel class].
 const TEBE=[[0,"r"],[100,"t"]],LET=[20,[[78,"TE"],[50,"%"],[22,"BE"]],"creamy"];
 const G7=[["kv","Line","kV",0,30,[0,10,20,30],[[19,"n"],[27.5,"t"],[30,"n"]],[30,[[50,"kV"]],""]],["b1","Bogie 1","%",-100,100,[-100,-50,0,50,100],TEBE,LET],["b2","Bogie 2","%",-100,100,[-100,-50,0,50,100],TEBE,LET]];
 // The driver's default screen, after the ARC display manuals: W is the effort demanded, X the effort achieved.
 const D7rows=[["w","TE/BE demand (W)"],["x","TE/BE actual (X)"],["ip","Primary current (IPRIM)"],["pw","Input power"]];
 const scales={};
-const BAND={g:"#3f8f4f",y:"#e5b12f",r:"#d0342c",t:"#1f8068",n:"transparent"};
+const BAND={g:"#3f8f4f",y:"#e0c040",o:"#e07b39",r:"#d0342c",t:"#1f8068",n:"transparent"};
 function mkGauges(id,list){
-  $(id).innerHTML=list.map(([k,l,u,min,max,ticks,bands,[div,letters,bezel]=[0,[],""]])=>{
+  $(id).innerHTML=list.map(([k,l,u,min,max,ticks,bands,[div,letters,bezel,mark]=[0,[],""]])=>{
     const at=v=>(v-min)/(max-min)*100;scales[id+k]=at;
     let from=0;const band=bands?`<div class="band">${bands.map(([to,c])=>{const h=at(to)-from,s=`<i style="bottom:${from}%;height:${h}%;background:${BAND[c]}"></i>`;from=at(to);return s}).join("")}${div?`<u style="background-size:100% ${100/div}%"></u>`:""}</div>`:"";
-    return `<div class="meter"><div class="gl">${l}</div><div class="face ${bezel}"><div class="travel">${band}${letters.map(([y,t])=>`<em style="bottom:${y}%">${t}</em>`).join("")}${ticks.map(t=>`<span style="bottom:${at(t)}%">${Math.abs(t)}</span>`).join("")}<b id="${id}-${k}-b"></b></div></div><div class="gv"><span id="${id}-${k}">0</span> <small>${u}</small></div></div>`}).join("");
+    return `<div class="meter"><div class="gl">${l}</div><div class="face ${bezel}"><div class="travel">${band}${letters.map(([y,t])=>`<em style="bottom:${y}%">${t}</em>`).join("")}${ticks.map(t=>`<span style="bottom:${at(t)}%">${k==="ma"?Math.abs(t)/1000:Math.abs(t)}</span>`).join("")}${mark?`<s style="bottom:${at(mark)}%"></s>`:""}<b id="${id}-${k}-b"></b></div></div><div class="gv"><span id="${id}-${k}">0</span> <small>${u}</small></div></div>`}).join("");
 }
 function setGauge(id,k,val,state){
   $(`${id}-${k}`).textContent=k==="kv"?val.toFixed(1):r0(val);
