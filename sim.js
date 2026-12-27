@@ -42,13 +42,11 @@ function step4(dt){
   if(isAuto("w4")&&!w.trip&&S.t-w.lastAct>=1){
     const at=(n,m)=>solve4(n,m,w.v,S.V),ok=s=>s.I<=900&&s.Um<=750;
     const top=m=>{let n=32;while(n>0&&!ok(at(n,m)))n--;return n}; // highest notch inside both limits
-    const best=top(w.mps),weak=w.mps<4?top(w.mps+1):0,n0=w.n;
+    const best=top(w.mps),n0=w.n;
     const full=w.n>=best&&(best===32||at(best+1,w.mps).Um>750); // no more voltage to be had at this field
-    // At full voltage, weaken the field once that pulls harder, dropping notches first to keep the current under 900 A
-    if(full&&w.n>=20&&weak>=20&&at(weak,w.mps+1).TE>at(best,w.mps).TE){
-      if(w.n>weak){w.n--;log("log4",`Notch back to ${w.n}: makes room to weaken the field`)}
-      else{w.mps++;w.lastAct=S.t;log("log4",`MPS ${w.mps}: motor field weakened to ${Math.round(ALPHA[w.mps]*100)}%`)}
-    }
+    // At full voltage, hold the notch until the current has fallen enough to weaken the field within 900 A
+    const weaker=full&&w.mps<4&&w.n>=20&&at(w.n,w.mps+1);
+    if(weaker&&ok(weaker)&&weaker.TE>at(w.n,w.mps).TE){w.mps++;w.lastAct=S.t;log("log4",`MPS ${w.mps}: motor field weakened to ${Math.round(ALPHA[w.mps]*100)}%`)}
     else if(w.n>best){const s=at(w.n,w.mps);w.n--;log("log4",`Notch back to ${w.n}: ${s.Um>750?"the motors were over 750 V":"the motors were over 900 A"}`)}
     else if(w.n<best){w.n++;if(w.n===1||w.n%4===0)log("log4",`Notch ${w.n}: ${Math.round(at(w.n,w.mps).U0)} V to the motors`)}
     if(w.n!==n0)w.lastAct=S.t;
