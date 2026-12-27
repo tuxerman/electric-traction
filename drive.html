@@ -60,40 +60,38 @@
         <div class="livhead"><b>WAP-4</b><div class="drv"><span>Loco pilot</span><span class="seg2" role="group" aria-label="WAP-4 loco pilot"><button type="button" class="btn" data-drv="w4" data-v="auto">Auto</button><button type="button" class="btn" data-drv="w4" data-v="me">Me</button></span></div></div>
         <section class="sect gsect" aria-label="WAP-4 cab gauges">
           <div class="desk"><div class="speedbox"><svg id="sp4" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="speedo"><span id="v4">0</span><small>km/h</small></div></div><div class="gauges" id="g4"></div><div class="nr"><span>Notch indicator</span><output id="nr4">0</output></div></div>
-          <div class="flowbar" id="fb4" aria-hidden="true"></div>
-          <div class="warn" id="w4" role="status"></div>
         </section>
-        <section class="sect" aria-label="WAP-4 cab controls">
+        <section class="sect ctls ctls4" aria-label="WAP-4 cab controls">
           <h3 class="secthead">Cab controls</h3>
-          <div class="ctlrow mprow"><span class="lbl">Master controller (MP) handwheel</span>
+          <div class="ctlrow mprow"><span class="lbl">Master controller (MP)</span>
             <span class="mpctl"><button type="button" class="btn sq" id="n4dn" aria-label="Turn to minus: one notch down">−</button>
             <svg class="wheel" viewBox="0 0 120 100" aria-hidden="true"><text x="25" y="29">−</text><text x="60" y="15">N</text><text x="95" y="29">+</text><g id="wheel4"><circle cx="60" cy="62" r="32" fill="none" stroke="currentColor" stroke-width="7"/><path d="M60 62L36 76M60 62L84 76" stroke="currentColor" stroke-width="5"/><path d="M60 62V22" stroke="#d0342c" stroke-width="6"/><circle cx="60" cy="62" r="8" fill="currentColor"/></g></svg>
             <button type="button" class="btn sq" id="n4up" aria-label="Turn to plus: one notch up">+</button></span></div>
           <div class="ctlrow"><span class="lbl">Tap changer is on notch</span><output id="n4out" class="big">0 of 32</output></div>
           <div class="ladder" id="ladder" aria-hidden="true"></div>
-          <div class="ctlrow"><span class="lbl">Weak-field lever (MPS)</span>
+          <div class="ctlrow mpsrow"><span class="lbl">Weak-field lever (MPS)</span>
             <span class="seg2" role="group" aria-label="Weak-field lever position">
               <button type="button" class="btn sq" data-mps="0">0</button><button type="button" class="btn sq" data-mps="1">1</button><button type="button" class="btn sq" data-mps="2">2</button><button type="button" class="btn sq" data-mps="3">3</button><button type="button" class="btn sq" data-mps="4">4</button></span></div>
+          <div class="warn" id="w4" role="status"></div>
           <p class="hintsm">Each turn gives one notch up or down and the wheel springs back to N. Check that the current is below 900 A and the voltage below 750 V before taking another. From notch 20 the MPS lever can weaken the motors' magnetic field.</p>
         </section>
         <details class="sect" data-pair="log"><summary class="secthead">Event log</summary><ul class="log" id="log4"></ul></details>
-        <details class="sect" data-pair="in"><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r4"></div></details>
+        <details class="sect" data-pair="in" open><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r4"></div></details>
       </div>
       <div class="card loco liv7" id="L7">
         <div class="livhead"><b>WAP-7</b><div class="drv"><span>Loco pilot</span><span class="seg2" role="group" aria-label="WAP-7 loco pilot"><button type="button" class="btn" data-drv="w7" data-v="auto">Auto</button><button type="button" class="btn" data-drv="w7" data-v="me">Me</button></span></div></div>
         <section class="sect gsect" aria-label="WAP-7 cab gauges">
           <div class="desk"><div class="speedbox"><svg id="sp7" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="speedo"><span id="v7">0</span><small>km/h</small></div></div><div class="gauges" id="g7"></div><div class="ddu"><div>Driver display</div><div class="rows" id="d7"></div></div></div>
-          <div class="flowbar" id="fb7" aria-hidden="true"></div>
-          <div class="warn" id="w7" role="status"></div>
         </section>
-        <section class="sect" aria-label="WAP-7 cab controls">
+        <section class="sect ctls" aria-label="WAP-7 cab controls">
           <h3 class="secthead">Cab controls</h3>
           <div class="ctlrow"><label class="lbl" for="te7">Throttle (share of available tractive effort)</label><output id="te7out" class="big">100%</output></div>
           <input type="range" id="te7" min="0" max="100" step="5" value="100">
+          <div class="warn" id="w7" role="status"></div>
           <p class="hintsm">The loco pilot asks for a share of the tractive effort (TE) available at that speed and the lever stays where it is put. The computers keep the motors within their limits. The real lever also controls braking but this run does not include it.</p>
         </section>
         <details class="sect" data-pair="log"><summary class="secthead">Event log</summary><ul class="log" id="log7"></ul></details>
-        <details class="sect" data-pair="in"><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r7"></div></details>
+        <details class="sect" data-pair="in" open><summary class="secthead">Inside the locomotive</summary><div class="rows" id="r7"></div></details>
       </div>
     </div>
 

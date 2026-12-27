@@ -90,8 +90,8 @@ function d7(){
   return{Pm,Pl,Iprim:Pl/V,Vsec:1269*V/25,Iw:Pl/4/(1.269*V/25),dc:V<16.5?0:2800,f,Vout,Im:Math.max(It,Ip),TE};
 }
 
-const R4rows=[["wire","Current from the wire"],["tap","Tap changer"],["rect","Rectifiers, DC out"],["emf","Motor back-EMF"],["sl","Smoothing reactors (SL)"],["fld","Motor field"],["te","Tractive effort (not shown in the cab)"]];
-const R7rows=[["wire","Current from the wire"],["tr","Transformer secondary"],["lc","Line converters"],["dc","DC link"],["inv","Inverters out"],["ma","Motor current, each"]];
+const R4rows=[["wire","Current from the wire"],["tap","Tap changer"],["rect","Rectifiers, DC out"],["emf","Motor back-EMF"],["sl","Smoothing reactors (SL)"],["fld","Motor field"],["pm","Power to the motors"],["te","Tractive effort (not shown in the cab)"]];
+const R7rows=[["wire","Current from the wire"],["tr","Transformer secondary"],["lc","Line converters"],["dc","DC link"],["inv","Inverters out"],["pm","Power to the motors"],["ma","Motor current, each"]];
 // Upright desk meters: [key, label, unit, min, max, ticks, coloured bands, caption]
 // WAP-4 scales, bands and tags follow IRFCA's close-up of a real desk (P4_7.jpg) and a newer photo from the owner.
 // The ammeter reads in kA with zero part-way up: the lower part is for braking. UA-2 also has a second scale for the auxiliary supply, left out here.
@@ -152,7 +152,8 @@ function render(){
   setRow("r4","emf",r.E?`${r0(r.E)} V · gap ${r0(r.U0-r.E)} V`:"0 V",(r.E||0)/1100);
   setRow("r4","sl",`${r0(3*r.I)} A per bogie`,3*r.I/3000);
   setRow("r4","fld",`${Math.round(ALPHA[w.mps]*100)}% · MPS ${w.mps}`,ALPHA[w.mps]);
-  setRow("r4","te",`${r0(w.TE)} kN · ${r0(P4)} kW`,w.TE/330,w.slip);
+  setRow("r4","pm",`${r0(P4)} kW`,P4/5000);
+  setRow("r4","te",`${r0(w.TE)} kN`,w.TE/330,w.slip);
   const mvs=r.Um>750?"bad":r.Um>720?"warnm":"";
   setGauge("g4","mv",r.Um,mvs);setGauge("g4","mw",r.Um,mvs);
   setGauge("g4","ma",r.I,r.I>1000?"bad":r.I>900?"warnm":"");
@@ -168,6 +169,7 @@ function render(){
   setRow("r7","lc",`${r0(d.Iw)} A per winding`,d.Iw/1142);
   setRow("r7","dc",d.dc?"2800 V · held steady":"0 V · tripped",d.dc/2800,!d.dc);
   setRow("r7","inv",`${d.f.toFixed(1)} Hz · ${r0(d.Vout)} V`,d.f/175);
+  setRow("r7","pm",`${r0(d.Pm/0.94)} kW`,d.Pm/0.94/5000);
   setRow("d7","w",`${r0(w7.W)} kN`,w7.W/TEMAX7);
   setRow("d7","x",`${r0(d.TE)} kN`,d.TE/TEMAX7);
   setRow("d7","ip",`${r0(d.Iprim)} A`,d.Iprim/300);
@@ -177,7 +179,6 @@ function render(){
   setGauge("g7","kv",V,V<16.5?"bad":V<22.5?"warnm":"");
   setSpeedo(7,w7.v);
   $("w7").textContent=w7.low?"Power to the motors is cut because the supply is below 16.5 kV.":V<22.5&&w7.TE>0?`Power is limited to ${Math.round(100*V/22.5)}% but the DC link still holds 2,800 V.`:"";
-  for(const [id,p] of [["fb4",P4],["fb7",d.Pm]]){const fb=$(id);fb.style.setProperty("--dur",p>50?Math.max(0.25,2.4-p/2200)+"s":"0s");fb.classList.toggle("live",p>50&&S.running)}
   for(const b of [$("n4up"),$("n4dn"),...document.querySelectorAll("[data-mps]")])b.disabled=isAuto("w4");
   $("te7").disabled=isAuto("w7");
   for(const b of document.querySelectorAll("[data-drv]"))b.setAttribute("aria-pressed",String(drv[b.dataset.drv]===b.dataset.v));
@@ -224,7 +225,8 @@ mkRows("r4",R4rows);mkRows("r7",R7rows);mkGauges("g4",G4);mkGauges("g7",G7);mkRo
 // If the dials are not fully on screen when a run starts, bring them up under the control bar.
 function showGauges(){
   const grid=document.querySelector(".simgrid"),d=grid.querySelector(".gauges").getBoundingClientRect(),bar=$("simbar").offsetHeight;
-  if(d.bottom>innerHeight||d.top<bar)scrollTo({top:grid.getBoundingClientRect().top+scrollY-bar-8});
+  const low=innerWidth<1100?d.bottom:$("n4up").getBoundingClientRect().bottom; // side by side, the controls should be in view too
+  if(low>innerHeight||d.top<bar)scrollTo({top:grid.getBoundingClientRect().top+scrollY-bar-8});
 }
 $("simrun").onclick=()=>{init();start();showGauges()};
 $("simpause").onclick=()=>{if(S.running){S.running=false;$("simpause").textContent="Resume";render()}else start()};

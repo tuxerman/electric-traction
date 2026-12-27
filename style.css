@@ -182,7 +182,7 @@ select{font:16px var(--body);min-height:44px;padding:4px 8px;border:1.5px solid 
 .ohezone{font-size:14.5px;color:var(--muted);min-height:1.6em}
 .hintsm{font-size:14.5px;color:var(--muted)}
 .simgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
-@media (min-width:1100px){.simgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.loco{grid-row:span 5;grid-template-rows:subgrid}}
+@media (min-width:1100px){.simgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .loco{gap:0}
 .sect{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;padding-block:24px;border-top:1px solid var(--line)}
 .loco>.livhead+.sect{border-top:0}
@@ -248,10 +248,6 @@ output.big{font-size:18px;font-weight:600;min-width:4.2em;text-align:center}
 .nr{grid-column:1/-1;background:#15191b;color:#f8f6ee;padding:12px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:15px}
 .nr output{font-size:26px;font-weight:600}
 .warn{font-weight:600;color:var(--power);min-height:1.6em}
-.flowbar{height:6px;background:var(--grey-bg)}
-.flowbar.live{background:repeating-linear-gradient(90deg,var(--power) 0 10px,transparent 10px 20px);background-size:20px 100%}
-@media (prefers-reduced-motion:no-preference){.flowbar.live{animation:belt var(--dur) linear infinite}}
-@keyframes belt{to{background-position:20px 0}}
 .rows{display:grid;gap:14px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14.5px}
 .rl{color:var(--muted)}.rv{text-align:right}
@@ -304,12 +300,28 @@ main>.in>details[open]{padding-bottom:32px}
 .drv{display:flex;align-items:center;gap:10px}
 .drv .btn{background:transparent;border-color:currentColor;color:inherit;min-height:44px}
 .drv .btn[aria-pressed=true]{background:var(--li);color:var(--lb);border-color:var(--li)}
-.simpage .gsect{padding-top:0}
+.simpage .gsect{padding-block:0}
+.simpage .ctls{border-top:0;padding-top:16px}
+/* Desktop: keep the controls right under the gauges, so that both can be watched and reached together */
+@media (min-width:1100px){
+  .desk{grid-template-columns:168px minmax(0,1fr);padding-block:16px;gap:12px 20px}
+  .speedo{font-size:18px;padding-block:2px}
+  .liv4 .face{height:176px;padding-block:36px 18px}.liv4 .travel em{margin-bottom:6px}.liv7 .face{height:160px}
+  .nr{padding-block:4px}.nr output{font-size:22px}
+  .ddu{padding-block:10px;gap:6px}.ddu .rows{gap:8px 18px}
+  .ctls>.secthead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ctls4{grid-template-columns:minmax(0,1fr) auto}
+  .ctls4>*{grid-column:1/-1}
+  .ctls4>.mprow{grid-area:1/1}.ctls4>.mpsrow{grid-area:1/2}
+  .mprow,.mpsrow{flex-direction:column;align-items:flex-start;align-content:flex-start}
+  .mprow .lbl,.mpsrow .lbl{flex:none}
+  .mpctl{margin-left:0;gap:2px}.mpsrow .seg2{margin-top:23px;gap:3px}.mpsrow .btn{min-width:38px;padding-inline:4px}
+}
 /* Phones: two rows of controls, and the dial stays beside the meters */
 @media (max-width:640px){
   .simgrid{margin-inline:-4px}.lead{padding-block:18px 32px}
   .liv4 .gauges{gap:3px;padding:0}.liv4 .face{padding-inline:4px}.liv4 .band i{width:6px}.liv4 .band u{left:11px;width:4px}.liv4 .travel s{left:6px;border-left-width:4px}.liv4 .travel em{left:17px}.liv4 .travel span{left:18px;font-size:10px}.liv4 .travel>b{width:14px}.liv7 .face{border-width:5px;padding-inline:1px}
-  .simbar{gap:8px}.simbar .btn{padding-inline:12px}.simbar .btn.sq{padding-inline:8px}
+  .simbar{gap:8px;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}.simbar .btn{padding-inline:12px}.simbar .btn.sq{padding-inline:8px}
   .clock{order:0}.clock span,.inl span,.vl,#ohenom span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .volt{margin-left:auto}
   .desk{gap:8px;padding-inline:8px;grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.travel span{font-size:10px}.gauges{gap:4px;padding-inline:5px}.gl,.gv{font-size:11.5px;letter-spacing:-.02em}.gv small{font-size:10px}
