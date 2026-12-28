@@ -68,19 +68,29 @@ function wap7(){
 }
 
 // Coaches: blue ICF stock behind the WAP-4, red and grey LHB stock behind the WAP-7.
+// ICF sleeper, after side-on and three-quarter photos: 18 windows between the doors on the same pitch as the door windows, and the
+// stripes run straight across the doors. The side hangs below the WAP-4's and hides the top of the bogies;
+// the light blue ends level with the bottom of the WAP-4's cream band.
+function icfSide(n){
+  const door=22.8,pitch=(n-2*door)/19,win=(x,f)=>R(x-3,-25.5,6,5,f,.5);
+  return R(0,-27,n,8,"#d6e4eb")+[6.5,n-6.5].map(x=>win(x,"#94a9b3")).join("")
+  +Array.from({length:20},(_,i)=>win(door+i*pitch,glass)).join("")
+  +L([door,n-door].map(x=>`M${x-4.2} -8V-34.4H${x+4.2}V-8`).join(""),"#2f5d86",.5);
+}
+function lhbSide(n){
+  const w=[],c0=30,step=12.2,cnt=Math.floor((n-2*c0)/step);
+  for(let i=0;i<cnt;i++)w.push(R(c0+(n-2*c0-cnt*step)/2+i*step+1.6,-28,step-3.4,7,glass,1));
+  // From each end: a small frosted toilet window, then the door, then the passenger windows
+  return P(`M0 -35.4H${n}V-18H0z`,"#c8584d")+w.join("")+[4.6,n-9].map(x=>R(x,-28,4.4,4.8,"#e9efef",.5)).join("")
+  +[16,n-23].map(x=>R(x,-32.6,7,19.6,"#ad3e35")+R(x+1.8,-28,3.4,7,glass,.5)).join("");
+}
 function coach(k){
-  const icf=k==="icf",n=icf?213:236,b=icf?"#437ab1":"#959b99",w=[];
-  const c0=icf?26:30,step=icf?10.2:12.2,cnt=Math.floor((n-2*c0)/step);
-  for(let i=0;i<cnt;i++)w.push(R(c0+(n-2*c0-cnt*step)/2+i*step+1.6,-28,step-3.4,7,glass,icf?.5:1));
+  const icf=k==="icf",n=icf?213:236,b=icf?"#437ab1":"#959b99",low=icf?-8:-12;
   return below(n,icf?FAR:NEAR)+R(4,-12.6,n-8,3.6,under)+R(n/2-26,-10,18,6,"#4c565a")+R(n/2+2,-10,26,5,"#596265")
   +bogie(33,[-13,13],"#5a6366")+bogie(n-33,[-13,13],"#5a6366")
-  +P(`M0 -12V-36Q0 -40.4 5 -40.4H${n-5}Q${n} -40.4 ${n} -36V-12z`,b)
+  +P(`M0 ${low}V-36Q0 -40.4 5 -40.4H${n-5}Q${n} -40.4 ${n} -36V${low}z`,b)
   +P(`M0 -35.4Q0 -40.4 5 -40.4H${n-5}Q${n} -40.4 ${n} -35.4z`,icf?"#c0c5c7":"#cbcfce")
-  +(icf?R(0,-30.4,n,11.8,"#d6e4eb"):P(`M0 -35.4H${n}V-18H0z`,"#c8584d"))
-  +w.join("")
-  // From each end: a small frosted toilet window, then the door, then the passenger windows
-  +[4.6,n-9].map(x=>R(x,-28,4.4,4.8,icf?"#94a9b3":"#e9efef",.5)).join("")
-  +[icf?14:16,n-(icf?21:23)].map(x=>R(x,-32.6,7,19.6,icf?"#3b6d96":"#ad3e35")+R(x+1.8,-28,3.4,7,glass,.5)).join("");
+  +(icf?icfSide(n):lhbSide(n));
 }
 // Place a whole train. x = nose, y = rail level, s = pixels per decimetre, dir = 1 faces right, end = how far back it must reach.
 function train(x,y,s,dir,end,loco,len,k){
